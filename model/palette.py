@@ -13,3 +13,5 @@ emission={
  'Warm':('ffb877',1.1),'Lampshade':('ffb56e',3.8),'Filament':('ffd08c',12.0),'Brass glow':('fdb063',2.0),'Gas':('ffce8d',8.5),'Shop light':('ffe2a9',4.4),'White light':('f8f2da',3.8),'Honey':('ffb86f',.46),'Curtain glow':('ffb97a',.69),'Soft':('f6c395',.34),'Lit':('ffc183',1.25),'Office':('ffecd8',.72),'Cafe glow':('ffc492',1.5),'Coal fire':('ff9146',2.2),'Daylight':('dfebfa',.51),'Beacon':('ffb33c',3.4),'Sign glow':('fff0d7',1.65),'Brake':('ff3528',3.5),'Lamp red':('ff3c28',4.5),'Lamp green':('51e3a1',3.5),'Clock face':('ffecc1',.87),'Screen':('9abbce',.5)}
 for n,(h,e) in emission.items():chips[n]=(h,.41,0)
 shades({'Sett A':'585652','Sett B':'544e48','Sett C':'605e5a','Sett D':'555556','Sett E':'72695b'},.326)
+
+shades({'Pane chapel':'263442','Pane smoked':'383133'},.204,.28)

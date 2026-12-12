@@ -71,45 +71,5 @@ def stgiles():
     tube('Gilt',p(0,0,73.6),p(0,0,75.643),.07,8,key=ORN)
     ball('Gilt',p(0,0,74.745),.224,9,ORN)
     beam('Gilt',p(-.815,0,74.225),p(.818,0,74.225),.132,.127,ORN)
-    group('04  The Royal Mile/02  St Giles · nave and transepts')
-    a1=footprint(42407060,.388)
-    for q,t in cycle(polyps(a1)):
-        g=Frame(q,t)
-        g.pane('Whinstone',0,g.L,18.432,37.724,0,WALL)
-    triangulated('Roof',a1,37.872,key=ROOF)
-    for x0,x1,y0,y1,h in [(-30.,-6.,-10.5,10.94,42.369),(5.,30.68,-11.44,11.431,42.693),(-6.,6.,-20.731,15.44,43.74)]:
-        b('Stuart',(x0+x1)/2,(y0+y1)/2,(h+20)*.5,x1-x0,y1-y0,h-20)
-        if x1-x0>y1-y0:front=Frame(xy(x1,y1),xy(x0,y1));depth=y1-y0
-        else:front=Frame(xy(x1,y0),xy(x1,y1));depth=x1-x0
-        pitch(front,h,depth,5.681,'Blue slate','Royal')
-        ps=[xy(x0,y0),xy(x1,y0),xy(x1,y1),xy(x0,y1)]
-        for q,t in cycle(ps):
-            f=Frame(q,t);L=f.L
-            for j in range(round(L/4.45)):
-                x=(j+.5)*L/round(L/4.45)
-                lancet(f,x,h-9.342,2.457,8.212,.116,'Sill','Pane blue')
-            cornice(f,h-.335,.66,.56,'Sill')
-    # Street-side chapels and buttresses
-    for x0,x1,y in [(-30,4,16.371),(4,13,15.1),(13,30.414,12.296)]:
-        f=Frame(xy(x1,y),xy(x0,y))
-        n=round(f.L/5.076);w=f.L/n
-        f.b('Whinstone',f.L*.5,-1.75,30.519,f.L,3.501,17.966,WALL)
-        for j in range(n+1):
-            xx=j*w
-            f.b('Royal',xx,.301,31.678,.872,1.379,14.915,TRIM)
-            for z in [28.748,33.617,36.806,38.786]:f.b('Sill',xx,.367,z,1.12,1.636,.265,TRIM)
-            pinnacle(*f.p(xx,.352),38.733,4.47,.452,'Stuart',False)
-            if j<n:
-                lancet(f,xx+w/2,30.353,w*.627,8.19,.105,'Sill','Pane grey')
-                gable(f,xx+w/2,39.445,w,2.841,'Stuart',.494,'peak',spike=True)
-        ledge(f,39.32,'Sill',.311,.41)
-        ledge(f,29.546,'Sill',.231,.259)
-        pitch(f,39.524,6.17,2.8,'Blue slate','Stuart')
-    f=Frame(xy(7.514,17.92),xy(-3.742,17.92))
-    f.b('Stuart',f.L/2,-2.196,32.376,f.L,4.392,16.366,WALL)
-    gable(f,f.L/2,40.443,f.L,6.144,'Stuart',.694,'peak',spike=True)
-    for i in [0,1]:lancet(f,4.014+3.268*i,33.298,2.665,7.48,.067,'Sill')
-    door(f,5.591,27.399,3.458,4.067,'Wood','Royal',False)
-    arch(f,5.591,31.383,1.821,.55,.43,'Sill',.926,21)
-    for x in [.56,f.L-.56]:pilaster(f,x,27.161,40.468,.985,.958,'Royal')
-    world.status()
+    import kirk
+    kirk.build(xy)

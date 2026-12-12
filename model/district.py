@@ -39,6 +39,9 @@ def shots():
     shot('Gallery and hotel',(98.53,13.648,8.527),(115.48,-12.651,10.347),22.84,.067)
     shot('Mile from the station clock',(166.16,144.12,49.264),(24.92,-61.74,10.687),32.832,.0)
     shot('Scott Monument vista',(-68.04,185.519,38.823),(10.83,-60.052,16.276),39.,.049)
+    shot('The eastern window',(44.039,-149.317,27.413),(18.153,-155.892,34.261),20.114,.061)
+    shot('The west door',(-80.721,-147.943,30.206),(-41.807,-153.567,37.218),24.19,.046)
+    shot('The church and the closes',(-67.13,-89.421,62.811),(-1.92,-156.834,37.831),24.773,.083)
 def main():
     import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon
     world.start()

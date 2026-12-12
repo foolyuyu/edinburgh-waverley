@@ -15,3 +15,4 @@ for n,(h,e) in emission.items():chips[n]=(h,.41,0)
 shades({'Sett A':'585652','Sett B':'544e48','Sett C':'605e5a','Sett D':'555556','Sett E':'72695b'},.326)
 
 shades({'Pane chapel':'263442','Pane smoked':'383133'},.204,.28)
+shades({'Leaves A':'58673b','Sycamore':'70773c','Copperleaf':'815435','Russet leaf':'8b4e27','Senescent':'a57931'},.636)

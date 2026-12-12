@@ -200,7 +200,7 @@ class Finish(Graph):
                 self.b('Base Color',self.mult(self.base,self.remap(flake,.28,.696,1.14,.59)))
                 self.b('Normal',self.bump(flake,.002,.6))
                 self.b('Coat Weight',.13);self.b('Coat Roughness',.25)
-            elif k in {'Leaves','Leaves B','Leaves C','Leaves D','Leaves E','Fallen','Fallen B','Fallen C','Holly','Ivy','Lime','Heather','Fern','Spruce','Foliage'}:
+            elif k in {'Leaves','Leaves A','Leaves B','Leaves C','Leaves D','Leaves E','Sycamore','Copperleaf','Russet leaf','Senescent','Fallen','Fallen B','Fallen C','Holly','Ivy','Lime','Heather','Fern','Spruce','Foliage'}:
                 self.b('Base Color',self.mult(self.base,self.remap(self.noise(1.6),.28,.68,.36,1.43)))
                 self.b('Sheen Weight',.11)
         self.tidy(self.out)

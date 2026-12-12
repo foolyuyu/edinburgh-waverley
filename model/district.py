@@ -43,7 +43,7 @@ def shots():
     shot('The west door',(-80.721,-147.943,30.206),(-41.807,-153.567,37.218),24.19,.046)
     shot('The church and the closes',(-67.13,-89.421,62.811),(-1.92,-156.834,37.831),24.773,.083)
 def main():
-    import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon
+    import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon,gardens
     world.start()
     ground.roads()
     rng.seed(1856)
@@ -64,6 +64,7 @@ def main():
     princes.build()
     mound.build()
     horizon.build()
+    gardens.build()
     shots()
     world.done()
 if __name__=='__main__':main()

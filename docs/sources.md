@@ -50,3 +50,28 @@ Fonts are redistributed under the SIL Open Font License 1.1. The licenses are in
 ## Northern context
 
 The north-facing views include a second [OpenStreetMap extract](https://api.openstreetmap.org/api/0.6/map.json?bbox=-3.197,55.9522,-3.1868,55.9553) continuing north of the railway to Princes Street. The resulting frozen footprints in `survey/context.json` are also © OpenStreetMap contributors, ODbL 1.0. Save the second download as `raw/north.json`, then run `python tools/context.py raw` after registering the main survey. Negative identifiers in this file denote relation outers. The buildings outside the dense elevation survey use estimated levels.
+
+## The horizon
+
+The long views behind North Bridge and the Mound use two additional extracts, [east](https://api.openstreetmap.org/api/0.6/map.json?bbox=-3.188,55.9479,-3.183,55.9538) and [west](https://api.openstreetmap.org/api/0.6/map.json?bbox=-3.2016,55.9479,-3.1954,55.9534), © OpenStreetMap contributors, ODbL 1.0. The reduced outer footprint data are in `survey/wings.json`. The wider terrain and roof return sampling includes [NT2574](https://srsp-open-data.s3-eu-west-2.amazonaws.com/lidar/phase-5/laz/27700/gridded/NT2574_4PPM_LAS_PHASE5.laz), [NT2673](https://srsp-open-data.s3-eu-west-2.amazonaws.com/lidar/phase-5/laz/27700/gridded/NT2673_4PPM_LAS_PHASE5.laz) and [NT2674](https://srsp-open-data.s3-eu-west-2.amazonaws.com/lidar/phase-5/laz/27700/gridded/NT2674_4PPM_LAS_PHASE5.laz), same OGL and attribution as NT2573. To repeat this preprocessing, save as east.json, west.json, NT2574.laz, NT2673.laz and NT2674.laz in the raw folder. Run `python tools/horizon.py raw` after the first two survey tools. This outer ring is for distant silhouettes and has no detailed street circulation.
+
+These additional Commons studies informed the side and reverse views, including the contemporary parts of Market Street, the church's cross-shaped roof and the different levels of the bridges. They are visual references only.
+
+- [File:Edinburgh Waverley Railway Station inc Market Street entrance from North Bridge.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh_Waverley_Railway_Station_inc_Market_Street_entrance_from_North_Bridge.jpg)
+- [File:Market St and North Bridge - geograph.org.uk - 2301105.jpg](https://commons.wikimedia.org/wiki/File:Market_St_and_North_Bridge_-_geograph.org.uk_-_2301105.jpg)
+- [File:Market Street Hotel, Edinburgh - geograph.org.uk - 6114084.jpg](https://commons.wikimedia.org/wiki/File:Market_Street_Hotel%2C_Edinburgh_-_geograph.org.uk_-_6114084.jpg)
+- [File:Edinburgh, Waverley Station, Balmoral Hotel, Calton Hill, 2 September 2003.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh%2C_Waverley_Station%2C_Balmoral_Hotel%2C_Calton_Hill%2C_2_September_2003.jpg)
+- [File:City Art Centre Edinburgh.jpg](https://commons.wikimedia.org/wiki/File:City_Art_Centre_Edinburgh.jpg)
+- [File:00 103 0325 Balmoral Hotel, Edinburgh, Schottland.jpg](https://commons.wikimedia.org/wiki/File:00_103_0325_Balmoral_Hotel%2C_Edinburgh%2C_Schottland.jpg)
+- [File:Old Town skyline with New College towers from Princes Street Gardens, Edinburgh (2026-11-09, LDLT1380).jpg](https://commons.wikimedia.org/wiki/File:Old_Town_skyline_with_New_College_towers_from_Princes_Street_Gardens%2C_Edinburgh_%282026-11-09%2C_LDLT1380%29.jpg)
+- [File:North Bridge over Waverley Station - geograph.org.uk - 2306167.jpg](https://commons.wikimedia.org/wiki/File:North_Bridge_over_Waverley_Station_-_geograph.org.uk_-_2306167.jpg)
+- [File:Az Óváros a Scott-emlékműből (The Old Town from the Scott Monument) - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Az_%C3%93v%C3%A1ros_a_Scott-eml%C3%A9km%C5%B1b%C5%91l_%28The_Old_Town_from_the_Scott_Monument%29_-_panoramio.jpg)
+- [File:Detail of the Scott Monument - geograph.org.uk - 739316.jpg](https://commons.wikimedia.org/wiki/File:Detail_of_the_Scott_Monument_-_geograph.org.uk_-_739316.jpg)
+- [File:'The Scotsman' hotel, North Bridge, Edinburgh - geograph.org.uk - 3503585.jpg](https://commons.wikimedia.org/wiki/File:%27The_Scotsman%27_hotel%2C_North_Bridge%2C_Edinburgh_-_geograph.org.uk_-_3503585.jpg)
+- [File:Bank of Scotland Headquarter.jpg](https://commons.wikimedia.org/wiki/File:Bank_of_Scotland_Headquarter.jpg)
+- [File:Balmoral Hotel and North Bridge, Edinburgh - geograph.org.uk - 2819940.jpg](https://commons.wikimedia.org/wiki/File:Balmoral_Hotel_and_North_Bridge%2C_Edinburgh_-_geograph.org.uk_-_2819940.jpg)
+- [File:Edinburgh castle (49736351737).jpg](https://commons.wikimedia.org/wiki/File:Edinburgh_castle_%2849736351737%29.jpg)
+- [File:Calton Hill & Waverley station, Edinburgh (34121836044).jpg](https://commons.wikimedia.org/wiki/File:Calton_Hill_%26_Waverley_station%2C_Edinburgh_%2834121836044%29.jpg)
+- [File:St Giles Cathedral - 01.jpg](https://commons.wikimedia.org/wiki/File:St_Giles_Cathedral_-_01.jpg)
+- [File:St Giles' Cathedral - aerial - 2025-04-19 04.jpg](https://commons.wikimedia.org/wiki/File:St_Giles%27_Cathedral_-_aerial_-_2025-04-19_04.jpg)
+- [File:St Giles Cathedral - 04.jpg](https://commons.wikimedia.org/wiki/File:St_Giles_Cathedral_-_04.jpg)

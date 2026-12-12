@@ -33,6 +33,9 @@ def field():
     replace(7.+.004*xx+np.sin(xx*.041)*.32,(yy-234.)/49.)
     replace(20.8-xx*.04+np.sin(xx*.012)*2.3,(-yy-218.)/82.)
     replace(6.5+.026*(xx-249.),(xx-233.)/52.*(yy>-120))
+    from horizon import floors,ix as originX,iy as originY
+    sampled=map_coordinates(floors,((yy-originY)/4.,(xx-originX)/4.),order=1,mode='nearest')
+    replace(sampled,(np.maximum(abs(xx),abs(yy))-237.)/42.)
     # Remove false ground classifications along the upper North Bridge and above the rails.
     replace(1.28+.015*(xx-155.),(1.-abs(xx-211.)/34.)*2.7*(yy>-10)*(yy<172))
     # Princes Street platform

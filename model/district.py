@@ -33,8 +33,14 @@ def shots():
     shot('Edinburgh Waverley gate',(146.683,-8.84,-.691),(153.315,4.593,1.09),31.22,.018)
     shot('Princes Street Gardens',(-12.437,140.279,3.463),(-61.32,163.52,18.66),23.8,.047)
     shot('At the northern end',(5.335,183.965,5.856),(3.896,-43.13,13.542),58.362,.034)
+    shot('Station hotel',(12.579,104.814,3.121),(133.22,173.336,21.039),40.,.012)
+    shot('Gothic skyline',(-22.338,47.018,17.631),(-77.26,186.,28.581),34.136,.061)
+    shot('East Princes Street Gardens',(-7.711,81.494,1.29),(-95.19,-23.554,19.45),28.49,.037)
+    shot('Gallery and hotel',(98.53,13.648,8.527),(115.48,-12.651,10.347),22.84,.067)
+    shot('Mile from the station clock',(166.16,144.12,49.264),(24.92,-61.74,10.687),32.832,.0)
+    shot('Scott Monument vista',(-68.04,185.519,38.823),(10.83,-60.052,16.276),39.,.049)
 def main():
-    import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing
+    import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon
     world.start()
     ground.roads()
     rng.seed(1856)
@@ -52,6 +58,9 @@ def main():
     mile.mile_details()
     market.build()
     crossing.build()
+    princes.build()
+    mound.build()
+    horizon.build()
     shots()
     world.done()
 if __name__=='__main__':main()

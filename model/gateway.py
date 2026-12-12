@@ -86,6 +86,9 @@ def hotel_east():
         for j in range(12):
             a.b('Cap',a.L*.5+t*(a.L*.5+.075)*j/12,-.087,23.258-4.04*j/12,.184,.478,.311,ROOF)
     for p in (-.04,5.75):slate_panel(a.p(a.L/2,0,23.22),a.p(a.L/2,-5.22,23.22),a.p(p,-5.22,19.371),a.p(p,.052,19.371))
+    # Back gable closes the roof when seen from the Council's stair hall.
+    a.panel('Silver',[(-.05,19.277),(5.76,19.277),(2.86,23.242)],-5.235,-4.607,ROOF)
+    a.b('Silver',a.L*.5,-4.937,16.118,a.L,.618,6.632,WALL)
     flag(a,2.944,.38,15.357,10.25,.87)
     for h in [15.622,18.272,20.271]:a.b('White',2.944,.192,h,.144,.42,.113,IRON)
     # Watch turret on the Market Street shoulder

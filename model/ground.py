@@ -198,3 +198,39 @@ def roads():
     flagstones(paved.difference(lanes.buffer(.255)))
     limestone_kerbs();markings();manholes()
     world.status()
+def granite_setts():
+    group(M+'/08  Hand-laid granite setts')
+    # Each row follows a transverse section of the curve. The mortar under the stones fills with water first.
+    off=[(u,-v)for u,v in directions]
+    vec=[(v,-u)for u,v in directions]
+    def p(s,d,dh):
+        i=cock.seg(s);x,y=cp[i];u,v=directions[i]
+        t=(s-distances[i])/(distances[i+1]-distances[i])
+        a=lerp(vec[i-1][0],vec[i+1][0],t*.5+.25);b=lerp(vec[i-1][1],vec[i+1][1],t*.5+.25)
+        x=x+u*(s-distances[i])+d*a;y=y+v*(s-distances[i])+d*b
+        return (x,y,zroad(x,y)+dh)
+    s=12.029;j=0
+    while s<244.25:
+        h=rng.uniform(.152,.211)
+        if j%133==0:layer('Dressed setts • %03d m'%int(s))
+        d=-3.411
+        while d<3.392:
+            w=rng.uniform(.201,.365)
+            if 3.41-d-w<.115:w=3.41-d
+            l,r=d+.005,d+w-.005
+            s0=s+.004;s1=s+h-.004
+            u=d+w*.5
+            wear=.0069*((abs(u)-1.53)**2-.22)
+            high=.011+min(.007,wear)+rng.uniform(.001,.009)+sin(s*1.839+u*.63)*.003
+            if abs(u)>2.962:high=.002
+            m=rng.choices(['Sett A','Sett B','Sett C','Sett D','Sett E'],[8,4,5,2,1])[0]
+            lo=[p(si,di,-.012)for si,di in [(s0,l),(s0,r),(s1,r),(s1,l)]]
+            b=rng.uniform(.007,.015)
+            top=[p(si,di,high+rng.uniform(-.003,.003))for si,di in [(s0+b,l+b),(s0+b,r-b),(s1-b,r-b),(s1-b,l+b)]]
+            if s<139. or 179<s<222.:
+                ribbon(m,lo,top,True)
+                face(m,top)
+            elif j%2==0 or rng.random()<.76:face(m,top)
+            d+=w
+        s+=h;j+=1
+    world.status()

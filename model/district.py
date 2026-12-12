@@ -4,7 +4,7 @@ def shots():
     def shot(name,p,q,fl,shift=0):
         i=len(world.cams)+1
         world.cams.append(['%02d  '%i+name,i,p,q,fl,shift])
-    shot('Waverley Bridge',(6.64,131.1,zside(6.64,131.1)+1.63),(5.8,-18.5,10.8),46,.058)
+    shot('Waverley Bridge',(4.022,127.33,zroad(4.022,127.33)+1.644),(5.628,-18.5,10.8),45,.026)
     shot('The approach',(3.91,49.18,zroad(3.91,49.18)+1.67),(3.12,-17.,8.14),31,.042)
     shot('Market Street',(1.236,3.213,zroad(1.236,3.213)+1.64),(2.,-18.,6.12),20.6,.104)
     shot('Cockburn Hotel',(-2.971,-4.94,zroad(-2.971,-4.94)+1.695),(13.68,-15.596,7.607),23.1,.132)
@@ -21,7 +21,7 @@ def shots():
     shot('The high bend',(146.153,-80.019,16.409),(167.622,-109.31,21.84),24.8,.098)
     shot('High Street',(162.,-138.,21.83),(51.,-138.,33.97),32.,.072)
 def main():
-    import ground,gateway,ridge,crown
+    import ground,gateway,ridge,crown,bridge
     world.start()
     ground.roads()
     rng.seed(1856)
@@ -31,6 +31,8 @@ def main():
     ridge.lowhouse()
     ridge.chambers()
     crown.stgiles()
+    bridge.build()
+    ground.granite_setts()
     shots()
     world.done()
 if __name__=='__main__':main()

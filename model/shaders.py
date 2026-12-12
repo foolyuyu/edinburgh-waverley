@@ -134,9 +134,11 @@ class Finish(Graph):
     def paving(self):
         k=self.key
         asphalt=k in ['Asphalt','Patch','Tarmac dark']
-        wet=k.startswith('Flag') or k in {'Walk','Setts','Asphalt','Tarmac dark','Patch','Grout','White paint','Old lines','Ochre paint','Studs'}
+        block=k.startswith('Sett ')
+        wet=block or k.startswith('Flag') or k in {'Walk','Setts','Asphalt','Tarmac dark','Patch','Grout','White paint','Old lines','Ochre paint','Studs'}
         if not wet:return False
-        if k=='Setts':tex='cobblestone_pavement';scale=2.95;val=.128
+        if block:tex='asphalt_04';scale=1.58;val=.235
+        elif k=='Setts':tex='cobblestone_pavement';scale=2.95;val=.128
         elif asphalt:tex='asphalt_02';scale=3.48;val=.105
         elif k=='Walk':tex='concrete_pavement_02';scale=2.66;val=.215
         else:tex='asphalt_04';scale=2.47;val=.229
@@ -151,16 +153,17 @@ class Finish(Graph):
         pools=self.noise(.88,self.scale(self.pos,(1,.65,1)),detail=5.,rough=.61,warp=.44)
         height=self.add(self.mul(.49,pools),self.mul(.51,cloud))
         level=self.add(height,self.mul(ht,.045 if asphalt else .098))
-        puddle=self.remap(level,.485 if asphalt else .523,.531 if asphalt else .585,1.,0.)
+        puddle=self.remap(level,.427 if asphalt else .495,.481 if asphalt else .559,1.,0.)
+        if block:puddle=self.remap(level,.432,.481,.81,0.)
         self.b('Base Color',self.mult(color,self.mult(self.remap(cloud,.28,.73,.65,1.18),self.mix(puddle,c(.86),c(.48)))))
         nrm=self.tex(tex,'normal',u)
         rough=self.tex(tex,'rough',u)
-        dry=self.remap(rough,.18,.91,.18,.465 if asphalt else .353)
+        dry=self.remap(rough,.18,.91,.185,.53 if asphalt else .378)
         self.b('Roughness',self.mix(puddle,dry,c(.062)))
-        self.b('Coat Weight',self.mix(puddle,c(.16),c(.68)))
+        self.b('Coat Weight',self.mix(puddle,c(.12),c(.64)))
         self.b('Coat Roughness',self.mix(puddle,c(.188),c(.045)))
         self.b('Coat IOR',1.333)
-        n=self.n('NormalMap',{'Strength':self.mix(puddle,c(.91 if k=='Setts' else .72),c(.055)),'Color':nrm}).outputs[0]
+        n=self.n('NormalMap',{'Strength':self.mix(puddle,c(1.3 if k=='Setts' else .64),c(.055)),'Color':nrm}).outputs[0]
         waviness=self.bump(self.noise(4.3,detail=3),.010,.7,n)
         self.b('Normal',waviness)
         self.b('Coat Normal',self.bump(self.noise(22,detail=2),.00067,.8,waviness))

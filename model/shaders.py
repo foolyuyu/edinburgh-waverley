@@ -1,0 +1,211 @@
+"""Cycles materials. Each texture set uses real-world metre UVs, plus a world-space weather layer."""
+import bpy,os,math
+from pathlib import Path
+from palette import chips,emission
+from functools import lru_cache
+ROOT=Path(__file__).resolve().parents[1]
+TILES=ROOT/'assets/tiles'
+FAST=os.getenv('WV_CLAY')=='1'
+def rgb(h,m=1):
+    def linear(c):
+        c=c/255
+        return m*(c/12.92 if c<.04045 else ((c+.055)/1.055)**2.4)
+    return tuple(linear(int(h[j:j+2],16)) for j in [0,2,4])+(1.,)
+def c(v):return(v,v,v,1.)
+def vec(v):return(v,v,v)
+def set_in(tree,node,i,val):
+    if isinstance(val,bpy.types.NodeSocket):tree.links.new(val,node.inputs[i])
+    else:node.inputs[i].default_value=val
+@lru_cache(None)
+def image(filename,data=False):
+    p=TILES/filename
+    im=bpy.data.images.load(str(p),check_existing=True)
+    if data:im.colorspace_settings.name='Non-Color'
+    return im
+class Graph:
+    def __init__(self,tree):
+        self.g=tree;self.ns=tree.nodes
+    def put(self,node,i,x):set_in(self.g,node,i,x)
+    def n(self,kind,kw=None,**attr):
+        t=self.ns.new('ShaderNode'+kind)
+        for a,b in attr.items():setattr(t,a,b)
+        for i,v in (kw or {}).items():self.put(t,i,v)
+        return t
+    def math(self,op,a,b=None,saturate=False):
+        args={0:a}
+        if b is not None:args[1]=b
+        return self.n('Math',args,operation=op,use_clamp=saturate).outputs[0]
+    def mul(self,a,b):return self.math('MULTIPLY',a,b)
+    def add(self,a,b):return self.math('ADD',a,b)
+    def remap(self,v,a,b,c,d):
+        return self.n('MapRange',{0:v,1:a,2:b,3:c,4:d},clamp=True).outputs[0]
+    def mix(self,f,a,b,op='MIX'):
+        return self.n('MixRGB',{0:f,1:a,2:b},blend_type=op).outputs[0]
+    def mult(self,a,b):return self.mix(1.,a,b,'MULTIPLY')
+    def scale(self,x,y):
+        return self.n('VectorMath',{0:x,1:y},operation='MULTIPLY').outputs[0]
+    def noise(self,s,v=None,detail=4.,rough=.59,warp=.09):
+        return self.n('TexNoise',{'Vector':v if v!=None else self.pos,'Scale':s,'Detail':detail,'Roughness':rough,'Distortion':warp}).outputs[0]
+    def tex(self,name,key,uv):
+        t=self.n('TexImage',{'Vector':uv},image=image(name+'_'+key+'.jpg',key!='color'))
+        t.extension='REPEAT';t.label=name+' / '+key
+        return t.outputs[0]
+    def bump(self,v,dist=.01,power=1.,normal=None):
+        args={'Strength':power,'Distance':dist,'Height':v}
+        if normal is not None:args['Normal']=normal
+        return self.n('Bump',args).outputs[0]
+    def tidy(self,node):
+        # Longest-path layout makes every material self-explanatory when opened.
+        levels={}
+        def visit(x,d):
+            if x in levels and levels[x]>=d:return
+            levels[x]=d
+            for slot in x.inputs:
+                for link in slot.links:visit(link.from_node,d+1)
+        visit(node,0);ys={}
+        for x,d in levels.items():
+            if x.type=='TEX_IMAGE':x.width=235
+            if x.type=='BSDF_PRINCIPLED':x.width=260
+            x.location=(800-310*d,ys.get(d,320))
+            ys[d]=ys.get(d,320)-{'BSDF_PRINCIPLED':740,'TEX_IMAGE':370,'TEX_NOISE':405,'VALTORGB':310,'TEX_COORD':275,'MAPPING':345,'MAP_RANGE':314,'VECTOR_MATH':262,'BUMP':250,'MIX_RGB':205}.get(x.type,220)
+        for x in list(self.ns):
+            if x not in levels:self.ns.remove(x)
+class Finish(Graph):
+    def __init__(self,m,k):
+        super().__init__(m.node_tree);self.ns.clear()
+        self.key=k;self.base=rgb(chips[k][0]);self.out=self.n('OutputMaterial')
+        self.bs=self.n('BsdfPrincipled')
+        self.b('Base Color',self.base);self.b('Roughness',chips[k][1]);self.b('Metallic',chips[k][2])
+        self.put(self.out,'Surface',self.bs.outputs[0])
+        co=self.n('TexCoord');self.uv=co.outputs['UV']
+        self.pos=self.n('NewGeometry').outputs['Position']
+    def b(self,k,v):
+        self.put(self.bs,k,v)
+    def surface(self,tex,tile,value,normal=1.,u=None):
+        uv=self.scale(self.uv,(1/tile,1/tile,1)) if u is None else u
+        pic=self.tex(tex,'color',uv)
+        tint=self.mult(pic,tuple(x/value for x in self.base[:3])+(1.,))
+        if normal:
+            nm=self.n('NormalMap',{'Color':self.tex(tex,'normal',uv),'Strength':normal}).outputs[0]
+            self.b('Normal',nm)
+        return tint,uv
+    def masonry(self,tex,tile,value,power=1.,soot=1.):
+        tint,uv=self.surface(tex,tile,value,power)
+        # Deposits accumulate unevenly and bleed down the facade. Vertical streaks continue between solids.
+        p=self.scale(self.pos,(1.22,1.22,.13))
+        rain=self.noise(2.6,p,4.5,.66,.26)
+        layer=self.noise(.38,detail=6.5,rough=.7,warp=.33)
+        mix=self.add(self.mul(rain,.53),self.mul(layer,.47))
+        dark=self.remap(mix,.355,.64,1.19,max(.08,1-.76*soot))
+        dye=self.mix(self.remap(layer,.36,.64,0,1),(1.13,1.03,.89,1),(.8,.84,.91,1))
+        self.b('Base Color',self.mult(self.mult(tint,dark),dye))
+        self.b('Roughness',self.remap(mix,.27,.69,.83,.47))
+    def stone(self):
+        k=self.key
+        ash={'Ashlar','Dressed','Stuart','Royal','Whinstone','Pale','Silver','Smoke','Sand','Station','North','NewTown','Bank'}
+        if k in ash:
+            if k in ['Stuart','Whinstone','North','Smoke']:self.masonry('old_stone_wall_02',3.48,.174,1.0,1.04)
+            elif k in ['Silver','Station','Bank','NewTown']:self.masonry('seaworn_sandstone_brick',2.67,.199,.71,.71)
+            else:self.masonry('seaworn_sandstone_brick',2.81,.199,.86,1.08)
+        elif k in {'Rubble','Close','Base','Basalt'}:self.masonry('rock_wall_08',3.15,.068,1.,1.22)
+        elif k in {'Weather','Coping','Plinth','Coal'}:self.masonry('large_sandstone_blocks_01',1.78,.24,.67,.99)
+        elif k in {'Brick','Rosy'}:self.masonry('castle_brick_01',1.8,.21,.83,.88)
+        elif k=='Damp':self.masonry('mossy_sandstone',2.1,.132,.96,1.)
+        elif k in {'Soot','Sill','Band','Pallor','Granite','Repair','Pumice','Cap','Pot','Redpot','Render','Whitewash','White rail','Kerb','Kerb B','Kerb C','Joint'}:
+            tint,u=self.surface('sandstone_blocks_04',1.9,.387,.67)
+            leaks=self.noise(4.4,self.scale(self.pos,(2,2,.4)),detail=5.,rough=.68)
+            salt=self.remap(leaks,.336,.7,1.07,.38)
+            self.b('Base Color',self.mult(tint,salt))
+            self.b('Roughness',self.remap(self.noise(.65),.36,.61,.68,.36))
+        elif k in {'Roof','Blue slate'}:
+            tint,u=self.surface('roof_slates_03',3.7,.158,1.32)
+            self.b('Base Color',self.mult(tint,self.remap(self.noise(.81),.34,.66,1.28,.64)))
+            self.b('Roughness',self.remap(self.noise(1.62),.32,.57,.28,.49))
+        elif k in {'Earth','Mulch','Grass','Woodland','Bark','Bark light','Trunk','Ballast','Moss','Stone moss'}:
+            tint,u=self.surface('mossy_rock',3.2,.15,1.07)
+            self.b('Base Color',self.mult(tint,self.remap(self.noise(.8),.24,.68,.36,1.2)))
+            self.b('Roughness',.73)
+        else:return False
+        return True
+    def paving(self):
+        k=self.key
+        asphalt=k in ['Asphalt','Patch','Tarmac dark']
+        wet=k.startswith('Flag') or k in {'Walk','Setts','Asphalt','Tarmac dark','Patch','Grout','White paint','Old lines','Ochre paint','Studs'}
+        if not wet:return False
+        if k=='Setts':tex='cobblestone_pavement';scale=2.95;val=.128
+        elif asphalt:tex='asphalt_02';scale=3.48;val=.105
+        elif k=='Walk':tex='concrete_pavement_02';scale=2.66;val=.215
+        else:tex='asphalt_04';scale=2.47;val=.229
+        color,u=self.surface(tex,scale,val,0)
+        if asphalt:
+            # The cracked aggregate section is interrupted by worn, finer patches.
+            f=self.remap(self.noise(.47,detail=5),.215,.68,.2,.97)
+            t2,uv2=self.surface('asphalt_04',4.62,.216,0)
+            color=self.mix(f,color,t2)
+        ht=self.tex(tex,'height',u)
+        cloud=self.noise(.52,detail=4.,rough=.62,warp=.64)
+        pools=self.noise(.88,self.scale(self.pos,(1,.65,1)),detail=5.,rough=.61,warp=.44)
+        height=self.add(self.mul(.49,pools),self.mul(.51,cloud))
+        level=self.add(height,self.mul(ht,.045 if asphalt else .098))
+        puddle=self.remap(level,.485 if asphalt else .523,.531 if asphalt else .585,1.,0.)
+        self.b('Base Color',self.mult(color,self.mult(self.remap(cloud,.28,.73,.65,1.18),self.mix(puddle,c(.86),c(.48)))))
+        nrm=self.tex(tex,'normal',u)
+        rough=self.tex(tex,'rough',u)
+        dry=self.remap(rough,.18,.91,.18,.465 if asphalt else .353)
+        self.b('Roughness',self.mix(puddle,dry,c(.062)))
+        self.b('Coat Weight',self.mix(puddle,c(.16),c(.68)))
+        self.b('Coat Roughness',self.mix(puddle,c(.188),c(.045)))
+        self.b('Coat IOR',1.333)
+        n=self.n('NormalMap',{'Strength':self.mix(puddle,c(.91 if k=='Setts' else .72),c(.055)),'Color':nrm}).outputs[0]
+        waviness=self.bump(self.noise(4.3,detail=3),.010,.7,n)
+        self.b('Normal',waviness)
+        self.b('Coat Normal',self.bump(self.noise(22,detail=2),.00067,.8,waviness))
+        return True
+    def apply(self):
+        k=self.key
+        if k in emission:
+            self.b('Emission Color',self.base);self.b('Emission Strength',emission[k][1])
+        elif k in ['Shop glass','Wet glass','Glass','Rail glass']:
+            bs=self.n('BsdfTransparent')
+            # A single sheet with an angle-dependent reflection and streaks.
+            self.b('Roughness',.087)
+            self.b('Metallic',.82);self.b('Base Color',(.64,.67,.68,1))
+            self.b('Normal',self.bump(self.noise(1.8,detail=2),.012,.62))
+            fres=self.n('Fresnel',{'IOR':1.51}).outputs[0]
+            f=self.remap(fres,0.,1.,(.085 if k=='Shop glass' else .17),1.)
+            mx=self.n('MixShader',{0:f,1:bs.outputs[0],2:self.bs.outputs[0]}).outputs[0]
+            self.put(self.out,0,mx)
+        elif k.startswith('Pane') or k in {'Skylight','Train glass','Mirror'}:
+            self.b('Metallic',.24);self.b('Roughness',.142)
+            self.b('Coat Weight',.82);self.b('Coat Roughness',.078)
+            w=self.noise(.93,self.scale(self.pos,(3.6,3.6,1)),detail=2.,warp=.46)
+            self.b('Normal',self.bump(w,.018,.76))
+            self.b('Base Color',self.mult(self.base,self.remap(w,.32,.68,.46,1.29)))
+        elif not self.paving() and not self.stone():
+            if k in ('Iron','Iron dark','Iron green','Brass','Pipe','Cast','Gilt','Steel','Cover','Rust','Copper','Flashing','Leaded','Zinc','Lantern','Bark','Bronze','Rail','Tarnish'):
+                worn=self.noise(6.6,detail=5,rough=.68)
+                chip=self.remap(worn,.615,.718,0.,1.)
+                self.b('Base Color',self.mix(chip,self.mult(self.base,self.remap(worn,.3,.62,.66,1.22)),rgb('67412c')))
+                self.b('Roughness',self.remap(worn,.39,.69,.27,.69))
+                self.b('Normal',self.bump(worn,.0035,.68))
+            elif k in ('Wood','Wood B','Door','Sash','Sash B','Sash dark','Forest','Carmine','Cream','Peacock','Pine','White','Sash black','Claret','Oxblood','Prussian','Charcoal'):
+                flake=self.noise(7.,self.scale(self.pos,(1.8,1.8,.41)),detail=5,rough=.59)
+                self.b('Base Color',self.mult(self.base,self.remap(flake,.28,.696,1.14,.59)))
+                self.b('Normal',self.bump(flake,.002,.6))
+                self.b('Coat Weight',.13);self.b('Coat Roughness',.25)
+            elif k in {'Leaves','Leaves B','Leaves C','Leaves D','Leaves E','Fallen','Fallen B','Fallen C','Holly','Ivy','Lime','Heather','Fern','Spruce','Foliage'}:
+                self.b('Base Color',self.mult(self.base,self.remap(self.noise(1.6),.28,.68,.36,1.43)))
+                self.b('Sheen Weight',.11)
+        self.tidy(self.out)
+@lru_cache(None)
+def material(k):
+    if k not in chips:raise KeyError('Finish missing: '+k)
+    h,r,m=chips[k]
+    a=bpy.data.materials.new(k);a.diffuse_color=rgb(h)
+    a.roughness=r;a.metallic=m;a.use_nodes=True
+    if not FAST:Finish(a,k).apply()
+    else:
+        p=a.node_tree.nodes.get('Principled BSDF')
+        p.inputs['Base Color'].default_value=rgb(h)
+        p.inputs['Roughness'].default_value=r;p.inputs['Metallic'].default_value=m
+    return a

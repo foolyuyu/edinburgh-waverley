@@ -40,3 +40,9 @@ The following photographs on Wikimedia Commons were used for visual comparison o
 - [Cockburn Street, Edinburgh - 13 May 2026.jpg](https://commons.wikimedia.org/wiki/File:Cockburn_Street%2C_Edinburgh_-_13_May_2026.jpg)
 - [Narrow building between Cockburn Street and Fleshmarket Close - geograph.org.uk - 1470426.jpg](https://commons.wikimedia.org/wiki/File:Narrow_building_between_Cockburn_Street_and_Fleshmarket_Close_-_geograph.org.uk_-_1470426.jpg)
 - [South side of Cockburn Street from Old Stamp Office Close - geograph.org.uk - 2146380.jpg](https://commons.wikimedia.org/wiki/File:South_side_of_Cockburn_Street_from_Old_Stamp_Office_Close_-_geograph.org.uk_-_2146380.jpg)
+
+## Surface library
+
+Environment lighting and surface scans come from [Poly Haven](https://polyhaven.com/license) under CC0. The unmodified images are named for their sources, with meter calibration and procedural weathering in the Blender shading trees. The API manifest in `assets/library.json` records original download URLs and digests, including candidates considered during look development. Run `python tools/credits.py` to check the locally available files.
+
+Fonts are redistributed under the SIL Open Font License 1.1. The licenses are included in `assets/fonts`. Lettering uses [EB Garamond](https://github.com/google/fonts/tree/main/ofl/ebgaramond), [Oswald](https://github.com/google/fonts/tree/main/ofl/oswald), and [Inter](https://github.com/google/fonts/tree/main/ofl/inter).

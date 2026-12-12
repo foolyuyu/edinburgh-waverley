@@ -11,3 +11,13 @@ __pycache__/
 /build/
 /raw/
 /tmp/
+assets/tiles/*
+!assets/tiles/*_color.jpg
+!assets/tiles/*_normal.jpg
+!assets/tiles/asphalt_0[24]_height.jpg
+!assets/tiles/asphalt_0[24]_rough.jpg
+!assets/tiles/concrete_pavement_02_height.jpg
+!assets/tiles/concrete_pavement_02_rough.jpg
+!assets/tiles/cobblestone_pavement_height.jpg
+!assets/tiles/cobblestone_pavement_rough.jpg
+!assets/tiles/kloofendal_overcast_puresky.hdr

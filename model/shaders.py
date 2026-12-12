@@ -133,14 +133,14 @@ class Finish(Graph):
         return True
     def paving(self):
         k=self.key
-        asphalt=k in ['Asphalt','Patch','Tarmac dark']
+        asphalt=k in ['Asphalt','Patch','Tarmac dark','Surface repair','Road joint','Blackened gutter','Tar']
         block=k.startswith('Sett ')
-        wet=block or k.startswith('Flag') or k in {'Walk','Setts','Asphalt','Tarmac dark','Patch','Grout','White paint','Old lines','Ochre paint','Studs'}
+        wet=asphalt or block or k in ('Crossing blocks','Paving repair') or k.startswith('Flag') or k in {'Walk','Setts','Asphalt','Tarmac dark','Patch','Grout','White paint','Old lines','Ochre paint','Studs'}
         if not wet:return False
         if block:tex='asphalt_04';scale=1.58;val=.235
         elif k=='Setts':tex='cobblestone_pavement';scale=2.95;val=.128
         elif asphalt:tex='asphalt_02';scale=3.48;val=.105
-        elif k=='Walk':tex='concrete_pavement_02';scale=2.66;val=.215
+        elif k in ('Walk','Crossing blocks','Paving repair'):tex='concrete_pavement_02';scale=2.66 if k=='Walk' else 1.937;val=.215
         else:tex='asphalt_04';scale=2.47;val=.229
         color,u=self.surface(tex,scale,val,0)
         if asphalt:
@@ -153,25 +153,44 @@ class Finish(Graph):
         pools=self.noise(.88,self.scale(self.pos,(1,.65,1)),detail=5.,rough=.61,warp=.44)
         height=self.add(self.mul(.49,pools),self.mul(.51,cloud))
         level=self.add(height,self.mul(ht,.045 if asphalt else .098))
-        puddle=self.remap(level,.427 if asphalt else .495,.481 if asphalt else .559,1.,0.)
-        if block:puddle=self.remap(level,.432,.481,.81,0.)
-        self.b('Base Color',self.mult(color,self.mult(self.remap(cloud,.28,.73,.65,1.18),self.mix(puddle,c(.86),c(.48)))))
+        puddle=self.remap(level,.401 if asphalt else .466,.467 if asphalt else .566,1.,0.)
+        if block:puddle=self.remap(level,.432,.512,.89,0.)
+        pigment=self.mult(color,self.mult(self.remap(cloud,.28,.73,.53,1.19),self.mix(puddle,c(.612 if asphalt else .73),c(.36))))
         nrm=self.tex(tex,'normal',u)
         rough=self.tex(tex,'rough',u)
-        dry=self.remap(rough,.18,.91,.185,.53 if asphalt else .378)
-        self.b('Roughness',self.mix(puddle,dry,c(.062)))
-        self.b('Coat Weight',self.mix(puddle,c(.12),c(.64)))
-        self.b('Coat Roughness',self.mix(puddle,c(.188),c(.045)))
+        dry=self.remap(rough,.18,.91,.427 if asphalt else .225,.812 if asphalt else .445)
+        if asphalt:
+            # Lift the aggregate out of the water film. Lateral seams and tyre noise are at real scale.
+            chips=self.noise(87.,detail=2.,rough=.57,warp=.129)
+            pigment=self.mult(pigment,self.remap(chips,.28,.738,.45,1.57))
+            t=self.remap(chips,.24,.72,.623,1.091)
+            dry=self.mul(t,dry)
+        self.b('Base Color',pigment)
+        self.b('Specular IOR Level',self.mix(puddle,c(.139 if asphalt else .338),c(.485)))
+        self.b('Roughness',self.mix(puddle,dry,c(.057)))
+        self.b('Coat Weight',self.mix(puddle,c(.0 if asphalt else .064),c(.53)))
+        self.b('Coat Roughness',self.mix(puddle,c(.376),c(.041)))
         self.b('Coat IOR',1.333)
-        n=self.n('NormalMap',{'Strength':self.mix(puddle,c(1.3 if k=='Setts' else .64),c(.055)),'Color':nrm}).outputs[0]
-        waviness=self.bump(self.noise(4.3,detail=3),.010,.7,n)
+        n=self.n('NormalMap',{'Strength':self.mix(puddle,c(1.16 if k=='Setts' else .86),c(.027)),'Color':nrm}).outputs[0]
+        if asphalt:n=self.bump(chips,.0047,self.mix(puddle,c(1.),c(.0)),n)
+        waviness=self.bump(self.noise(3.7,detail=3),.0063,.68,n)
         self.b('Normal',waviness)
-        self.b('Coat Normal',self.bump(self.noise(22,detail=2),.00067,.8,waviness))
+        self.b('Coat Normal',self.bump(self.noise(22,detail=2),.00039,.64,waviness))
         return True
     def apply(self):
         k=self.key
         if k in emission:
-            self.b('Emission Color',self.base);self.b('Emission Strength',emission[k][1])
+            if k in ('Soft','Honey','Office','Curtain glow','Lit'):
+                # Muted fabric, illumination pooling near a lamp and interrupted by folds.
+                w=self.noise(1.37,self.scale(self.pos,(1.,1.,.76)),detail=3.)
+                bands=self.noise(10.,self.scale(self.pos,(1.,1.,.031)),detail=2.,warp=.18)
+                variation=self.remap(self.noise(.217,detail=2.),.41,.69,.064,.792)
+                intensity=self.mul(variation,self.mul(self.remap(w,.29,.75,.076,1.33),self.remap(bands,.33,.66,1.2,.35)))
+                self.b('Base Color',self.mult(self.base,self.remap(w,.3,.68,.076,.369)))
+                self.b('Emission Color',self.base);self.b('Emission Strength',self.mul(intensity,emission[k][1]))
+                self.b('Coat Weight',.242);self.b('Coat Roughness',.107)
+            else:
+                self.b('Emission Color',self.base);self.b('Emission Strength',emission[k][1])
         elif k in ['Shop glass','Wet glass','Glass','Rail glass']:
             bs=self.n('BsdfTransparent')
             # A single sheet with an angle-dependent reflection and streaks.
@@ -202,7 +221,10 @@ class Finish(Graph):
                 self.b('Coat Weight',.13);self.b('Coat Roughness',.25)
             elif k in {'Leaves','Leaves A','Leaves B','Leaves C','Leaves D','Leaves E','Sycamore','Copperleaf','Russet leaf','Senescent','Fallen','Fallen B','Fallen C','Holly','Ivy','Lime','Heather','Fern','Spruce','Foliage'}:
                 self.b('Base Color',self.mult(self.base,self.remap(self.noise(1.6),.28,.68,.36,1.43)))
-                self.b('Sheen Weight',.11)
+                self.b('Sheen Weight',.064)
+                # A small amount of transmission keeps clusters airy in the skylight.
+                ff=self.n('BsdfTranslucent',{'Color':self.mult(self.base,c(1.48))})
+                self.put(self.out,0,self.n('MixShader',{0:.228,1:self.bs.outputs[0],2:ff.outputs[0]}).outputs[0])
         self.tidy(self.out)
 @lru_cache(None)
 def material(k):

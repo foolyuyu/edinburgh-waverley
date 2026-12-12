@@ -36,9 +36,9 @@ def config(scene):
     t=s.world.node_tree;g=Graph(t);t.nodes.clear()
     out=g.n('OutputWorld')
     vec=g.n('TexCoord').outputs['Generated']
-    m=g.n('Mapping',{'Vector':vec,'Rotation':(0,0,1.3)})
-    e=g.n('TexEnvironment',{'Vector':m.outputs[0]},image=image('kloofendal_overcast_puresky.hdr'))
-    bg=g.n('Background',{'Color':e.outputs[0],'Strength':.89})
+    m=g.n('Mapping',{'Vector':vec,'Rotation':(0,0,1.386),'Scale':(1.,1.,1.48)})
+    e=g.n('TexEnvironment',{'Vector':m.outputs[0]},image=image('kloppenheim_07_puresky_4k.hdr'))
+    bg=g.n('Background',{'Color':e.outputs[0],'Strength':3.498})
     g.put(out,0,bg.outputs[0])
     g.tidy(out)
     s.world.mist_settings.start=10.
@@ -52,16 +52,21 @@ def config(scene):
         a=nodes.new('CompositorNode'+t);a.location=x,y;a.label=name;a.name=name
         return a
     def wire(a,i,b,j):nt.links.new(a.outputs[i],b.inputs[j])
-    rl=cn('RLayers',-760,240,'Cycles · street')
-    mist=cn('Math',-480,-90,'Distance haze')
-    mist.operation='MULTIPLY';mist.inputs[1].default_value=.00104
-    wire(rl,'Depth',mist,0)
-    limit=cn('Math',-288,-136,'Maximum veil')
-    limit.operation='MINIMUM';limit.inputs[1].default_value=.41
-    wire(mist,0,limit,0)
-    mix=cn('MixRGB',-250,220,'Cold haar')
-    mix.blend_type='MIX';mix.inputs[2].default_value=(.431,.563,.712,1.)
-    wire(limit,0,mix,0);wire(rl,'Image',mix,1)
+    rl=cn('RLayers',-1540,240,'Cycles · street')
+    def calc(name,x,y,op,value,src):
+        m=cn('Math',x,y,name);m.operation=op;m.inputs[1].default_value=value
+        wire(src,0 if src!=rl else 'Depth',m,0)
+        return m
+    # Thin rain over the bridge, a thicker sea haar beyond the ridge. The sky remains ungraded.
+    mist=calc('Start over the rail cut',-1270,-293,'MULTIPLY',.001398,rl)
+    curve=calc('Valley falloff',-1060,-293,'POWER',2.49,mist)
+    limit=calc('Density limit',-860,-293,'MINIMUM',.617,curve)
+    horizon=calc('Geometry only',-861,-489,'LESS_THAN',1390.,rl)
+    mask=calc('Sky exclusion',-632,-273,'MULTIPLY',1.,limit)
+    wire(horizon,0,mask,1)
+    mix=cn('MixRGB',-315,220,'Sea mist')
+    mix.blend_type='MIX';mix.inputs[2].default_value=(.368,.467,.562,1.)
+    wire(mask,0,mix,0);wire(rl,'Image',mix,1)
     glow=cn('Glare',40,220,'Damp air')
     glow.glare_type='FOG_GLOW';glow.quality='HIGH'
     if 'Threshold' in glow.inputs:

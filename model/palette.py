@@ -16,3 +16,11 @@ shades({'Sett A':'585652','Sett B':'544e48','Sett C':'605e5a','Sett D':'555556',
 
 shades({'Pane chapel':'263442','Pane smoked':'383133'},.204,.28)
 shades({'Leaves A':'58673b','Sycamore':'70773c','Copperleaf':'815435','Russet leaf':'8b4e27','Senescent':'a57931'},.636)
+
+shades({'Crossing blocks':'898583','Road joint':'363435','Surface repair':'393737','Blackened gutter':'3f4041','Paving repair':'a39884','Worn red':'733b2e','Tar':'2d2a29'},.465)
+shades({'GPO red':'9b201b','Post red':'ae231c','Council black':'222524','Hinges':'252a2b','Sand paint':'cdc296','Cobalt':'103969','Payphone':'263541','Milk':'e1ddce','Barrier yellow':'c39633','Blue enamel':'163866','Roadsign':'eceae3','Flagstone':'75746f','Enamel green':'26453c','Reflector':'b63a31','Damaged':'563f33','New blue':'315168','Ink blue':'23344b','Salt white':'e2ded3','Bottle brown':'775230','Red flower':'a52d31','White flower':'dbcfae','Tour':'a73538','Petals':'b37489','Lit glass':'99b3b2','Open':'bfcada'},.413)
+shades({'Opal':'f1eee2','Parchment':'cec1a6','Printed':'a1aaac'},.59)
+shades({'Stainless':'9a9d9b','Chain':'71726f','Reflective':'b4b7b5','Hub':'c4c5be'},.225,.79)
+shades({'Bakelite':'111519','Bottle glass':'293632','Clear varnish':'362d23','Piano':'242527','Black rubber':'262423'},.235)
+emission.update({'Cool screen':('a0ccb9',.53),'Porcelain globe':('ffe1af',1.33),'Mantle light':('ffe4bd',4.172)})
+for n in ('Cool screen','Porcelain globe','Mantle light'):chips[n]=(emission[n][0],.27,0)

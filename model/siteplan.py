@@ -102,7 +102,9 @@ def zroad(x,y):
     my=ymarket(x)
     ma=zmarket(x)-.011*min(6.,abs(y-my))
     if y>3:
-        return lerp(ma,by,smoothstep((y-3)/9.)*(1-smoothstep((abs(x)-8)/5.)))
+        # Beyond the abutment use bridge levels right out to the railings. No transverse drop to Market St.
+        wet=smoothstep((y-3)/9.)*(1-smoothstep((abs(x)-8)/5.)*(1-smoothstep((y-11.)/9.)))
+        return lerp(ma,by,wet)
     if y>-6:return ma
     if y>-15 and (x< -18 or x>25):return ma
     if y<-111:

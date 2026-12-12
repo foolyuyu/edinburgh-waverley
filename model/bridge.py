@@ -18,12 +18,19 @@ def lamp(x,y,z,sign=1,h=7.86,on=True,mat='Cast'):
     rod([(-.218,7.276),(.296,7.276),(.82,7.26),(1.46,7.242),(1.697,7.22),(1.784,7.119),(1.784,6.986)],.046)
     rod([(.073,6.597),(.221,6.627),(.371,6.75),(.46,6.923),(.639,7.117),(.859,7.2),(1.326,7.249)])
     rod([(.017,7.589),(.513,7.426),(1.065,7.275)],.025)
-    for a,b,r in [(.234,6.939,.19),(.493,7.119,.104),(.933,7.389,.081)]:
+    # Cast scrolls, leaf tips and two beaded edges turn the triangular web into open work.
+    rod([(.143,7.209),(.143,6.529),(.389,6.781),(.682,6.982),(1.164,7.207)],.022)
+    rod([(.089,7.185),(.587,7.177),(1.243,7.179),(1.428,7.229)],.019)
+    for a,b,r in [(.274,6.946,.137),(.506,7.068,.085),(.477,6.865,.049),(.825,7.102,.047),(.225,6.713,.071),(.933,7.389,.081)]:
         rod([(a+cos(q)*r,b+sin(q)*r)for q in np.linspace(0,2*pi,16)],.022)
+    for a,b in [(.23,6.959),(.513,7.097),(.927,7.372)]:
+        for j in range(5):
+            t=j*tau/5
+            ball(mat,f.p((a+.041*cos(t))*S,0,z+(b+.041*sin(t))*S),.032,6,IRON)
     p=f.p(1.784*S,0)
-    spindle('Iron',*p,[(z+a*S,b*S)for a,b in [(6.588,.419),(6.607,.444),(6.656,.447),(6.684,.414),(6.731,.347),(6.861,.233),(6.913,.131),(7.043,.112)]],18,key=IRON)
-    spindle('Gas' if on else 'White rail',*p,[(z+a*S,b*S)for a,b in [(6.237,.077),(6.262,.148),(6.31,.227),(6.379,.292),(6.475,.339),(6.599,.349)]],16,key='Opal glass',smooth=True)
-    spindle('Iron',*p,[(z+6.187*S,.061),(z+6.225*S,.139),(z+6.268*S,.109)],12,key=IRON)
+    spindle('Iron',*p,[(z+a*S,b*S)for a,b in [(6.588,.496),(6.618,.501),(6.666,.434),(6.704,.381),(6.731,.325),(6.821,.254),(6.901,.26),(6.927,.225),(6.934,.12),(7.043,.112)]],18,key=IRON)
+    spindle('Mantle light' if on else 'White rail',*p,[(z+a*S,b*S)for a,b in [(6.302,.071),(6.321,.131),(6.372,.182),(6.441,.233),(6.485,.267),(6.599,.285)]],16,key='Opal glass',smooth=True)
+    spindle('Iron',*p,[(z+6.276*S,.061),(z+6.299*S,.096),(z+6.323*S,.081)],12,key=IRON)
     if on:light('Acorn lamp',xyz(p,z+6.107*S),(1,.673,.347),158,.31)
 def panel(f,z0,z1,mat='White rail',kind=0):
     L=f.L;n=max(1,round(L/2.389))
@@ -70,7 +77,7 @@ def parapets():
     group(B+'/02  Lamps')
     for (x,y),t in points:
         if t.get('highway')=='street_lamp' and -9<=x<10 and 14<=y<203:lamp(x,y,zside(x,y),1 if x<0 else -1,7.84,True)
-    for x,y in [(11.762,6.61),(-19.08,3.97)]:lamp(x,y,zside(x,y),-1 if x>0 else 1,7.397)
+    for x,y in [(11.83,6.814),(-19.08,3.71)]:lamp(x,y,zside(x,y),-1 if x>0 else 1,7.397)
     # Painted crossing poles with Belisha beacons.
     group(B+'/03  Crossing')
     for x in [-5.771,5.854]:
@@ -92,10 +99,13 @@ def deck():
     group(B+'/04  Ironwork under the bridge')
     for j,y in enumerate(np.arange(15.9,156.,4.01)):
         z=zbridge(y)
-        box('Granite',1.55,y,z-.58,22.093,4.039,.983,0,WALL)
+        # Incline the upper deck with the road. A flat four metre bay would emerge through the asphalt.
+        for j0 in range(2):
+            y0=y-2.022+2.022*j0
+            obox('Granite',(1.55,y0+1.011,zbridge(y0+1.011)-.697),(11.0465,0,0),(0,1.012,(zbridge(y0+2.022)-zbridge(y0))*.5),(0,0,.478),WALL)
         for x in (-9.38,12.45):
-            box('Iron green',x,y,z-.869,.227,4.013,1.378,0,IRON)
-            for h in [-.178,-1.518]:box('Iron',x,y,z+h,.531,4.021,.125,0,IRON)
+            box('Iron green',x,y,z-1.025,.227,4.013,1.378,0,IRON)
+            for h in [-.355,-1.538]:box('Iron',x,y,z+h,.531,4.021,.125,0,IRON)
         box('Iron green',1.53,y,z-1.283,21.558,.186,.91,0,IRON)
         box('Iron dark',1.53,y,z-1.709,21.711,.461,.114,0,IRON)
     for y in [26.914,56.627,80.583,107.576,138.354]:
@@ -263,23 +273,46 @@ def station():
     triangulated('Leaded',Polygon([(44.76,5.42),(79.91,4.12),(140.485,3.451),(140.551,18.976),(80.052,20.57),(44.708,21.941)]),5.217,key=ROOF)
     group(B+'/09  The Booking Office')
     f=Frame((12.712,102.343),(12.851,81.194))
-    arcade(f,.01,4.387,6,'Silver','Pallor',2)
+    arcade(f,.01,4.387,6,'Render','Whitewash',2)
+    for u in np.linspace(.044,f.L-.073,7):
+        for off in (-.227,.227):
+            pilaster(f,u+off,-.134,3.872,.246,.196,'Whitewash')
+    for j in range(7):
+        a,b=f.p(j*f.L/6,-.223)
+        spindle('Iron green',a,b,[(5.213,.12),(5.38,.111),(5.415,.092),(5.491,.074),(5.612,.054),(6.507,.031),(6.594,.069),(6.682,.071),(6.721,.109)],10,key=IRON)
+        ball('Porcelain globe',(a,b,6.886),.199,14,IRON)
+    ledge(f,5.315,'Whitewash',.376,.236)
+    ledge(f,5.487,'Cap',.418,.152)
     for x in [5.291,12.279,15.892]:
         f.b('Iron green',x,.198,2.817,2.711,.179,.576,SHOP)
         f.txt('THE  BOOKING  OFFICE',x,2.826,.31,.224,'Gilt','Roman',2.484)
     ledge(f,4.395,'Iron green',.236,.171)
-    f.b('Iron green',f.L*.5,.155,4.944,f.L-.3,.18,.737,SHOP)
+    f.b('Iron green',f.L*.5,.155,4.944,f.L-.3,.18,.644,SHOP)
     f.txt('T H E    B O O K I N G    O F F I C E',f.L*.5,4.941,.254,.624,'Gilt','Roman',f.L*.86,.012)
     for a,b in [((12.709,102.341),(21.223,102.279)),((21.223,102.279),(21.137,110.792)),((21.137,110.792),(30.033,110.894)),((30.033,110.894),(30.355,74.47)),((30.355,74.47),(23.244,74.53)),((23.244,74.53),(23.188,81.204)),((23.188,81.204),(12.851,81.194))]:
-        g=Frame(b,a);arcade(g,-.248,4.386,max(2,round(g.L/3.485)),'Silver','Sill',-1,False)
+        g=Frame(b,a)
+        if a==(12.709,102.341):
+            g.pane('Render',0,g.L,-2.,5.326,0,WALL)
+            for q in (g.L-.215,g.L-1.041,g.L-3.486,g.L-4.198,g.L-6.761,g.L-7.354):
+                pilaster(g,q,-.53,4.144,.332,.171,'Whitewash')
+            for q in (g.L-2.259,g.L-5.501):
+                g.pane('Pane',q-.864,q+.864,.481,2.912,.089,GLASS)
+                archfill(g,q,2.912,.864,.089,'Pane')
+                arch(g,q,2.912,.864,.118,.15,'Whitewash')
+                g.b('Sash',q,.104,2.906,1.727,.071,.094,TIMBER)
+                for d0 in (-.418,.418):
+                    g.b('Sash',q+d0,.113,1.693,.038,.037,2.414,TIMBER)
+                ledge(g,.482,'Whitewash',.21,.156,q-1.112,q+1.112)
+            for z0,d0 in [(4.164,.257),(4.381,.191),(5.313,.322),(5.467,.369)]:ledge(g,z0,'Whitewash',d0,.169)
+        else:arcade(g,-.248,4.386,max(2,round(g.L/3.485)),'Silver','Sill',-1,False)
         g.pane('Base',0,g.L,-10.612,-1.134,0,WALL)
     triangulated('Leaded',footprint(377738789),4.359,key=ROOF)
     for x in (16.634,20.617,24.697):
         box('Leaded',x,91.842,4.662,1.202,13.051,.51,0,ROOF)
     # Bronze caps and gilded letters face the descent south from Princes Street.
     f=Frame((21.223,102.279),(12.709,102.341))
-    f.b('Iron green',f.L/2,.313,4.871,f.L,.156,.617,SHOP)
-    f.txt('BOOKING OFFICE',f.L/2,4.864,.438,.56,'Gilt','Roman',f.L-.44,.018)
+    f.b('Render',f.L/2,.123,4.871,f.L,.156,.681,SHOP)
+    f.txt('THE  BOOKING  OFFICE',f.L/2,4.864,.219,.409,'Coal','Roman',f.L-.44,.018)
     for x in [1.805,8.106,14.263,19.557]:wall_lamp(Frame((12.712,102.343),(12.851,81.194)),x,3.666,.787,.52)
     world.status()
 def build():

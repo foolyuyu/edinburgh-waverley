@@ -4,7 +4,7 @@ def shots():
     def shot(name,p,q,fl,shift=0):
         i=len(world.cams)+1
         world.cams.append(['%02d  '%i+name,i,p,q,fl,shift])
-    shot('Waverley Bridge',(4.022,127.33,zroad(4.022,127.33)+1.644),(5.628,-18.5,10.8),45,.026)
+    shot('Waverley Bridge',(3.3087,162.6512,zroad(3.3087,162.6512)+1.554),(3.6957,-15.,10.756),52.852,.0006)
     shot('The approach',(3.91,49.18,zroad(3.91,49.18)+1.67),(3.12,-17.,8.14),31,.042)
     shot('Market Street',(1.236,3.213,zroad(1.236,3.213)+1.64),(2.,-18.,6.12),20.6,.104)
     shot('Cockburn Hotel',(-2.971,-4.94,zroad(-2.971,-4.94)+1.695),(13.68,-15.596,7.607),23.1,.132)
@@ -32,7 +32,7 @@ def shots():
     shot('The Tron',(112.409,-137.066,24.512),(190.08,-147.407,34.726),31.,.082)
     shot('Edinburgh Waverley gate',(146.683,-8.84,-.691),(153.315,4.593,1.09),31.22,.018)
     shot('Princes Street Gardens',(-12.437,140.279,3.463),(-61.32,163.52,18.66),23.8,.047)
-    shot('At the northern end',(5.335,183.965,5.856),(3.896,-43.13,13.542),58.362,.034)
+    shot('At the northern end',(2.267,176.224,4.978),(4.113,-43.13,12.142),41.16,.024)
     shot('Station hotel',(12.579,104.814,3.121),(133.22,173.336,21.039),40.,.012)
     shot('Gothic skyline',(-22.338,47.018,17.631),(-77.26,186.,28.581),34.136,.061)
     shot('East Princes Street Gardens',(-7.711,81.494,1.29),(-95.19,-23.554,19.45),28.49,.037)
@@ -42,8 +42,12 @@ def shots():
     shot('The eastern window',(44.039,-149.317,27.413),(18.153,-155.892,34.261),20.114,.061)
     shot('The west door',(-80.721,-147.943,30.206),(-41.807,-153.567,37.218),24.19,.046)
     shot('The church and the closes',(-67.13,-89.421,62.811),(-1.92,-156.834,37.831),24.773,.083)
+    shot('By the Booking Office',(4.022,127.33,zroad(4.022,127.33)+1.644),(5.628,-18.5,10.8),45,.026)
+    shot('Across the taxi rank',(2.27,118.03,zroad(2.27,118.03)+1.619),(3.28,72.91,3.418),32.3,.049)
+    shot('Foot of the bridge',(6.987,41.94,zside(6.987,41.94)+1.729),(.16,-5.046,5.775),28.61,.062)
+    shot('The middle crossing',(-1.738,83.881,zroad(-1.738,83.881)+1.594),(8.5,114.72,3.213),33.,.047)
 def main():
-    import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon,gardens
+    import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon,gardens,promenade
     world.start()
     ground.roads()
     rng.seed(1856)
@@ -65,6 +69,7 @@ def main():
     mound.build()
     horizon.build()
     gardens.build()
+    promenade.build()
     shots()
     world.done()
 if __name__=='__main__':main()

@@ -50,6 +50,13 @@ def region():
     # Curved kerb returns at the small roundabout and at the junction with the Mile.
     p=unary_union([bridge.line.buffer(5.36),market.line.buffer(4.14),Point(.0,.0).buffer(8.24),cock.line.buffer(3.41),high.line.buffer(4.25)])
     lanes=p.buffer(3.35,quad_segs=12).buffer(-3.35,quad_segs=12).simplify(.024)
+    # Fitted using the northbound kerb, telephone and road markings as tie points.
+    fan=Polygon([(-4.,51.),(4.96,51.),(5.782,108.),(5.749,175.),(5.376,190.),(-4.55,190.)])
+    lanes=lanes.union(fan)
+    # Kerb build-outs at the end of the pedestrian section. Include the taxi rank on its south side.
+    for sgn,a,b in [(1,78.441,117.812),(-1,72.841,105.874)]:
+        buildout=Polygon([(sgn*8.,a-1.21),(sgn*3.69,a+.08),(sgn*3.203,a+.822),(sgn*3.212,b-.62),(sgn*3.682,b),(sgn*7.6,b+.129)])
+        lanes=lanes.difference(buildout.buffer(.28).buffer(-.28))
     side=unary_union([bridge.line.buffer(12.32),market.line.buffer(12.15),cock.line.buffer(11.86),high.line.buffer(13.48),Point(1,-40).buffer(12),extent(-31,-33.6,-1,-28.6),extent(0,-52,31,-33)])
     # Gaps for the rail cutting, the garden and the flights between the old closes.
     side=side.difference(extent(-45,14,-9.57,122)).difference(extent(12.94,22.5,31,128))
@@ -126,19 +133,28 @@ def flagstones(s):
                     w+=1
             y+=spacing
     # Separate bonds follow changes in street direction. Less exposed areas use a scanned paving material.
-    jobs=[(-11,5,13.5,126,pi/2,.66),(-54,-12,83,5,.055,.69),(-60,-22,-5,-12,.06,.66),(-5,-38,40,-12,-1.16,.63),(-6,-50,16,-38,-.69,.63),(16,-69,64,-38,-.28,.63),(64,-83,124,-38,-.28,.69),(124,-87,155,-53,-.48,.66),(155,-128,178,-53,-1.4,.65)]
+    jobs=[(-11,5,13.5,196.3,pi/2,.66),(-54,-12,83,5,.055,.69),(-60,-22,-5,-12,.06,.66),(-5,-38,40,-12,-1.16,.63),(-6,-50,16,-38,-.69,.63),(16,-69,64,-38,-.28,.63),(64,-83,124,-38,-.28,.69),(124,-87,155,-53,-.48,.66),(155,-128,178,-53,-1.4,.65)]
     for a,b,c,d,rot,h in jobs:
         layer('Handset • %02d'%int(1+w//800))
         tiles(s.intersection(extent(a,b,c,d)),rot,(a,b),h)
 def markings():
     group(M+'/06  Road paint')
     # dashed axial marking and the no-waiting lines
-    stripe(LineString([(.06,42),(.06,121)]),1,74,.114,dash=3.6,space=5.7)
+    stripe(LineString([(.06,42),(.06,72)]),1,27,.114,dash=3.6,space=5.7)
+    stripe(LineString([(-.253,109),(-.371,183)]),1,68,.117,dash=3.6,space=5.7)
+    for j in range(3):
+        a=109.02+j*.172
+        paint((-4.647,a),(3.077,a),.048,'Iron',.012)
+    # Yellow paint from an earlier lane layout remains on the north approach.
+    for j in range(10):
+        a=109.673+j*3.43
+        paint((-2.71,a),(-2.71,a+1.29),.083,'Old lines')
     for s in (-1,1):
         for d in (4.92,5.15):
             x=.09+s*d
             paint((x,25),(x,64),.077,'Ochre paint')
-            paint((x,82),(x,131.8),.076,'Ochre paint')
+            x+=.361 if s==1 else 0.
+            paint((x,118.2 if s==1 else 106.1),(x,186.8),.076,'Ochre paint')
         for x in (.20,4.49):
             stroke([(.1+s*(x+.39*(i%2-.5)),15.45+2.64*i) for i in range(10)],.092)
         paint((s*.25,15.15),(s*4.78,15.15),.22)
@@ -186,7 +202,10 @@ def roads():
     asphalt=lanes.difference(sets)
     for p in (asphalt,sets):
         if p.is_empty:continue
-        if p is asphalt:paving(p,'Asphalt',zroad,.89,k='Tarmac',side=True)
+        if p is asphalt:
+            cross=p.intersection(extent(-7.,72.7,7.,109.02))
+            paving(p.difference(cross),'Asphalt',zroad,.78,k='Tarmac',side=True)
+            paving(cross,'Crossing blocks',zroad,.592,k='Station crossing',side=True)
         else:
             def uvs(x,y):
                 if y<-127 and (x<160 or x>172 or y<-134):return x,y
@@ -195,7 +214,7 @@ def roads():
             paving(p,'Setts',zroad,.63,uvs,'Granite setts',True)
     group(M+'/02  Footways')
     s=sidewalks.difference(lanes.buffer(.13))
-    paved=s.intersection(unary_union([extent(-11,5,13.5,126),extent(-54,-12,83,5),extent(-60,-22,-5,-12),extent(-5,-50,40,-12),extent(16,-69,64,-38),extent(64,-83,124,-38),extent(124,-87,155,-53),extent(155,-128,178,-53)]))
+    paved=s.intersection(unary_union([extent(-11,5,13.5,196.3),extent(-54,-12,83,5),extent(-60,-22,-5,-12),extent(-5,-50,40,-12),extent(16,-69,64,-38),extent(64,-83,124,-38),extent(124,-87,155,-53),extent(155,-128,178,-53)]))
     paving(paved,'Grout',lambda x,y:zside(x,y)-.014,.86,k='Pointing',side=True)
     paving(s.difference(paved),'Walk',zside,1.02,k='Sandstone pavement',side=True)
     flagstones(paved.difference(lanes.buffer(.255)))

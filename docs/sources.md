@@ -75,3 +75,18 @@ These additional Commons studies informed the side and reverse views, including 
 - [File:St Giles Cathedral - 01.jpg](https://commons.wikimedia.org/wiki/File:St_Giles_Cathedral_-_01.jpg)
 - [File:St Giles' Cathedral - aerial - 2025-04-19 04.jpg](https://commons.wikimedia.org/wiki/File:St_Giles%27_Cathedral_-_aerial_-_2025-04-19_04.jpg)
 - [File:St Giles Cathedral - 04.jpg](https://commons.wikimedia.org/wiki/File:St_Giles_Cathedral_-_04.jpg)
+
+
+## The north approach
+
+The bridge camera has no survey-grade exterior orientation. A robust least-squares fit of the crown, pavilion, spires, public telephone, lamp columns and street level in the rainy southward photograph gives a camera near local (3.31, 162.65) at about 1.55 m eye height with a 52.85 mm rectilinear lens on a 36 mm gate. This estimates a viewpoint from the available public photograph. Construction dates and apparatus in the comparative views differ. The model keeps modern pedestrian build-outs, the telephone, the station pub and the historic filigree lamps together as a single interpretation.
+
+- [Crowds of people in Edinburgh - geograph.org.uk - 3570807.jpg](https://commons.wikimedia.org/wiki/File:Crowds_of_people_in_Edinburgh_-_geograph.org.uk_-_3570807.jpg)
+- [Jimmy Chung's Restaurant - geograph.org.uk - 2479301.jpg](https://commons.wikimedia.org/wiki/File:Jimmy_Chung%27s_Restaurant_-_geograph.org.uk_-_2479301.jpg)
+- [Saturday afternoon in Edinburgh (50151278758).jpg](https://commons.wikimedia.org/wiki/File:Saturday_afternoon_in_Edinburgh_%2850151278758%29.jpg)
+- [Saturday afternoon in Edinburgh (50151278903).jpg](https://commons.wikimedia.org/wiki/File:Saturday_afternoon_in_Edinburgh_%2850151278903%29.jpg)
+- [Steps at Waverley Bridge - geograph.org.uk - 982387.jpg](https://commons.wikimedia.org/wiki/File:Steps_at_Waverley_Bridge_-_geograph.org.uk_-_982387.jpg)
+- [The Streets of Edinburgh (50152051517).jpg](https://commons.wikimedia.org/wiki/File:The_Streets_of_Edinburgh_%2850152051517%29.jpg)
+- [Waverley Bridge - geograph.org.uk - 6312059.jpg](https://commons.wikimedia.org/wiki/File:Waverley_Bridge_-_geograph.org.uk_-_6312059.jpg)
+- [Waverley Bridge, Edinburgh - geograph.org.uk - 7085894.jpg](https://commons.wikimedia.org/wiki/File:Waverley_Bridge%2C_Edinburgh_-_geograph.org.uk_-_7085894.jpg)
+- [Waverley Bridge.jpg](https://commons.wikimedia.org/wiki/File:Waverley_Bridge.jpg)

@@ -378,5 +378,10 @@
     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_asphalt/worn_asphalt_rough_1k.jpg",
     "md5": "7a1258305d51852b6378508d57dcbe2e",
     "size": 480395
+  },
+  "kloppenheim_07_puresky_4k.hdr": {
+    "size": 19356904,
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/kloppenheim_07_puresky_4k.hdr",
+    "md5": "f88d16589849778174261f25a676f2b4"
   }
 }

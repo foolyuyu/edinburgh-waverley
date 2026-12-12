@@ -16,12 +16,12 @@ def shots():
     shot('Above the railway',(-54.,96.,69.),(24,-35.,11.37),26.7,0)
     shot('The station',(13.,-4.,zroad(13.,-4.)+1.6),(48.12,-1.8,2.89),26.2,.114)
     shot('Market to the Mound',(62.,-2.,zmarket(62.)+1.713),(16.,-5.89,5.9),34.,.083)
-    shot('Down the closes',(10.004,-74.5,17.03),(11.097,-42.72,7.52),28.,.02)
+    shot('Down the closes',(9.132,-74.5,18.148),(11.652,-42.72,7.98),27.,.037)
     shot('Looking back',(99.327,-61.16,12.286),(56.982,-51.332,10.82),32.,.092)
     shot('The high bend',(146.153,-80.019,16.409),(167.622,-109.31,21.84),24.8,.098)
     shot('High Street',(162.,-138.,21.83),(51.,-138.,33.97),32.,.072)
 def main():
-    import ground,gateway,ridge,crown,bridge,rows
+    import ground,gateway,ridge,crown,bridge,rows,land
     world.start()
     ground.roads()
     rng.seed(1856)
@@ -34,6 +34,7 @@ def main():
     bridge.build()
     rows.build()
     ground.granite_setts()
+    land.build()
     shots()
     world.done()
 if __name__=='__main__':main()

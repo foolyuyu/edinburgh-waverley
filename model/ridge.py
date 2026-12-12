@@ -2,6 +2,7 @@
 from gateway import *
 C='03  City Chambers and the closes'
 def stair(name,A,B,z0,z1,n,w,m='Kerb B',hand=True,sides=True,land=0):
+    steps.append((A,B,z0,z1,w))
     f=Frame(A,B);dz=(z1-z0)/n
     # place a brief landing between runs without altering the upper threshold
     extra=(n-1)//land if land else 0
@@ -34,6 +35,7 @@ def warriston():
     group(C+'/01  Warriston’s Close · 98 risers')
     stair('Warriston', (10.993,-45.73),(9.973,-81.839),4.606,19.386,98,5.108,'Kerb',True,True,24)
     def landing(a,b,z0,z1,w):
+        steps.append((a,b,z0,z1,w))
         f=Frame(a,b)
         beam('Walk',xyz(a,z0-.108),xyz(b,z1-.108),w,.237,WALL)
     landing((10,-81.557),(9.81,-91.881),19.37,20.92,5.18)
@@ -50,6 +52,9 @@ def warriston():
     for i in range(18):
         x=i*f.L/18;z=lerp(4.66,19.436,(i+.5)/18)
         f.b('Damp',x+f.L/36,-.37,z-2.71,f.L/18+.012,1.05,6.34,WALL)
+    steps.extend([((-7.744,-31.975),(-27.589,-32.524),6.21,6.357,3.619),
+                  ((-27.352,-47.3),(-27.35,-61.813),9.955,11.744,2.91),
+                  ((-25.3,-112.74),(-24.74,-127.08),25.38,27.698,3.762)])
     # The lane a little further west rises immediately after the Hotel.
     group(C+'/02  Advocate’s Close')
     stair('Turn',(.224,-31.689),(-7.89,-31.994),3.079,6.21,21,3.558,'Kerb B',False,False)

@@ -7,6 +7,8 @@ from bisect import bisect_left
 from functools import lru_cache
 plan=json.loads((ROOT/'survey/plan.json').read_text())
 ways={int(k):v for k,v in plan['ways'].items()}
+ways.update({int(k):v for k,v in json.loads((ROOT/'survey/context.json').read_text())['ways'].items()})
+steps=[]
 points=plan['points'].values()
 height=np.load(ROOT/'survey/height.npz')
 dsm=height['surface'];dem=height['ground']
@@ -65,7 +67,7 @@ class Alignment:
 # Original centreline is mildly offset in the bridge mouth. Fit the symmetric kerbs.
 bridge=Alignment(section([(0.,-.5),(.2,12),(.15,33),(.15,66),(.1,94),(.0,128),(.0,176),(.1,214)]))
 market=Alignment(section(joinways([3908331,4235348])))
-high=Alignment(section(joinways([2956321,4827442,355968075,1325614179,4791806,1103529518])))
+high=Alignment(section(joinways([-2956310,4791807,2956321,4827442,355968075,1325614179,4791806,1103529518])))
 cb0=joinways([-1498438113,-4235347])
 cbz=[.78,1.26,1.42,1.72,1.90,2.36,2.67,2.93,3.47,3.88,4.36,4.70,5.20,5.55,6.,7.09,8.27,8.78,9.76,10.53,10.74,11.83,12.8,13.76,14.44,14.87,15.48,16.12,16.38,16.61,17.02,17.46,17.79,20.]
 assert len(cb0)==len(cbz),len(cb0)
@@ -73,7 +75,7 @@ cock=Alignment(section(cb0,.35))
 cock.profile=smooth([(cock.line.project(Point(p)),z) for p,z in zip(cb0,cbz)])
 bz=smooth([(-10,1.3),(0,.78),(7.3,.44),(11,.29),(25.9,-.22),(34,-.28),(58,-.37),(72,-.34),(85,-.18),(95,-.02),(108,.15),(120,.4),(135,1.02),(150,1.7),(170,2.9),(190,4.5),(210,5.92),(230,6.)])
 mz=smooth([(-245,20),(-220,17.94),(-194,16.35),(-157.4,13.22),(-53.8,4.53),(-31,2.8),(-22.6,2.21),(-13.3,1.61),(-6.6,1.14),(0,.78),(7.9,.48),(14,.18),(20.4,-.19),(28.4,-.64),(40.2,-1.51),(49,-2.03),(59.3,-2.62),(80.8,-3.57),(90,-3.48),(106,-3.11),(117.7,-2.9),(180,-1.63),(225,-.79),(252,-.71)])
-hz=smooth([(-145,30.7),(-75,28.47),(-45,27.9),(-11,27.33),(18,26.57),(42,25.86),(95,23.48),(115,22.46),(147,20.86),(165,20.),(205,18.05),(245,16.)])
+hz=smooth([(-247,34.6),(-215,33.163),(-178,32.048),(-145,30.7),(-75,28.47),(-45,27.9),(-11,27.33),(18,26.57),(42,25.86),(95,23.48),(115,22.46),(147,20.86),(165,20.),(205,18.05),(245,16.)])
 myl=[(p[0],p[1])for p in market.ps];hyl=[(p[0],p[1])for p in high.ps]
 def zbridge(y):return sample(bz,y)
 def zmarket(x):return sample(mz,x)
@@ -117,7 +119,12 @@ def zroad(x,y):
         alpha=lerp(alpha,1.,smoothstep((-y-20.)/9.))
         c0=lerp(c0,zc(x,y),smoothstep((-y-24.)/7.))
         return lerp(ma,c0,alpha)
-    return zc(x,y)
+    z=zc(x,y)
+    if -50<y<-37 and 5<x<17:
+        z+=.658*smoothstep((-y-39.8)/5.89)*smoothstep((6.-abs(x-10.98))/3.1)
+    if -36<y<-30 and -8<x<4:
+        z+=.326*smoothstep((-y-30.)/1.6)*smoothstep((4.-x)/3.4)
+    return z
 def zside(x,y):return zroad(x,y)+.137
 def gnd(x,y):
     if abs(x)<14 and y>=3:return zbridge(y)

@@ -18,6 +18,24 @@ def flag(f,x,d,z,h=3.,scale=.86):
             for t in [a,1-a]:
                 u=t+(b-a)*(1 if t==a else -1)
                 face('White',[q(a,clamp(t-.078),k*.005),q(b,clamp(u-.078),k*.005),q(b,clamp(u+.078),k*.005),q(a,clamp(t+.078),k*.005)],key=IRON)
+def granite_entry(f,x,z,width):
+    # Set the risers using the actual pavement at the lower nosing. A continuous plinth seals the returns.
+    pavement=min(zside(*f.p(x+s*width*.46,.91)) for s in [-1,1])
+    delta=z+.024-pavement
+    count=max(1,min(9,ceil(delta/.164)))
+    for j in range(count):
+        top=z+.014-j*max(.096,delta/count)
+        w=width+.19+.037*j
+        depth=.329+j*.304
+        f.b('Weather',x,depth*.5-.063,top-(top-pavement+.241)*.5,w,depth+.145,top-pavement+.242,TRIM)
+        f.b('Kerb B',x,depth-.132,top-.026,w+.047,.359,.061,TRIM)
+    if count>3:
+        for d in [-1.,1.]:
+            u=x+d*(width*.5+.061)
+            for a,h in [(.13,z+.963),(.28+(count-1)*.305,pavement+1.029)]:
+                f.cyl('Cast',u,a,h-1.129,h,.027,9,IRON)
+                ball('Cast',f.p(u,a,h),.05,7,IRON)
+            tube('Iron',f.p(u,.13,z+.963),f.p(u,.28+(count-1)*.305,pavement+1.029),.034,9,key=IRON)
 def north_turret():
     group(G+'/01  Former Cockburn Hotel · round stair')
     x,y=12.96,-15.77;r=3.275;z0=.062;z1=12.68
@@ -39,6 +57,7 @@ def north_turret():
         else:f.pane('Silver',0,f.L,4.54,z1,0,WALL)
         if i==5:
             door(f,w,1.387,1.536,3.491,'Blue','Band',True,'1')
+            granite_entry(f,w,1.387,1.697)
             f.ring('Band',w,5.575,.071,.817,.796,.099,.123,ORN)
             f.b('Granite',w,.121,5.562,.552,.157,.55,ORN)
             ball('Pallor',f.p(w,.182,5.579),(.131,.162,.219),9,ORN)
@@ -118,6 +137,7 @@ def hotel_east():
     # Three-storey bay window and the old hotel entrance set into the rise
     pierce(f,[(3.4,10.717,1.084,2.194)],.482,14.715,'Silver',3,panes=1)
     door(f,3.42,2.484,1.698,3.05,'Prussian','Sill',True,'')
+    granite_entry(f,3.42,2.484,1.788)
     oriel(f,3.44,5.984,9.223,4.127,.852,'Sill','Sash B',1,True,5)
     gable(f,3.42,14.532,6.253,4.72,'Silver',.41,'step',win=True)
     arch(f,3.4,12.911,.64,.166,.133,'Pallor',.75,13)

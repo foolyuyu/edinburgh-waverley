@@ -46,3 +46,7 @@ The following photographs on Wikimedia Commons were used for visual comparison o
 Environment lighting and surface scans come from [Poly Haven](https://polyhaven.com/license) under CC0. The unmodified images are named for their sources, with meter calibration and procedural weathering in the Blender shading trees. The API manifest in `assets/library.json` records original download URLs and digests, including candidates considered during look development. Run `python tools/credits.py` to check the locally available files.
 
 Fonts are redistributed under the SIL Open Font License 1.1. The licenses are included in `assets/fonts`. Lettering uses [EB Garamond](https://github.com/google/fonts/tree/main/ofl/ebgaramond), [Oswald](https://github.com/google/fonts/tree/main/ofl/oswald), and [Inter](https://github.com/google/fonts/tree/main/ofl/inter).
+
+## Northern context
+
+The north-facing views include a second [OpenStreetMap extract](https://api.openstreetmap.org/api/0.6/map.json?bbox=-3.197,55.9522,-3.1868,55.9553) continuing north of the railway to Princes Street. The resulting frozen footprints in `survey/context.json` are also © OpenStreetMap contributors, ODbL 1.0. Save the second download as `raw/north.json`, then run `python tools/context.py raw` after registering the main survey. Negative identifiers in this file denote relation outers. The buildings outside the dense elevation survey use estimated levels.

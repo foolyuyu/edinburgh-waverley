@@ -206,6 +206,8 @@ def streetlot(spec,idx,mark=False):
         t.txt('S O U T H E R N   C R O S S',t.L*.5,zmid+4.121,.51,.341,'Gilt','Roman',t.L-.411)
 def close_steps():
     group(N+'/27  Fleshmarket Close')
+    steps.extend([((155.618,-30.94),(155.53,-45.62),4.54,7.776,2.737),
+                  ((154.34,-73.731),(153.554,-80.469),14.605,15.67,2.89)])
     stair('Station',(155.327,-10.155),(155.618,-30.93),-1.801,4.539,39,2.817,'Kerb B',False,True,17)
     beam('Walk',(155.618,-30.94,4.414),(155.53,-45.62,7.652),2.737,.31,WALL)
     stair('Fleshmarket',(155.53,-45.66),(154.34,-73.731),7.76,14.598,38,2.746,'Kerb',False,True,19)

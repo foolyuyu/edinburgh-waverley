@@ -84,7 +84,9 @@ class Finish(Graph):
     def surface(self,tex,tile,value,normal=1.,u=None):
         uv=self.scale(self.uv,(1/tile,1/tile,1)) if u is None else u
         pic=self.tex(tex,'color',uv)
-        tint=self.mult(pic,tuple(x/value for x in self.base[:3])+(1.,))
+        mono=self.n('RGBToBW',{0:pic}).outputs[0]
+        hue=self.mix(.79,pic,mono)
+        tint=self.mult(hue,tuple(x/value for x in self.base[:3])+(1.,))
         if normal:
             nm=self.n('NormalMap',{'Color':self.tex(tex,'normal',uv),'Strength':normal}).outputs[0]
             self.b('Normal',nm)
@@ -96,9 +98,11 @@ class Finish(Graph):
         rain=self.noise(2.6,p,4.5,.66,.26)
         layer=self.noise(.38,detail=6.5,rough=.7,warp=.33)
         mix=self.add(self.mul(rain,.53),self.mul(layer,.47))
-        dark=self.remap(mix,.355,.64,1.19,max(.08,1-.76*soot))
+        dark=self.remap(mix,.374,.623,1.21,max(.05,1-.89*soot))
         dye=self.mix(self.remap(layer,.36,.64,0,1),(1.13,1.03,.89,1),(.8,.84,.91,1))
-        self.b('Base Color',self.mult(self.mult(tint,dark),dye))
+        deposits=self.noise(.146,self.scale(self.pos,(1.4,1.4,.66)),detail=4.2,rough=.67)
+        bloom=self.remap(deposits,.41,.67,1.,.415)
+        self.b('Base Color',self.mult(self.mult(tint,self.mul(bloom,dark)),dye))
         self.b('Roughness',self.remap(mix,.27,.69,.83,.47))
     def stone(self):
         k=self.key
@@ -172,12 +176,12 @@ class Finish(Graph):
             self.b('Metallic',.82);self.b('Base Color',(.64,.67,.68,1))
             self.b('Normal',self.bump(self.noise(1.8,detail=2),.012,.62))
             fres=self.n('Fresnel',{'IOR':1.51}).outputs[0]
-            f=self.remap(fres,0.,1.,(.085 if k=='Shop glass' else .17),1.)
+            f=self.remap(fres,0.,1.,(.062 if k=='Shop glass' else .079),1.)
             mx=self.n('MixShader',{0:f,1:bs.outputs[0],2:self.bs.outputs[0]}).outputs[0]
             self.put(self.out,0,mx)
         elif k.startswith('Pane') or k in {'Skylight','Train glass','Mirror'}:
-            self.b('Metallic',.24);self.b('Roughness',.142)
-            self.b('Coat Weight',.82);self.b('Coat Roughness',.078)
+            self.b('Metallic',.24);self.b('Roughness',.192)
+            self.b('Coat Weight',.37);self.b('Coat Roughness',.078)
             w=self.noise(.93,self.scale(self.pos,(3.6,3.6,1)),detail=2.,warp=.46)
             self.b('Normal',self.bump(w,.018,.76))
             self.b('Base Color',self.mult(self.base,self.remap(w,.32,.68,.46,1.29)))

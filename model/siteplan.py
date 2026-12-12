@@ -102,13 +102,21 @@ def zroad(x,y):
     if y>3:
         return lerp(ma,by,smoothstep((y-3)/9.)*(1-smoothstep((abs(x)-8)/5.)))
     if y>-6:return ma
-    if y>-23 and (x< -7 or x>13):return ma
+    if y>-15 and (x< -18 or x>25):return ma
     if y<-111:
         top=zhigh(x)-.01*min(6.,abs(y-yhigh(x)))
         if abs(x-166)>12 or y<-139:return top
         return lerp(top,zc(x,y),smoothstep((y+139)/8.))
     if x< -39:return ma
-    if y> -24:return lerp(ma,zc(x,y),smoothstep((-y-6.)/9.)*(1-smoothstep((abs(x-1)-7.)/5.)))
+    if y> -31:
+        c0=zc(x,y)+.022*max(-9,min(14,2-x))
+        if x< -4:c0=max(c0,zmarket(x)+.093)
+        # The fan at the foot of Cockburn Street. Its eastern pavement drops to the pub steps.
+        alpha=smoothstep((-y-4.-max(0.,x-5.5)*.66)/9.6)
+        if x>17:alpha*=smoothstep((-y-14.)/10.)
+        alpha=lerp(alpha,1.,smoothstep((-y-20.)/9.))
+        c0=lerp(c0,zc(x,y),smoothstep((-y-24.)/7.))
+        return lerp(ma,c0,alpha)
     return zc(x,y)
 def zside(x,y):return zroad(x,y)+.137
 def gnd(x,y):

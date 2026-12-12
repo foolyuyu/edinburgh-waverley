@@ -26,7 +26,7 @@ def config(scene):
     s.cycles.preview_samples=24;s.cycles.use_preview_denoising=True
     s.view_settings.view_transform='AgX'
     s.view_settings.look='AgX - Medium High Contrast'
-    s.view_settings.exposure=.42
+    s.view_settings.exposure=.19
     s.view_settings.gamma=1.
     s.unit_settings.system='METRIC'
     s.unit_settings.scale_length=1.
@@ -44,7 +44,8 @@ def config(scene):
     s.world.mist_settings.start=10.
     s.world.mist_settings.depth=530.
     s.world.mist_settings.falloff='LINEAR'
-    bpy.context.view_layer.use_pass_mist=True
+    bpy.context.view_layer.use_pass_mist=False
+    bpy.context.view_layer.use_pass_z=True
     s.use_nodes=True
     nt=s.node_tree;nt.nodes.clear();nodes=nt.nodes
     def cn(t,x,y,name):
@@ -53,11 +54,14 @@ def config(scene):
     def wire(a,i,b,j):nt.links.new(a.outputs[i],b.inputs[j])
     rl=cn('RLayers',-760,240,'Cycles · street')
     mist=cn('Math',-480,-90,'Distance haze')
-    mist.operation='MULTIPLY';mist.inputs[1].default_value=.53
-    wire(rl,'Mist',mist,0)
+    mist.operation='MULTIPLY';mist.inputs[1].default_value=.00104
+    wire(rl,'Depth',mist,0)
+    limit=cn('Math',-288,-136,'Maximum veil')
+    limit.operation='MINIMUM';limit.inputs[1].default_value=.41
+    wire(mist,0,limit,0)
     mix=cn('MixRGB',-250,220,'Cold haar')
-    mix.blend_type='MIX';mix.inputs[2].default_value=(.686,.779,.865,1.)
-    wire(mist,0,mix,0);wire(rl,'Image',mix,1)
+    mix.blend_type='MIX';mix.inputs[2].default_value=(.431,.563,.712,1.)
+    wire(limit,0,mix,0);wire(rl,'Image',mix,1)
     glow=cn('Glare',40,220,'Damp air')
     glow.glare_type='FOG_GLOW';glow.quality='HIGH'
     if 'Threshold' in glow.inputs:

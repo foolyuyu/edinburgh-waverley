@@ -21,6 +21,12 @@ def base_pin(x,y,z,r,h,m='Cast',k='Spindles'):
 def pavement(x,y):
     if lanes.contains(Point(x,y)):return zroad(x,y)+(.019 if y< -12 and y>-128 else 0.)
     return zside(x,y)+.008
+def incline(x,y,a,dx,dy,surface=zroad):
+    # Pitch and roll about a local centre, then turn in plan. Spans follow a support footprint.
+    f=post_at(x,y,a)
+    def slope(u,v):
+        return (surface(*f.p(u,-v))-surface(*f.p(-u,v)))/(2*hypot(u,v))
+    return [atan2(slope(0,dy),1.),-atan2(slope(dx,0),1.),a]
 def on_walk(x,y,margin=.52):
     # Choose a position clear of the granite kerb, also when a mapped point lies in the gutter.
     q=Point(x,y);p=lanes.boundary.interpolate(lanes.boundary.project(q))

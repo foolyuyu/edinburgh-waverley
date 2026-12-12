@@ -57,7 +57,7 @@ def newcopy(desc):
     path,source,loc,ang,scale,name=desc
     o=bpy.data.objects.new(name,None)
     o.instance_type='COLLECTION';o.instance_collection=collection(source)
-    o.empty_display_size=.12;o.location=loc;o.rotation_euler=(0,0,ang)
+    o.empty_display_size=.12;o.location=loc;o.rotation_euler=ang if isinstance(ang,list) else (0,0,ang)
     o.scale=scale;collection(path).objects.link(o)
 def build():
     with zipfile.ZipFile(BUILD/'city.wv') as z:

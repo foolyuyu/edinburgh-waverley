@@ -46,8 +46,14 @@ def shots():
     shot('Across the taxi rank',(2.27,118.03,zroad(2.27,118.03)+1.619),(3.28,72.91,3.418),32.3,.049)
     shot('Foot of the bridge',(6.987,41.94,zside(6.987,41.94)+1.729),(.16,-5.046,5.775),28.61,.062)
     shot('The middle crossing',(-1.738,83.881,zroad(-1.738,83.881)+1.594),(8.5,114.72,3.213),33.,.047)
+    shot('The station island',(10.123,122.335,zside(10.123,122.335)+1.65),(6.012,99.511,2.138),29.734,.065)
+    shot('The telephones',(114.232,-141.03,zroad(114.232,-141.03)+1.665),(100.117,-143.836,24.818),32.45,.052)
+    shot('At the flower baskets',(4.537,90.072,zside(4.537,90.072)+1.683),(13.096,81.005,1.763),30.375,.074)
+    shot('By the bike racks',(11.189,33.692,zside(11.189,33.692)+1.581),(7.757,24.89,1.77),26.724,.049)
+    shot('The upper crossing',(166.723,-104.238,zroad(166.723,-104.238)+1.659),(166.791,-122.877,22.629),23.638,.107)
+    shot('Second cup',(35.459,-48.328,zroad(35.459,-48.328)+1.611),(45.131,-43.142,8.274),31.897,.054)
 def main():
-    import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon,gardens,promenade
+    import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon,gardens,promenade,furnishings
     world.start()
     ground.roads()
     rng.seed(1856)
@@ -70,6 +76,7 @@ def main():
     horizon.build()
     gardens.build()
     promenade.build()
+    furnishings.build()
     shots()
     world.done()
 if __name__=='__main__':main()

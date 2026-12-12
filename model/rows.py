@@ -54,6 +54,11 @@ def eaveblock(i,f,eave,mat,roof,mark=False):
     for u,v in pairs(tail):
         t=Frame(u,v)
         k=t.L;h0=eave-4.154
+        if i in (288924179,289766261):
+            import mile
+            if mile.highface(i,t):
+                mile.ridge_face(i,t,eave,mat,True)
+                continue
         d=LineString((u,v)).distance(cock.line)
         # Back courts, blind party walls and flank openings visible through a close
         if k>3.823:
@@ -207,11 +212,11 @@ def streetlot(spec,idx,mark=False):
 def close_steps():
     group(N+'/27  Fleshmarket Close')
     steps.extend([((155.618,-30.94),(155.53,-45.62),4.54,7.776,2.737),
-                  ((154.34,-73.731),(153.554,-80.469),14.605,15.67,2.89)])
+                  ((154.34,-73.731),(153.554,-80.469),14.622,15.356,3.464)])
     stair('Station',(155.327,-10.155),(155.618,-30.93),-1.801,4.539,39,2.817,'Kerb B',False,True,17)
     beam('Walk',(155.618,-30.94,4.414),(155.53,-45.62,7.652),2.737,.31,WALL)
     stair('Fleshmarket',(155.53,-45.66),(154.34,-73.731),7.76,14.598,38,2.746,'Kerb',False,True,19)
-    beam('Walk',(154.34,-73.731,14.47),(153.554,-80.469,15.533),2.89,.32,WALL)
+    beam('Walk',(154.34,-73.731,14.47),(153.554,-80.469,15.277),3.469,.32,WALL)
     for x,y,sign in [(76.998,-47.15,1),(100.029,-52.444,1),(99.842,-68.953,-1),(144.296,-87.35,-1),(67.817,-61.395,-1)]:
         z=zside(x,y)
         if sign==1:stair('North',(x+.5,y+14),(x,y),z-5.121,z,29,1.662,'Kerb',False)

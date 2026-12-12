@@ -21,7 +21,7 @@ def shots():
     shot('The high bend',(146.153,-80.019,16.409),(167.622,-109.31,21.84),24.8,.098)
     shot('High Street',(162.,-138.,21.83),(51.,-138.,33.97),32.,.072)
 def main():
-    import ground,gateway,ridge,crown,bridge,rows,land
+    import ground,gateway,ridge,crown,bridge,rows,land,town,mile
     world.start()
     ground.roads()
     rng.seed(1856)
@@ -35,6 +35,8 @@ def main():
     rows.build()
     ground.granite_setts()
     land.build()
+    town.make()
+    mile.mile_details()
     shots()
     world.done()
 if __name__=='__main__':main()

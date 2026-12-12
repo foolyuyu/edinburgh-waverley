@@ -55,6 +55,9 @@ def region():
     side=side.difference(extent(-45,14,-9.57,122)).difference(extent(12.94,22.5,31,128))
     side=side.difference(Polygon([(-228,-19),(-68,-4.5),(-30,-1.8),(-21,-.8),(-17,1),(-13,4),(-10,9),(-9.5,15),(-9.5,27),(-251,22)]))
     side=side.difference(Polygon([(8.2,-45.75),(13.91,-45.75),(13.7,-53.1),(10,-64),(8.2,-63)]))
+    # Remove the raised walk across the lower end of the two pends and the far side of the station steps.
+    side=side.difference(Polygon([(-27.04,-126.812),(-22.696,-126.812),(-22.71,-116.3),(-27.59,-116.3)]))
+    side=side.difference(Polygon([(152.516,-76.85),(155.413,-76.85),(157.412,-54.11),(154.14,-54.11)]))
     return lanes,side
 lanes,sidewalks=region()
 def limestone_kerbs():

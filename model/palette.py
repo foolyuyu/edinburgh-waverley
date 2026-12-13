@@ -58,4 +58,7 @@ bowpaint={
     'Oxide green':'375851','Violet slate':'474157','Faded buff':'cbb797',
 }
 shades(bowpaint,.412)
+shades({'Dumfries':'b4715b','Pink sandstone':'b67d6b','Red stone':'a36a57','Lime harl':'cbb997',
+        'Door stone':'998576','Faded stucco':'c4aea2'},.65)
+shades({'Dragon blue':'297285','Dragon edge':'59a1ab','Dragon shadow':'1e4b54','Oxidised green':'649083'},.395,.49)
 shades({'Waxed rind':'c79955','Farmhouse':'dbcba1','Wine wax':'6f2c25','Burlap':'a69876','Wax paper':'e7dbc0'},.52)

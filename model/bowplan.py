@@ -50,7 +50,7 @@ def gz(x,y):
               (-212.3,26.431),(-209.1,26.522),(-181.,27.733),(-150.6,29.196),(-137.1,29.915),(-120.8,29.324),
               (-92.,27.293),(-78.,26.321),(-71.6,25.917),(-55.,25.481)],y)
     z-=.009*min(6.814,abs(x-g4x(y)))
-    return lerp(zhigh(x)-.01*min(6.,abs(y-yhigh(x))),z,smoothstep((abs(y-yhigh(x))-6.2)/13.88))
+    return lerp(southz(x,y),z,smoothstep((abs(y-yhigh(x))-6.2)/13.88))
 # A dense inverse coordinate table avoids a spatial index query for every corner of a sett.
 def quick(a,bb):
     x0,y0,x1,y1=bb
@@ -73,7 +73,7 @@ def vz(x,y):
 def uz(x,y):
     l,d=up(x,y)
     z=upper.elevation(l)-.012*min(abs(d),3.04)
-    z=lerp(zhigh(x)-.01*min(6.,abs(y-yhigh(x))),z,smoothstep((l-2.8)/12.2))
+    z=lerp(southz(x,y),z,smoothstep((l-2.8)/12.2))
     return lerp(z,27.958,smoothstep((l-40.43)/6.1))
 def courtz(x,y):
     rise=zhigh(x)+.079
@@ -141,6 +141,17 @@ def subgrade(xx,yy,z):
     z[k]=np.minimum(z[k],np.asarray([courtz(float(x),float(y))-.35 for x,y in zip(xx[k],yy[k])]))
     k=(xx>=-261.)&(xx<=-109.)&(yy>=-151.)&(yy<=-117.)
     z[k]=np.minimum(z[k],np.interp(xx[k],*zip(*hz))-.371)
+    k=(xx<-110)&(xx>-260)&(yy<-111)&(yy>-165)
+    limit=np.asarray([southz(x,y)-.291 for x,y in zip(xx[k],yy[k])])
+    z[k]=np.minimum(z[k],limit)
+    # Sunken courts between the two streets. Preserve clearance beneath both ends of Fisher's Close.
+    k=(xx>-171.61)&(xx<-163.25)&(yy< -150.1)&(yy>-196.22)
+    z[k]=np.minimum(z[k],np.interp(yy[k],[-196.,-190.,-184.,-178.,-171.,-161.,-150.1],
+          [26.914,27.697,28.482,29.221,30.053,30.924,31.39]))
+    for xmin,xmax,ymin,ymax,h in [(-157.9,-155.2,-159.8,-150.,30.319),(-192.5,-181.96,-168.9,-149.9,31.155),
+                                  (-209.8,-205.9,-158.,-149.,32.318)]:
+        k=(xx>xmin)&(xx<xmax)&(yy>ymin)&(yy<ymax)
+        z[k]=np.minimum(z[k],h)
     from gate import paving_limits
     paving_limits(xx,yy,z)
     return z

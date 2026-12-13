@@ -125,7 +125,7 @@ class Finish(Graph):
         self.b('Roughness',self.mix(deposit,roughness,c(.357)))
     def stone(self):
         k=self.key
-        ash={'Ashlar','Dressed','Stuart','Royal','Whinstone','Pale','Silver','Smoke','Sand','Station','North','NewTown','Bank'}
+        ash={'Ashlar','Dressed','Stuart','Royal','Whinstone','Pale','Silver','Smoke','Sand','Station','North','NewTown','Bank','Dumfries','Pink sandstone','Red stone','Door stone'}
         if k in ash:
             if k in ['Stuart','Whinstone','North','Smoke']:self.masonry('old_stone_wall_02',3.48,.174,1.0,1.04)
             elif k in ['Silver','Station','Bank','NewTown']:self.masonry('seaworn_sandstone_brick',2.67,.199,.71,.71)
@@ -134,7 +134,7 @@ class Finish(Graph):
         elif k in {'Weather','Coping','Plinth','Coal'}:self.masonry('large_sandstone_blocks_01',1.78,.24,.67,.99)
         elif k in {'Brick','Rosy'}:self.masonry('castle_brick_01',1.8,.21,.83,.88)
         elif k=='Damp':self.masonry('mossy_sandstone',2.1,.132,.96,1.)
-        elif k in {'Soot','Sill','Band','Pallor','Granite','Repair','Pumice','Cap','Pot','Redpot','Render','Whitewash','White rail','Kerb','Kerb B','Kerb C','Joint'}:
+        elif k in {'Soot','Sill','Band','Pallor','Granite','Repair','Pumice','Cap','Pot','Redpot','Render','Whitewash','White rail','Kerb','Kerb B','Kerb C','Joint','Lime harl','Faded stucco'}:
             tint,u=self.surface('sandstone_blocks_04',1.9,.387,.67)
             leaks=self.noise(4.4,self.scale(self.pos,(2,2,.4)),detail=5.,rough=.68)
             salt=self.remap(leaks,.336,.7,1.07,.38)

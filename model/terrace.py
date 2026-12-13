@@ -337,15 +337,39 @@ def riddle():
         u=Frame(p,q)
         u.b('Sill',u.L*.5,.067,27.698,u.L,.296,.181,TRIM)
     group(T+'/05  Victoria Hall')
-    frames=backing(286632968,[0,1],27.561,42.738,45.326,'Whinstone',True,[2,6],[3])
+    frames=backing(286632968,[0,1,3],27.561,42.738,45.326,'Whinstone',True,[2,6],[4])
+    # Rear arch of Fisher's Close. A vault runs beneath the eastern chapel aisle.
+    port=frames[3]
+    port.pane('Stuart',0.,port.L,32.025,42.753,.0,WALL)
+    port.pane('Ashlar',0.,.217,26.016,32.072,.0,WALL)
+    port.pane('Ashlar',port.L-.334,port.L,26.016,32.072,.0,WALL)
+    for z in [33.114,36.219,39.76]:
+        window(port,port.L*.51,z,1.29,1.914,'Sash B','Band',2,0,1,False)
+    ledge(port,32.221,'Band',.168,.253)
     g=edge(16,18);u=.5*g.L
-    pierce(g,[],23.486,42.921,'Sand',2)
+    pierce(g,[],32.427,42.921,'Sand',2)
+    slot=g.L-3.172
+    g.pane('Sand',0.,slot+.01,23.486,32.464,0.,WALL)
+    r=g.offset(slot)
+    cutround(r,1.517,1.173,25.012,30.514,32.483,'Ashlar',-.413,.572)
+    arch(r,1.517,30.514,1.171,.157,.126,'Sill',.488,16,False,-.096)
+    for side in [-1.,1.]:
+        a=1.517+side*.287
+        r.b('Iron',a,-.363,30.929,.019,.019,.214,IRON)
+        r.b('Band',1.517+side*1.244,.054,29.161,.14,.13,2.794,TRIM)
+    r.b('Brass',1.517,-.363,30.726,.797,.061,.199,TRIM)
+    r.b('Sash black',1.517,-.325,30.726,.739,.032,.147,TRIM)
+    r.txt('FISHER’S  CLOSE',1.517,30.732,-.304,.093,'Gilt','Roman',.696,.002)
+    wall_lamp(g,slot-.153,31.344,.886,.707)
     for a in [0.,g.L]:
         columba_pier(g,a+.217 if not a else a-.217,27.709,42.467,True,.666)
     gable(g,u,42.696,g.L-.438,4.599,'Stuart',.557,'peak',.136,'Band',False,True)
     for j in range(3):
         x=u+3.019*(j-1)
         tracery(g,x,33.737,1.741,9.787 if j==1 else 8.546,'Band','Pane chapel',4,.178)
+        if j==2:
+            lancet(g,7.923,28.159,.981,3.051,.066,'Coping','Pane chapel',False)
+            continue
         if j!=1:
             archfill(g,x,30.192,.971,.073,'Pane chapel')
             arch(g,x,30.192,.971,.276,.214,'Band',1.06)
@@ -404,9 +428,9 @@ def upperbow():
         row=[(t+y*(k+.178),min(f.L/n*.496,1.224),min(2.135,.573*y),{'style':3 if k==0 else 0})for k in range(count)]
         facade(f,t,a,'Stuart',row,n,2,'Sash B','Sill',1,2,.192)
         if i<14:
-            threshold(f,z+.074,fn)
+            threshold(f.offset(1.827) if i==11 else f,z+.074,fn)
             if i==11:
-                for g,name in [(f.offset(0,6.013),'K I L T A N E'),(f.offset(6.013),'C A S H M E R E')]:
+                for g,name in [(f.offset(1.841,6.013),'K I L T A N E'),(f.offset(6.013),'C A S H M E R E')]:
                     shopfront(g,fn(*g.p(g.L*.5))+.069,t+.025,name,'Charcoal','Gilt','cloth',1)
                 plaque(f,f.L-1.298,t+.407,'LAWNMARKET',1.686,.264)
             else:

@@ -193,7 +193,7 @@ def relief(f,x,z,j):
     q=f.offset(x-.711,x+.711,.067);u=.711
     q.b('Base',u,.03,z+3.885,1.429,.231,7.753,WALL)
     q.b('Royal',u,.116,z+3.787,1.198,.097,7.574,WALL)
-    q.ring('Sill',u,.196,z+3.908,1.452,7.81,.139,.179,TRIM)
+    q.ring('Sill',u,z+3.908,.196,1.452,7.81,.139,.179,TRIM)
     h=z+3.22+sin(j)*.108;a=(-1)**j
     # Corbel, robe and its flutes
     q.panel('Band',[(u-.326,h),(u-.153,h-.462),(u+.193,h-.492),(u+.344,h)],.121,.491,ORN)
@@ -211,7 +211,7 @@ def relief(f,x,z,j):
         ball('Royal',q.p(u+s*.154,.645,hand),.117,7,ORN)
     if j%2==0:
         q.b('Band',u,.683,h+1.884,.401,.168,.545,ORN)
-        q.ring('Sill',u,.775,h+1.875,.351,.51,.041,.059,ORN)
+        q.ring('Sill',u,h+1.875,.775,.351,.51,.041,.059,ORN)
     else:
         q.line('Band',u-.29,h+1.122,u+.24,h+2.701,.746,.084,.093,ORN)
     scallop(f,x,z+8.572,.492,.196,5+j%3,'Coping')
@@ -224,7 +224,7 @@ def standards(f,x,b,h,j):
     for p in [q,Frame(q.p(w),q.p(0))]:
         col=['French blue','Bow red','Bow blue','Amber','French blue','Blue enamel'][j]
         p.b(col,w*.5,.023,b+h*.5,w,.028,h,SHOP)
-        p.ring('White',w*.5,.042,b+h*.5,w-.098,h-.211,.018,.009,SHOP)
+        p.ring('White',w*.5,b+h*.5,.042,w-.098,h-.211,.018,.009,SHOP)
         p.txt(['National Library of Scotland','Exhibitions','Reading Rooms','A nation in print',
                 'Collections','National Library of Scotland'][j],w*.5,b+h*.5,.051,.36,'Cream','Roman',h-.603,.001,'Vertical')
 def nls():
@@ -241,7 +241,7 @@ def nls():
             x=c*(j+.5)/n
             for t in range(1,6):
                 q.b('Sash B',x,.017,base+.692*t,1.723,.062,.042,TIMBER)
-            q.ring('Coping',x,.051,36.542,2.237,1.228,.111,.112,TRIM)
+            q.ring('Coping',x,36.542,.051,2.237,1.228,.111,.112,TRIM)
             for u in [-1.,0.,1.]:
                 scallop(q,x+u*.572,36.542,.251,.106,4,'Coping',True)
         ledge(q,z+.56,'Band',.271,.244)
@@ -291,7 +291,7 @@ def nls():
     pierce(q,openings,low,33.204,'Royal',2,'Sash','Royal',3,0,.081)
     for u in [x-9.443,x-5.718,x+5.718,x+9.443]:
         for r in [0.,.149]:
-            q.ring('Sill',u,.064+r*.25,30.721,1.368+r*2,1.818+r*2,.083,.171,TRIM)
+            q.ring('Sill',u,30.721,.064+r*.25,1.368+r*2,1.818+r*2,.083,.171,TRIM)
     b0=pavement(*q.p(x))+.032
     for v in [-1.,1.]:
         q.b('Dressed',x+v*1.433,.106,b0+2.914,.489,.508,5.886,TRIM)
@@ -300,7 +300,7 @@ def nls():
         q.b('Brass',x+v*1.512,.423,b0+1.511,.239,.056,.481,IRON)
     q.b('Sill',x,-.974,b0+3.292,2.48,2.783,.224,TRIM)
     q.b('Royal',x,.179,b0+4.59,2.406,.548,2.391,TRIM)
-    q.ring('Band',x,.48,b0+4.581,1.663,1.773,.097,.123,TRIM)
+    q.ring('Band',x,b0+4.581,.48,1.663,1.773,.097,.123,TRIM)
     scallop(q,x,b0+4.657,.566,.514,7,'Sill')
     q.b('Cavity',x,-2.225,b0+1.686,2.522,.156,3.816,INT)
     q.b('Granite',x,-.913,b0-.192,2.249,2.769,.381,TRIM)
@@ -433,7 +433,7 @@ def libraryface(f,n,front=False,west=False):
                 h=12.69+4.094*k
                 window(q,x,h,w*.551,2.651,'Sash B','Coping',3,0,1,False)
         # Alternating figures supporting the roundels.
-        q.ring('Band',x,.137,33.644,3.371,1.287,.114,.227,ORN)
+        q.ring('Band',x,33.644,.137,3.371,1.287,.114,.227,ORN)
         scallop(q,x,33.645,.558,.259,7,'Coping')
         for si in [-1,1]:
             ball('Sill',q.p(x+si*1.018,.294,33.901),(.165,.136,.166),8,ORN)

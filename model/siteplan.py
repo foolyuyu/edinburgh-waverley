@@ -80,6 +80,24 @@ myl=[(p[0],p[1])for p in market.ps];hyl=[(p[0],p[1])for p in high.ps]
 def zbridge(y):return sample(bz,y)
 def zmarket(x):return sample(mz,x)
 def zhigh(x):return sample(hz,x)
+# The edge of the Lawnmarket shop walk lies above the drainage channel. The
+# kerb line and the four broad risers are separate from the tenement bases.
+def lawn_drop(x):
+    return sample([(-250.,.718),(-238.,.609),(-229.,.417),(-216.,.349),(-198.,.412),
+              (-182.,.492),(-172.6,.423),(-158.,.37),(-149.,.334),(-136.,.258),
+              (-122.,.167),(-112.,.09),(-103.,0.)],x)
+def ridgebase(x):return zhigh(x)-lawn_drop(x)
+def apron_s(x):
+    return sample([(-212.,4.158),(-205.5,4.144),(-190.,5.184),(-179.,6.018),(-169.,6.207),(-153.,6.131),(-150.,6.094)],x)
+def southz(x,y):
+    d=yhigh(x)-y
+    base=zhigh(x)-.01*min(6.,abs(d))-(1.-smoothstep((d-4.282)/4.169))*lawn_drop(x)
+    cross=sample([(-240.,.018),(-211.,.103),(-185.,.291),(-173.,.253),(-161.,.158),(-149.,.069),(-140.,.0)],x)
+    # The pavement below the south steps stays low all the way to their first nosing.
+    if -211.<x< -146. and d>3.8:
+        z=zhigh(x)-.01*min(6.,d)-(1.-smoothstep((d-apron_s(x)-.57)/2.613))*lawn_drop(x)
+        return lerp(base,z,smoothstep(min((x+211.)/4.,(-146.-x)/4.)))
+    return base-smoothstep((-d-4.34)/2.7)*cross
 def ymarket(x):return sample(myl,x)
 def yhigh(x):return sample(hyl,x)
 # Fast nearest-segment searches around the two sweeps of Cockburn Street.
@@ -108,6 +126,7 @@ def zroad(x,y):
     if y>-6:return ma
     if y>-15 and (x< -18 or x>25):return ma
     if y<-111:
+        if x<-103:return southz(x,y)
         top=zhigh(x)-.01*min(6.,abs(y-yhigh(x)))
         if abs(x-166)>17 or y<-139:return top
         # The Mile falls towards the Tron, the last part of Cockburn rises to meet it.

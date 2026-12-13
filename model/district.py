@@ -59,8 +59,21 @@ def shots():
     shot('Westbound trains',(-9.104,75.824,zside(-9.104,75.824)+2.18),(-70.121,76.258,-3.155),31.447,.021)
     shot('North Bridge · upper deck',(199.644,73.096,11.974),(209.211,130.118,13.778),29.889,.069)
     shot('Across Princes Street',(-6.217,199.738,7.724),(44.617,217.729,10.092),34.514,.047)
+    shot('Warriston’s Court',(10.863,-96.1,24.17),(10.319,-110.017,26.633),22.5,.067)
+    shot('The pend',(18.253,-117.77,28.331),(18.544,-139.,29.968),24.9,.037)
+    shot('The Scott from Advocate’s Close',(-24.97,-119.471,28.147),(-32.46,-43.67,17.331),34.2,.016)
+    shot('Above the Devil’s Advocate',(-26.121,-84.367,19.636),(-27.603,-48.441,10.737),28.,.063)
+    shot('The lanterns',(-19.831,-32.439,8.01),(-5.812,-31.6,8.39),25.2,.076)
+    shot('Station pend',(155.291,-3.712,-.554),(155.548,-18.331,2.49),24.9,.108)
+    shot('Halfway House',(155.527,-42.167,8.631),(155.491,-29.948,6.092),23.3,.073)
+    shot('Towards Market Street',(154.543,-68.917,15.129),(155.624,-46.451,8.652),27.9,.052)
+    shot('From the opposite kerb',(150.463,-86.26,17.031),(154.527,-70.58,20.441),23.3,.107)
+    shot('The Mound portals',(-92.702,67.788,-7.69),(-204.785,71.527,-5.861),34.8,.051)
+    shot('From the gardens',(-121.45,45.85,6.112),(-24.5,79.53,-3.553),29.7,.05)
+    shot('From above the west end',(-125.777,66.632,21.559),(20.218,85.389,-2.496),30.5,.049)
+    shot('The 10.35 arrival',(-35.334,71.482,-7.653),(-70.883,78.171,-7.93),29.812,.071)
 def main():
-    import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon,gardens,promenade,furnishings,vehicles,travellers
+    import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon,gardens,promenade,furnishings,vehicles,travellers,wynds,railway
     world.start()
     ground.roads()
     rng.seed(1856)
@@ -86,6 +99,10 @@ def main():
     furnishings.build()
     vehicles.build()
     travellers.build()
+    wynds.build()
+    railway.build()
     shots()
+    import walk
+    walk.write()
     world.done()
 if __name__=='__main__':main()

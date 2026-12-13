@@ -94,3 +94,42 @@ The bridge camera has no survey-grade exterior orientation. A robust least-squar
 ## Street life
 
 Two small sets of portrait and hand geometry use the CC0 MakeHuman hm08 mesh. The [asset note and provenance](../assets/people/README.md) includes links to the source and its grant. The ensemble is fictional. The cars and buses are purpose-built approximations with illustrative registrations and destination signs. The rolling stock illustrates rail activity and does not reconstruct a particular service or timetable.
+
+
+## The closes and the west-facing railway
+
+The small relief signs, the iron rails and the light behind the arches were studied separately. The carved doors in the pend are an interpretation of the inscriptions visible in the photographs. The pubs, goods, timetables and passengers are illustrative. The Mound portal widths are set off the four rail alignments. The west wall and the colonnade beyond it were studied from within the station.
+
+- [16th century doorway, Advocates Close.jpg](https://commons.wikimedia.org/wiki/File:16th_century_doorway%2C_Advocates_Close.jpg)
+- [2-8 Advocate's Close, 357 High Street, Edinburgh.jpg](https://commons.wikimedia.org/wiki/File:2-8_Advocate%27s_Close%2C_357_High_Street%2C_Edinburgh.jpg)
+- [Advocate's Close - geograph.org.uk - 3678637.jpg](https://commons.wikimedia.org/wiki/File:Advocate%27s_Close_-_geograph.org.uk_-_3678637.jpg)
+- [Advocate's Close doorways - geograph.org.uk - 1338550.jpg](https://commons.wikimedia.org/wiki/File:Advocate%27s_Close_doorways_-_geograph.org.uk_-_1338550.jpg)
+- [Advocate's Close lintels - geograph.org.uk - 1338562.jpg](https://commons.wikimedia.org/wiki/File:Advocate%27s_Close_lintels_-_geograph.org.uk_-_1338562.jpg)
+- [Advocate's Close off the High Street - geograph.org.uk - 3397660.jpg](https://commons.wikimedia.org/wiki/File:Advocate%27s_Close_off_the_High_Street_-_geograph.org.uk_-_3397660.jpg)
+- [Advocate's Close, Market St - geograph.org.uk - 2479311.jpg](https://commons.wikimedia.org/wiki/File:Advocate%27s_Close%2C_Market_St_-_geograph.org.uk_-_2479311.jpg)
+- [Advocate's Close, September 2025.jpg](https://commons.wikimedia.org/wiki/File:Advocate%27s_Close%2C_September_2025.jpg)
+- [Advocates Close, Edinburgh - geograph.org.uk - 506170.jpg](https://commons.wikimedia.org/wiki/File:Advocates_Close%2C_Edinburgh_-_geograph.org.uk_-_506170.jpg)
+- [Doorway in Advocate's Close - geograph.org.uk - 2126058.jpg](https://commons.wikimedia.org/wiki/File:Doorway_in_Advocate%27s_Close_-_geograph.org.uk_-_2126058.jpg)
+- [Edinburgh 026.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh_026.jpg)
+- [Steps to Advocate's Close, Cockburn Street - geograph.org.uk - 2125987.jpg](https://commons.wikimedia.org/wiki/File:Steps_to_Advocate%27s_Close%2C_Cockburn_Street_-_geograph.org.uk_-_2125987.jpg)
+- [UK - Edinburgh (30169986980).jpg](https://commons.wikimedia.org/wiki/File:UK_-_Edinburgh_%2830169986980%29.jpg)
+- [A shwama shop, Fleshmarket Close - geograph.org.uk - 4570494.jpg](https://commons.wikimedia.org/wiki/File:A_shwama_shop%2C_Fleshmarket_Close_-_geograph.org.uk_-_4570494.jpg)
+- [Edinburgh, ghost-sign, Fleshmarket Close - geograph.org.uk - 3147331.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh%2C_ghost-sign%2C_Fleshmarket_Close_-_geograph.org.uk_-_3147331.jpg)
+- [Fleshmarket Close - geograph.org.uk - 2258854.jpg](https://commons.wikimedia.org/wiki/File:Fleshmarket_Close_-_geograph.org.uk_-_2258854.jpg)
+- [Fleshmarket Close - geograph.org.uk - 2301111.jpg](https://commons.wikimedia.org/wiki/File:Fleshmarket_Close_-_geograph.org.uk_-_2301111.jpg)
+- [Fleshmarket Close - geograph.org.uk - 3970447.jpg](https://commons.wikimedia.org/wiki/File:Fleshmarket_Close_-_geograph.org.uk_-_3970447.jpg)
+- [Fleshmarket Close - geograph.org.uk - 4811872.jpg](https://commons.wikimedia.org/wiki/File:Fleshmarket_Close_-_geograph.org.uk_-_4811872.jpg)
+- [Fleshmarket Close - geograph.org.uk - 5129514.jpg](https://commons.wikimedia.org/wiki/File:Fleshmarket_Close_-_geograph.org.uk_-_5129514.jpg)
+- [Fleshmarket Close from Cockburn St - geograph.org.uk - 2301113.jpg](https://commons.wikimedia.org/wiki/File:Fleshmarket_Close_from_Cockburn_St_-_geograph.org.uk_-_2301113.jpg)
+- [Fleshmarket Close off Cockburn St - geograph.org.uk - 2301116.jpg](https://commons.wikimedia.org/wiki/File:Fleshmarket_Close_off_Cockburn_St_-_geograph.org.uk_-_2301116.jpg)
+- [Fleshmarket Close, Cockburn Street - geograph.org.uk - 2176504.jpg](https://commons.wikimedia.org/wiki/File:Fleshmarket_Close%2C_Cockburn_Street_-_geograph.org.uk_-_2176504.jpg)
+- [Fleshmarket Close, Cockburn Street Edinburgh - geograph.org.uk - 8237613.jpg](https://commons.wikimedia.org/wiki/File:Fleshmarket_Close%2C_Cockburn_Street_Edinburgh_-_geograph.org.uk_-_8237613.jpg)
+- [Fleshmarket Close, Edinburgh - at corner of Cockburn Street.jpg](https://commons.wikimedia.org/wiki/File:Fleshmarket_Close%2C_Edinburgh_-_at_corner_of_Cockburn_Street.jpg)
+- [Fleshmarket Close, Edinburgh - geograph.org.uk - 5882023.jpg](https://commons.wikimedia.org/wiki/File:Fleshmarket_Close%2C_Edinburgh_-_geograph.org.uk_-_5882023.jpg)
+- [Fleshmarket Close, Edinburgh - geograph.org.uk - 7467346.jpg](https://commons.wikimedia.org/wiki/File:Fleshmarket_Close%2C_Edinburgh_-_geograph.org.uk_-_7467346.jpg)
+- [Fleshmarket Close, Edinburgh.jpg](https://commons.wikimedia.org/wiki/File:Fleshmarket_Close%2C_Edinburgh.jpg)
+- [A view west from Edinburgh Waverley Railway Station - geograph.org.uk - 8109280.jpg](https://commons.wikimedia.org/wiki/File:A_view_west_from_Edinburgh_Waverley_Railway_Station_-_geograph.org.uk_-_8109280.jpg)
+- [A view west from Edinburgh Waverley Railway Station - geograph.org.uk - 8109283.jpg](https://commons.wikimedia.org/wiki/File:A_view_west_from_Edinburgh_Waverley_Railway_Station_-_geograph.org.uk_-_8109283.jpg)
+- [Tunnels under the National Galleries of Scotland - geograph.org.uk - 7564968.jpg](https://commons.wikimedia.org/wiki/File:Tunnels_under_the_National_Galleries_of_Scotland_-_geograph.org.uk_-_7564968.jpg)
+- [View to west end of Waverley Station from the National Gallery - geograph.org.uk - 7704926.jpg](https://commons.wikimedia.org/wiki/File:View_to_west_end_of_Waverley_Station_from_the_National_Gallery_-_geograph.org.uk_-_7704926.jpg)
+- [Waverley Station from the west - geograph.org.uk - 7628824.jpg](https://commons.wikimedia.org/wiki/File:Waverley_Station_from_the_west_-_geograph.org.uk_-_7628824.jpg)

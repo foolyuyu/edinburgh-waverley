@@ -82,6 +82,10 @@ def build():
             s.timeline_markers.new(name,frame=fr).camera=c
         if not s.camera:s.camera=c
     s.frame_end=max(1,*[m.frame for m in s.timeline_markers])
+    if 'Walks' in data['properties']:
+        from follow import bind
+        s.frame_end=bind(s,BUILD,collection('00  Photography/Walking routes'))
+        s.sync_mode='FRAME_DROP'
     s.frame_set(1)
     for name,val in data['properties'].items():s[name]=val
     for screen in bpy.data.screens:

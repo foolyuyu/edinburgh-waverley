@@ -110,6 +110,7 @@ def deck():
         box('Iron dark',1.53,y,z-1.709,21.711,.461,.114,0,IRON)
     for y in [26.914,56.627,80.583,107.576,138.354]:
         for x in [-7.12,1.58,10.096]:
+            if y==80.583 or y==107.576 and x<5.:continue
             z=zbridge(y)
             spindle('Iron green',x,y,[(-10.9,.462),(-9.55,.478),(-9.387,.374),(z-2.92,.342),(z-2.516,.468),(z-2.037,.641),(z-1.736,.682)],10,key=IRON)
             for d in [-1,1]:beam('Iron green',(x,y,z-3.781),(x,y+d*2.572,z-1.441),.25,.37,IRON)
@@ -135,17 +136,9 @@ def deck():
             for d in [-.7175,.7175]:
                 f.b('Rust',f.L*.5,d,z+.059,f.L+.095,.096,.14,IRON)
                 f.b('Rail',f.L*.5,d,z+.151,f.L+.075,.072,.061,IRON)
-            if abs(f.x)<169:
+            if abs(f.x)<222:
                 for t0 in np.arange(.44,f.L,.86):f.b('Wood',t0,0,z-.041,.237,2.519,.159,WALL)
             beam('Tin',f.p(0,0,z+5.85),f.p(f.L,0,z+5.85),.019,.019,IRON)
-    for y in (46.,64.,74.,96.,113.,128.):
-        box('Base',78,y,-9.913,210.,4.218,1.16,0,WALL)
-        for d in [-1,1]:box('Ochre paint',78,y+d*1.793,-9.311,210.,.142,.026,0,TRIM)
-    for x in [-37,-87,-134,-183]:
-        for y in [42.8,80.92,121.838]:box('Iron',x,y,-6.21,.236,.248,8.68,0,IRON)
-        box('Iron',x,82.,-1.974,.145,81.21,.136,0,IRON)
-        box('Iron',x,82.,-2.756,.145,81.21,.126,0,IRON)
-        for y in np.arange(42.,121.,3.751):beam('Iron',(x,y,-1.969),(x,y+3.75,-2.74),.071,.075,IRON)
 def sawtooth():
     group(B+'/06  Waverley · glazed train shed')
     # North and south runs span a central access ramp. Leaded glazing sits over open iron trusses.
@@ -170,15 +163,12 @@ def sawtooth():
             box('White rail',mid,(y0+y1)*.5,peak+.085,.179,y1-y0,.148,0,IRON)
             box('Iron green',x,(y0+y1)*.5,base,.285,y1-y0,.382,0,IRON)
             if j%2==0:
-                for y in np.arange(y0+.326,y1,12.59):spindle('Iron green',x,y,[(-10.732,.204),(base-1.33,.129),(base-.541,.411),(base,.525)],9,key=IRON)
+                for y in np.arange(y0+.326,y1,12.59):
+                    if 35.<y<40. or 77.<y<87. or 88.<y<104. or y>123. and y<141.:continue
+                    spindle('Iron green',x,y,[(-10.732,.204),(base-1.33,.129),(base-.541,.411),(base,.525)],9,key=IRON)
         for x in [x0,x1]:
             box('Zinc',x,(y0+y1)*.5,base-.18,.21,y1-y0,.59,0,IRON)
             for y in np.arange(y0,y1-.5,2.547):beam('Iron green',(x,y,base-.161),(x,min(y1,y+2.547),base-1.018),.106,.127,IRON)
-    # Platform canopies extending west
-    for y in [64.,74.,96.,113.]:
-        for u in [-1.,1.]:
-            slate_panel((-57,y+u*2.211,-3.638),(-7,y+u*2.211,-3.638),(-7,y,-4.45),(-57,y,-4.45),'Leaded')
-        for x in np.arange(-54.,0,7.2):box('Iron green',x,y,-6.68,.145,.186,5.51,0,IRON)
     world.status()
 def arcade(f,z,top,n,stone='Station',trim='Pumice',entry=-1,lit=True):
     w=f.L/n

@@ -183,13 +183,10 @@ def boundaries():
             for d in [-1,1]:
                 g.cyl('Iron',0,d*8.732,z,z+7.794,.083,9,IRON)
             beam('Iron',g.p(0,-8.732,z+6.463),g.p(0,8.732,z+6.463),.021,.023,IRON)
-    for source in [3908324,2956317,4326607,4827443,231671129]:
+    for source in [2956317,4326607,4827443,231671129]:
         pts=section(row(source),1.878)
         for a,b in pairs(pts):
             z0=elevation(*a);z1=elevation(*b)
-            if source==3908324:
-                z0=lerp(zhigh(a[0]),24.34,smoothstep((a[1]+137.)/68.))
-                z1=lerp(zhigh(b[0]),24.34,smoothstep((b[1]+137.)/68.))
             if source==4827443:
                 z0=zhigh(a[0])-.165-max(0,-146.-a[1])*.053
                 z1=zhigh(b[0])-.165-max(0,-146.-b[1])*.053

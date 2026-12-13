@@ -179,7 +179,7 @@ def mile_details():
     for x in np.arange(-155,210,3.507):
         y=yhigh(x)
         for d in (-1.,1.):
-            if abs(x-166)<10 or abs(x-41)<9 or abs(x-122)<6:continue
+            if abs(x-166)<10 or abs(x-41)<9 or abs(x-122)<6 or abs(x+122)<8.2:continue
             u,v=x,y+5.991*d
             z=zside(u,v)
             spindle('Cast',u,v,[(z-.04,.136),(z+.059,.148),(z+.122,.122),(z+.566,.076),(z+.637,.116),(z+.66,.102)],9,key=IRON)

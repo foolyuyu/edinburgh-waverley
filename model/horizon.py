@@ -14,6 +14,7 @@ def height_at(x,y,top=False):
     return float(field[max(0,min(field.shape[0]-1,round((y-iy)/4.))),max(0,min(field.shape[1]-1,round((x-ix)/4.)))])
 T='13  Beyond the valley'
 def apron():
+    from gate import cap
     group(T+'/01  Slopes of Calton Hill and Castle Rock')
     n=land.LIMIT
     def v(x,y):
@@ -21,7 +22,7 @@ def apron():
         if step<=0:return x,y,land.elevation(x,y)
         h=height_at(x,y)
         if -11<y<124 and 348<x<525 and (y<82 or x<416):h=min(-8.342,h)
-        return x,y,h
+        return x,y,cap(x,y,h)
     for y in range(-568,792,8):
         for x in range(-704,1000,8):
             if -n<=x<n and -n<=y<n:continue
@@ -88,6 +89,7 @@ def lots():
     for y in range(-456,681,18):
         for x in range(-600,954,18):
             if -472<x<456 and -273<y<318:continue
+            if -419<x<-28 and -518<y<-272:continue
             if y<256 and x<-391 and y>-225:continue
             if 360<x<818 and 74<y<368:continue
             if -27<y<142 and x>230:continue

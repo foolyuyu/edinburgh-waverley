@@ -141,6 +141,8 @@ def subgrade(xx,yy,z):
     z[k]=np.minimum(z[k],np.asarray([courtz(float(x),float(y))-.35 for x,y in zip(xx[k],yy[k])]))
     k=(xx>=-261.)&(xx<=-109.)&(yy>=-151.)&(yy<=-117.)
     z[k]=np.minimum(z[k],np.interp(xx[k],*zip(*hz))-.371)
+    from gate import paving_limits
+    paving_limits(xx,yy,z)
     return z
 if __name__=='__main__':
     for line in (bow,upper,g4):

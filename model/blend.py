@@ -98,6 +98,11 @@ def build():
         from follow import bind
         s.frame_end=bind(s,BUILD,collection('00  Photography/Walking routes'))
         s.sync_mode='FRAME_DROP'
+        import edit, handoff
+        editlist=edit.assemble(s,collection('00  Photography/Film • After Rain'))
+        s.frame_end=editlist[-1]['end']
+        (BUILD/'edit.json').write_text(json.dumps(editlist,ensure_ascii=False,indent=2))
+        handoff.guide(s,editlist)
     s.frame_set(1)
     for name,val in data['properties'].items():s[name]=val
     for screen in bpy.data.screens:
@@ -117,6 +122,8 @@ def build():
 build()
 if os.getenv('WV_FILE'):
     bpy.context.preferences.filepaths.save_version=0
-    if os.getenv('WV_PACK'):bpy.ops.file.pack_all()
-    bpy.ops.wm.save_as_mainfile(filepath=os.environ['WV_FILE'],compress=bool(os.getenv('WV_PACK')))
+    if os.getenv('WV_PACK'):
+        import handoff
+        handoff.pack()
+    bpy.ops.wm.save_as_mainfile(filepath=os.environ['WV_FILE'],compress=bool(os.getenv('WV_PACK')),relative_remap=False)
 render(s)

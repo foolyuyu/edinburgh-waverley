@@ -1,0 +1,41 @@
+爱丁堡  ·  雨后
+EDINBURGH     /     AFTER RAIN                              55°57′ N     3°11′ W
+
+从 Waverley Bridge 向南看，桥下是车站，远处天际线上的镂空石冠属于圣吉尔斯。
+沿桥下行，到 Market Street 的小环岛。从旅馆旁进入 Cockburn Street，
+沿弯道上坡，或从两座楼间的阶梯抄近路。三条路线共享同一片街区。
+
+开始探索
+01   在底部时间轴的当前帧输入数字。1 是桥上的主机位，10 是空中总览。
+     1–93 是独立取景点。详细目录请打开下一个文本《01  Views》。
+02   跳到 101，鼠标放在视口上按空格。请用实体模式预演，F12 渲染当前视角。
+     上下方向键切换关键帧与切换标记的操作不同，以输入帧号为准。
+03   自由步行前请先复制文件。在相机框内定好位置，按小键盘 0 离开相机，
+     再用 3D 视口菜单 View › Navigation › Walk Navigation 探索。
+     无小键盘时用 View › Cameras › Active Camera 切换视角。
+     WASD 前后左右，Q / E 升降，滚轮调速，左键确认，Esc 取消。
+     直接在相机视图里移动可能改变相机。需要保留路线时请先退出相机视图。
+04   高精度 3D 结构与灯光保留在工程里。静态人物、车辆构成同一个雨后瞬间。
+     在大纲视图可切换 18  After the rain 和交通图层。隐藏眼睛只改变视口，
+     要在最终渲染中隐藏，请使用相机图标。放大近景时建议提高 Cycles 采样数。
+
+时间轴     /     24 fps
+A    101–10181       全桥、Cockburn Street、皇家一英里与议会广场
+B    10201–15265     上 Warriston’s Close，过拱廊，从 Advocate’s Close 折返
+C    15401–17633     从车站南侧穿过 Fleshmarket Close，回到弯道上段
+D    18001 起        短片剪辑。各镜头独立，可以在原生曲线编辑器里修改
+     连续路线的第一个机位与静帧 1 共享位置、方向和焦距。片中局部曝光及声音另行处理。
+     运行时无需脚本、插件或网络。材质、HDRI、字体随文件打包。
+
+坐标与精度
+1 米 = 1 Blender 单位。原点在 Market Street 环岛，英国国家格网 E325702 N673738，
+基准高程 60 m。X 轴从格网正东向北转 14°，Y 轴沿桥向北，Z 轴向上。
+数字地形、测绘轮廓、街景和实地摄影用于定位与对照。年代混合，地块轮廓经过简化。
+屋顶、店陈、牌匾、人物及天气均有创作性推断。主体为街道外景，室内只制作了局部。
+远景用于天际线与纵深，不适合作测绘、通行或建筑史复原依据。
+
+资料与许可     /     另见 02  Survey 与 03–05 字体许可
+© OpenStreetMap contributors, ODbL 1.0  •  https://www.openstreetmap.org/copyright
+Contains public sector information licensed under the Open Government Licence v3.0.
+Contains OS data © Crown copyright and database right 2016.
+Scottish Government LiDAR Phase 5  /  Poly Haven CC0  /  MakeHuman CC0  /  SIL OFL 1.1

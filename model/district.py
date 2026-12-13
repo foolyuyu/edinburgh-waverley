@@ -72,8 +72,12 @@ def shots():
     shot('From the gardens',(-121.45,45.85,6.112),(-24.5,79.53,-3.553),29.7,.05)
     shot('From above the west end',(-125.777,66.632,21.559),(20.218,85.389,-2.496),30.5,.049)
     shot('The 10.35 arrival',(-35.334,71.482,-7.653),(-70.883,78.171,-7.93),29.812,.071)
+    shot('On the gutter',(4.081,153.184,zroad(4.081,153.184)+.56),(6.27,143.51,zroad(6.27,143.51)+.452),36.12,.026)
+    shot('The wet setts',(17.663,-39.105,zroad(17.663,-39.105)+.731),(28.964,-45.485,5.245),36.79,.067)
+    shot('Market Street crossing',(-2.226,17.486,zroad(-2.226,17.486)+1.447),(5.162,-11.515,3.691),28.174,.076)
+    shot('At the front door',(.316,-13.135,zroad(.316,-13.135)+1.661),(11.457,-15.738,4.022),30.24,.077)
 def main():
-    import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon,gardens,promenade,furnishings,vehicles,travellers,wynds,railway
+    import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon,gardens,promenade,furnishings,vehicles,travellers,wynds,railway,tidemark
     world.start()
     ground.roads()
     rng.seed(1856)
@@ -101,7 +105,10 @@ def main():
     travellers.build()
     wynds.build()
     railway.build()
+    tidemark.build()
     shots()
+    import accretion
+    accretion.bake()
     import walk
     walk.write()
     world.done()

@@ -37,6 +37,11 @@ def loadmesh(z,id,entry):
     me.polygons.foreach_set('material_index',arr('mat',np.uint16).astype(np.int32))
     me.polygons.foreach_set('use_smooth',arr('smooth',np.bool_))
     uv=me.uv_layers.new(name='Metres',do_init=False);uv.data.foreach_set('uv',arr('uv',np.float32))
+    if entry.get('runoff'):
+        dirt=me.uv_layers.new(name='Patina',do_init=False)
+        dirt.data.foreach_set('uv',arr('runoff',np.float32))
+        me.uv_layers.active_index=0
+        me.uv_layers[0].active_render=True
     me.update(calc_edges=True)
     ob=bpy.data.objects.new(n,me);ob.location=loc
     ob['district_path']=path;ob['part']=n

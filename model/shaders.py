@@ -18,7 +18,7 @@ def set_in(tree,node,i,val):
     else:node.inputs[i].default_value=val
 @lru_cache(None)
 def image(filename,data=False):
-    p=TILES/filename
+    p=(Path(os.environ.get('WV_BUILD',ROOT/'build')) if filename=='runoff.png' else TILES)/filename
     im=bpy.data.images.load(str(p),check_existing=True)
     if data:im.colorspace_settings.name='Non-Color'
     return im
@@ -102,8 +102,27 @@ class Finish(Graph):
         dye=self.mix(self.remap(layer,.36,.64,0,1),(1.13,1.03,.89,1),(.8,.84,.91,1))
         deposits=self.noise(.146,self.scale(self.pos,(1.4,1.4,.66)),detail=4.2,rough=.67)
         bloom=self.remap(deposits,.41,.67,1.,.415)
-        self.b('Base Color',self.mult(self.mult(tint,self.mul(bloom,dark)),dye))
-        self.b('Roughness',self.remap(mix,.27,.69,.83,.47))
+        # A calibrated three-channel mask is baked from the window and drainage schedule.
+        raw=self.mult(self.mult(tint,self.mul(bloom,dark)),dye)
+        patina=Path(os.environ.get('WV_BUILD',ROOT/'build'))/'runoff.png'
+        if not patina.exists():
+            self.b('Base Color',raw)
+            self.b('Roughness',self.remap(mix,.27,.69,.83,.47))
+            return
+        uv2=self.n('UVMap',uv_map='Patina')
+        art=self.n('TexImage',{'Vector':uv2.outputs['UV']},image=image('runoff.png',True),extension='CLIP')
+        art.label='Sill washes   /   repair & salt   /   iron'
+        stain,repair,iron=self.n('SeparateColor',{0:art.outputs['Color']}).outputs[:3]
+        freckles=self.noise(17.62,self.scale(self.pos,(1.,1.,.428)),detail=3.61,rough=.638)
+        fresh=self.remap(freckles,.321,.684,.481,1.167)
+        deposit=self.remap(self.mul(stain,fresh),.01,.826,0.,.887)
+        tint=self.mix(deposit,raw,self.mult(raw,(.181,.216,.249,1.)))
+        tint=self.mix(self.mul(repair,fresh),tint,self.mult(self.base,(1.464,1.504,1.307,1.)))
+        ironwash=self.mult(self.mult(self.base,(.517,.267,.145,1.)),fresh)
+        tint=self.mix(iron,tint,ironwash)
+        self.b('Base Color',tint)
+        roughness=self.remap(mix,.27,.69,.83,.47)
+        self.b('Roughness',self.mix(deposit,roughness,c(.357)))
     def stone(self):
         k=self.key
         ash={'Ashlar','Dressed','Stuart','Royal','Whinstone','Pale','Silver','Smoke','Sand','Station','North','NewTown','Bank'}
@@ -133,7 +152,7 @@ class Finish(Graph):
         return True
     def paving(self):
         k=self.key
-        asphalt=k in ['Asphalt','Patch','Tarmac dark','Surface repair','Road joint','Blackened gutter','Tar']
+        asphalt=k in ['Asphalt','Patch','Tarmac dark','Surface repair','Road joint','Blackened gutter','Tar','Tyres on tar']
         block=k.startswith('Sett ')
         wet=asphalt or block or k in ('Crossing blocks','Paving repair') or k.startswith('Flag') or k in {'Walk','Setts','Asphalt','Tarmac dark','Patch','Grout','White paint','Old lines','Ochre paint','Studs'}
         if not wet:return False
@@ -155,16 +174,42 @@ class Finish(Graph):
         level=self.add(height,self.mul(ht,.045 if asphalt else .098))
         puddle=self.remap(level,.401 if asphalt else .466,.467 if asphalt else .566,1.,0.)
         if block:puddle=self.remap(level,.432,.512,.89,0.)
+        if k.startswith('Flag'):
+            # Every flag drains independently into a shared shallow water film.
+            bias={'Flag':.0,'Flag B':-.019,'Flag C':.024,'Flag D':.046}.get(k,0.)
+            puddle=self.remap(self.add(level,bias),.462,.547,1.,0.)
+        if k=='Walk':puddle=self.remap(level,.432,.526,1.,0.)
+        if asphalt:
+            # Continuous, broken wheel polishing along the shallows on the bridge.
+            x,y,z=self.n('SeparateXYZ',{0:self.pos}).outputs[0:3]
+            left=self.math('ABSOLUTE',x)
+            joint=self.math('ABSOLUTE',self.add(left,-4.986))
+            eddy=self.remap(joint,.347,1.212,1.,0.)
+            edge=self.mul(eddy,self.remap(y,10.,28.,0.,1.))
+            track=self.noise(1.79,self.scale(self.pos,(4.72,.204,1.)),detail=4.29,rough=.531)
+            runoff=self.add(level,self.add(self.mul(edge,-.053),self.mul(self.add(track,-.5),.136)))
+            puddle=self.remap(runoff,.403,.477,1.,0.)
+            if k in ('Road joint','Blackened gutter','Tyres on tar','Tar'):puddle=self.mul(puddle,.762)
         pigment=self.mult(color,self.mult(self.remap(cloud,.28,.73,.53,1.19),self.mix(puddle,c(.612 if asphalt else .73),c(.36))))
         nrm=self.tex(tex,'normal',u)
         rough=self.tex(tex,'rough',u)
         dry=self.remap(rough,.18,.91,.427 if asphalt else .225,.812 if asphalt else .445)
         if asphalt:
             # Lift the aggregate out of the water film. Lateral seams and tyre noise are at real scale.
-            chips=self.noise(87.,detail=2.,rough=.57,warp=.129)
-            pigment=self.mult(pigment,self.remap(chips,.28,.738,.45,1.57))
+            chips=self.noise(68.,detail=2.37,rough=.643,warp=.17)
+            coarse=self.noise(19.67,detail=3.,rough=.629,warp=.311)
+            tooth=self.mul(self.remap(chips,.302,.698,.186,2.168),self.remap(coarse,.324,.671,.667,1.476))
+            pigment=self.mult(pigment,self.mul(self.mix(puddle,tooth,c(.744)),self.remap(track,.32,.683,.764,1.061)))
             t=self.remap(chips,.24,.72,.623,1.091)
             dry=self.mul(t,dry)
+            if k in ('Road joint','Tar'):dry=self.mul(dry,.692)
+        if k in ('White paint','Old lines','Ochre paint'):
+            damage=self.noise(33.,detail=3.,rough=.62)
+            loss=self.add(self.mul(self.noise(3.9),.289),self.mul(damage,.711))
+            faded=self.remap(loss,.32,.64,.423,1.13)
+            pigment=self.mult(pigment,faded)
+            ft=self.remap(loss,.335 if k!='Old lines' else .402,.39 if k!='Old lines' else .493,0.,1.)
+            self.put(self.out,0,self.n('MixShader',{0:ft,1:self.n('BsdfTransparent').outputs[0],2:self.bs.outputs[0]}).outputs[0])
         self.b('Base Color',pigment)
         self.b('Specular IOR Level',self.mix(puddle,c(.139 if asphalt else .338),c(.485)))
         self.b('Roughness',self.mix(puddle,dry,c(.057)))
@@ -173,7 +218,16 @@ class Finish(Graph):
         self.b('Coat IOR',1.333)
         n=self.n('NormalMap',{'Strength':self.mix(puddle,c(1.16 if k=='Setts' else .86),c(.027)),'Color':nrm}).outputs[0]
         if asphalt:n=self.bump(chips,.0047,self.mix(puddle,c(1.),c(.0)),n)
-        waviness=self.bump(self.noise(3.7,detail=3),.0063,.68,n)
+        if asphalt or k.startswith('Flag') or k in ('Walk','Setts'):
+            # Fading capillary rings in occasional water pockets. No independent plane to intersect shoes.
+            xy=self.scale(self.pos,(1.,1.,.0001))
+            cells=self.n('TexVoronoi',{'Vector':xy,'Scale':3.37},voronoi_dimensions='2D')
+            density=self.n('SeparateColor',{0:cells.outputs['Color']}).outputs[1]
+            radius=cells.outputs['Distance']
+            envelope=self.mul(self.remap(radius,.056,.44,.89,0.),self.remap(density,.893,.936,0.,1.))
+            rings=self.mul(envelope,self.math('SINE',self.mul(radius,57.)))
+            n=self.bump(rings,.000278,self.mul(puddle,.931),n)
+        waviness=self.bump(self.noise(3.7,detail=3),.0058,.64,n)
         self.b('Normal',waviness)
         self.b('Coat Normal',self.bump(self.noise(22,detail=2),.00039,.64,waviness))
         return True

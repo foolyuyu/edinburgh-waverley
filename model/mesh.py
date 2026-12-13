@@ -95,6 +95,11 @@ class Packet:
         world.index.append(dict(name=name,mats=list(self.mats),faces=len(self.sides),verts=len(self.verts)//3))
         for k in ('verts','tri','sides','uv','mat','smooth'):
             world.z.writestr(str(i)+'/'+k,getattr(self,k).tobytes())
+        if hasattr(self,'accretion'):
+            n=len(self.uv)-len(self.accretion)
+            self.accretion.extend(array.array('f',[0])*n)
+            world.index[i]['runoff']=True
+            world.z.writestr(str(i)+'/runoff',self.accretion.tobytes())
         world.total+=len(self.sides)
 
 class Scene:

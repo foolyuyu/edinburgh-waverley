@@ -1,5 +1,6 @@
 """A small kit of arch, sash, stone, iron and slate details for the Old Town."""
 from siteplan import *
+import accretion
 WALL='01 • Stonework';TRIM='02 • String courses';GLASS='03 • Glass';TIMBER='04 • Sashes';INT='05 • Rooms';ROOF='06 • Roof';CHIM='07 • Chimneys';IRON='08 • Cast iron';ORN='09 • Carvings';PIPE='10 • Drainage';SHOP='11 • Shopfronts'
 def ledge(f,z,m='Sill',depth=.21,h=.25,lo=0,hi=None,style=1,key=TRIM):
     if hi is None:hi=f.L
@@ -16,6 +17,7 @@ def pilaster(f,x,z0,z1,w=.53,d=.27,m='Dressed',fancy=False):
         for sign in [-1,1]:ball(m,f.p(x+sign*w*.49,d*1.4,z1-.23),w*.155,8,ORN)
 def pipework(f,x,z0,z1,d=.108,r=.069,m='Pipe',top=.31):
     if z1-z0<.75:return
+    accretion.signal(*f.p(x,d),z0,z1)
     p=f.p(x,d);spindle(m,*p,[(z0+.18,r),(z1-.48,r)],10,key=PIPE,smooth=True)
     pipe(m,[f.p(x,d,z1-.48),f.p(x,top,z1-.22),f.p(x,top,z1)],r,9,PIPE)
     tube(m,f.p(x,d,z0+.18),f.p(x,d+.14,z0+.08),r,9,r*1.19,key=PIPE)
@@ -143,6 +145,7 @@ def window(f,x,z,w,h,trim='Sash',stone='Sill',panes=2,style=1,detail=2,cut=True,
                 f.b('Band',x+q*w*.4,.062,z-.208,.124,.168,.149,ORN)
     else:f.b(stone,x,.075,z-.067,w+.276,.226,.137,TRIM)
 def pierce(f,openings,z0,z1,m,detail=2,trim='Sash',stone='Sill',panes=2,style=1,lit=.12):
+    project=accretion.attach(f,z0,z1,openings,detail)
     # Slice at window heads and sills so the stone never crosses a reveal.
     if detail<1:
         f.pane(m,0,f.L,z0,z1,0,WALL)
@@ -153,9 +156,9 @@ def pierce(f,openings,z0,z1,m,detail=2,trim='Sash',stone='Sill',panes=2,style=1,
             left=0
             for x,z,w,h,*_ in sorted(openings,key=lambda v:v[0]):
                 if not z<(a+b)/2<z+h:continue
-                f.pane(m,left,max(0,x-w*.5),a,b,0,WALL)
+                accretion.add_plane(f,m,left,max(0,x-w*.5),a,b,WALL,project)
                 left=max(left,min(f.L,x+w*.5))
-            f.pane(m,left,f.L,a,b,0,WALL)
+            accretion.add_plane(f,m,left,f.L,a,b,WALL,project)
     for x,z,w,h,*o in openings:
         params=dict(trim=trim,stone=stone,panes=panes,style=style,detail=detail,lit=lit,cut=detail>0)
         if o:params.update(o[0])

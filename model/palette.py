@@ -40,3 +40,4 @@ shades(cloth,.68)
 shades({'Satchel':'71432a','Vintage leather':'4d3426','Oiled boot':'36251e','Laced boot':'1c1919','Dark leather':'251e1d','Trainers':'3d3936','Boot sole':'1e1c1a','Laces':'776857','Fastener':'262423','Prescription':'252428','Backpack':'292d31','Brown bag':'53362b'},.36)
 
 shades({'Signal box':'656766','Tan paving':'a18f75'},.57)
+shades({'Dun leaf':'806138','Soaked leaf':'714527','Mud':'3c3326','Dead oak':'a68647','Tyres on tar':'454444'},.393)

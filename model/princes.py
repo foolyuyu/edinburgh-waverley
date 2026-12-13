@@ -92,7 +92,9 @@ def hotel():
                 for xx in [.298,part.L-.299]:finial(part.p(xx,.23,top+.051),2.521,'Royal')
         pitch(g,h,15.227,5.627,'Roof','North',True)
         for q in [1.054,7.209,14.163,20.772,31.11,37.565,45.72,L-1.673]:
-            chimney(*g.p(q,-7.433),rng.uniform(36.546,39.987),g.a+pi*.5,3.176,1.569,9.818,5,'Royal',0)
+            summit=rng.uniform(36.546,39.987)
+            if j==0 and 27<q<39:summit-=5.619
+            chimney(*g.p(q,-7.433),summit,g.a+pi*.5,3.176,1.569,9.818,5,'Royal',0)
         if j==0:
             f=g.offset(L*.347,L*.653,1.01)
             f.b('Band',f.L*.5,.284,14.537,f.L,.521,1.712,TRIM)

@@ -133,3 +133,36 @@ The small relief signs, the iron rails and the light behind the arches were stud
 - [Tunnels under the National Galleries of Scotland - geograph.org.uk - 7564968.jpg](https://commons.wikimedia.org/wiki/File:Tunnels_under_the_National_Galleries_of_Scotland_-_geograph.org.uk_-_7564968.jpg)
 - [View to west end of Waverley Station from the National Gallery - geograph.org.uk - 7704926.jpg](https://commons.wikimedia.org/wiki/File:View_to_west_end_of_Waverley_Station_from_the_National_Gallery_-_geograph.org.uk_-_7704926.jpg)
 - [Waverley Station from the west - geograph.org.uk - 7628824.jpg](https://commons.wikimedia.org/wiki/File:Waverley_Station_from_the_west_-_geograph.org.uk_-_7628824.jpg)
+
+
+## Across Princes Street
+
+The oculus surrounds, roof walks, sash divisions and return elevations were checked against the City Chambers photographs above. The north end of the bridge is informed by these additional studies. Waverley Gate, General Register House, the retail units, tram, bus stops, and displays are interpretations across several dates.
+
+- [Former General Post Office, Waterloo Place - geograph.org.uk - 2400337.jpg](https://commons.wikimedia.org/wiki/File:Former_General_Post_Office%2C_Waterloo_Place_-_geograph.org.uk_-_2400337.jpg)
+- [Junction of Princes Street and Leith Street - geograph.org.uk - 5093840.jpg](https://commons.wikimedia.org/wiki/File:Junction_of_Princes_Street_and_Leith_Street_-_geograph.org.uk_-_5093840.jpg)
+- [Edinburgh, 47, 48, 49, 50, 51, 52 Princes Street, Jenners 03.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh%2C_47%2C_48%2C_49%2C_50%2C_51%2C_52_Princes_Street%2C_Jenners_03.jpg)
+- [Edinburgh, 47, 48, 49, 50, 51, 52 Princes Street, Jenners.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh%2C_47%2C_48%2C_49%2C_50%2C_51%2C_52_Princes_Street%2C_Jenners.jpg)
+- [Gutting Jenner's - geograph.org.uk - 7091579.jpg](https://commons.wikimedia.org/wiki/File:Gutting_Jenner%27s_-_geograph.org.uk_-_7091579.jpg)
+- [Princes Street, Edinburgh, Nov 2013 (10924794383).jpg](https://commons.wikimedia.org/wiki/File:Princes_Street%2C_Edinburgh%2C_Nov_2013_%2810924794383%29.jpg)
+- [Waverley Escalators - geograph.org.uk - 7576833.jpg](https://commons.wikimedia.org/wiki/File:Waverley_Escalators_-_geograph.org.uk_-_7576833.jpg)
+- [Waverley Steps - geograph.org.uk - 2946037.jpg](https://commons.wikimedia.org/wiki/File:Waverley_Steps_-_geograph.org.uk_-_2946037.jpg)
+- [Duke of Wellington monument at the east end of Princes Street in Edinburgh (geograph 3576495).jpg](https://commons.wikimedia.org/wiki/File:Duke_of_Wellington_monument_at_the_east_end_of_Princes_Street_in_Edinburgh_%28geograph_3576495%29.jpg)
+- [Edinburgh , Princes Street - geograph.org.uk - 6656575.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh_%2C_Princes_Street_-_geograph.org.uk_-_6656575.jpg)
+- [Edinburgh - Edinburgh, Princes Street, General Register House - 20140421203539.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh_-_Edinburgh%2C_Princes_Street%2C_General_Register_House_-_20140421203539.jpg)
+- [Register House, Princes Street (geograph 2592442).jpg](https://commons.wikimedia.org/wiki/File:Register_House%2C_Princes_Street_%28geograph_2592442%29.jpg)
+- [North Bridge from the Wellington statue - geograph.org.uk - 1353678.jpg](https://commons.wikimedia.org/wiki/File:North_Bridge_from_the_Wellington_statue_-_geograph.org.uk_-_1353678.jpg)
+- [A7 crossroads in Old Edinburgh - geograph.org.uk - 3175306.jpg](https://commons.wikimedia.org/wiki/File:A7_crossroads_in_Old_Edinburgh_-_geograph.org.uk_-_3175306.jpg)
+- [Balmoralhotel-Northbridge.jpg](https://commons.wikimedia.org/wiki/File:Balmoralhotel-Northbridge.jpg)
+- [10-15 Princes Street - geograph.org.uk - 3222878.jpg](https://commons.wikimedia.org/wiki/File:10-15_Princes_Street_-_geograph.org.uk_-_3222878.jpg)
+- [A Princes street (The Princes Street) - panoramio.jpg](https://commons.wikimedia.org/wiki/File:A_Princes_street_%28The_Princes_Street%29_-_panoramio.jpg)
+- [Architect-designed bus shelter on Princes Street - geograph.org.uk - 4615259.jpg](https://commons.wikimedia.org/wiki/File:Architect-designed_bus_shelter_on_Princes_Street_-_geograph.org.uk_-_4615259.jpg)
+- [Calton Hill & Balmoral Hotel from Princes Street EDINBURGH - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Calton_Hill_%26_Balmoral_Hotel_from_Princes_Street_EDINBURGH_-_panoramio.jpg)
+- [Closed shops and empty pavements, Princes Street - geograph.org.uk - 6792779.jpg](https://commons.wikimedia.org/wiki/File:Closed_shops_and_empty_pavements%2C_Princes_Street_-_geograph.org.uk_-_6792779.jpg)
+- [Contrasting commercial buildings on Princes Street - geograph.org.uk - 8383935.jpg](https://commons.wikimedia.org/wiki/File:Contrasting_commercial_buildings_on_Princes_Street_-_geograph.org.uk_-_8383935.jpg)
+- [East end of Princes Street, Edinburgh - geograph.org.uk - 5417316.jpg](https://commons.wikimedia.org/wiki/File:East_end_of_Princes_Street%2C_Edinburgh_-_geograph.org.uk_-_5417316.jpg)
+- [Edinburgh , Princes Street - geograph.org.uk - 4959185.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh_%2C_Princes_Street_-_geograph.org.uk_-_4959185.jpg)
+- [Edinburgh Princes Street (48890479821).jpg](https://commons.wikimedia.org/wiki/File:Edinburgh_Princes_Street_%2848890479821%29.jpg)
+- [Edinburgh – Princes Street - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh_%E2%80%93_Princes_Street_-_panoramio.jpg)
+- [Edinburgh, Princes Street - geograph.org.uk - 6232475.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh%2C_Princes_Street_-_geograph.org.uk_-_6232475.jpg)
+- [Edinburgh- Princes Street - 51231102498.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh-_Princes_Street_-_51231102498.jpg)

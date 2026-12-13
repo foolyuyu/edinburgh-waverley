@@ -1,5 +1,6 @@
 """The southward sightline. The tall rear of the City Chambers, two closes and the cathedral crown."""
 from gateway import *
+import council
 C='03  City Chambers and the closes'
 def stair(name,A,B,z0,z1,n,w,m='Kerb B',hand=True,sides=True,land=0):
     steps.append((A,B,z0,z1,w))
@@ -133,6 +134,7 @@ def lowhouse():
             wall_lamp(t,16.173,17.671,.654,.584)
         if p[1]>-63 and q[1]>-63:
             for a0 in [.993,4.34,8.93]:oriel(t,a0+1.027,19.127,31.472,1.86,.633,'Charcoal','Iron',4,False,2)
+    council.roxburgh()
     box('Zinc',-5.,-75.46,34.914,11.9,26.96,.413,0,ROOF)
     wall=Frame((-13.458,-34.017),(-26.139,-34.332))
     facade(wall,3.561,19.089,'Stuart',[(7.096,1.077,2.127),(10.948,1.116,1.945),(14.65,1.107,2.017)],4,1,panes=1)
@@ -156,8 +158,8 @@ def civil_order(f):
     for i in range(n):
         x=(i+.5)*step
         for z,w,h,style in [(6.116,1.406,1.342,0),(9.771,1.453,2.526,1),(14.336,1.441,2.179,0),(18.107,1.361,2.184,0),(21.803,1.351,2.33,2),(25.7,1.331,2.043,2),(29.231,1.318,2.108,2),(35.671,1.498,3.668,3)]:
-            win.append((x,z,w,h,dict(style=style,panes=3)))
-    pierce(f,win,2.5,41.631,'Whinstone',2,'Sash B','Dressed',3,1,.077)
+            win.append((x,z,w,h,dict(style=style,panes=2 if z<34 else 3)))
+    pierce(f,win,2.5,41.631,'Ashlar',2,'Milk','Sill',2,1,.042)
     # Lower masonry projects in individually rusticated blocks with a fine-grained drafted margin.
     for j in range(20):
         z=8.009+j*.522
@@ -186,14 +188,7 @@ def civil_order(f):
         arch(f,x,12.681,.853,.096,.292,'Sill',.744,15,False)
         f.b('Dressed',x,.251,12.638,.267,.33,.615,ORN)
         for z in [17.411,20.926,24.729,28.345,32.138]:ledge(f,z,'Sill',.148,.197,x-.995,x+.995)
-        # Relief medallions and swags
-        for r,d,mat in [(1.031,.16,'Band'),(.931,.217,'Dressed'),(.832,.249,'Pallor'),(.704,.288,'Band')]:
-            tube(mat,f.p(x,d-.091,33.728),f.p(x,d,33.728),r,26,key=ORN)
-        for dx,dz,r in [(0.,.16,.314),(-.017,-.172,.245),(0,-.346,.398)]:
-            ball('Pallor',f.p(x+dx,.354,33.728+dz),(r*.752,r*.752,r*.676),10,ORN)
-        for j in range(17):
-            ang=tau*j/17
-            ball('Sill',f.p(x+.91*cos(ang),.276,33.728+.91*sin(ang)),.101,6,ORN)
+        council.garland(f,x,33.728,.753)
         arch(f,x,39.155,1.,.2,.293,'Sill',.531,11)
         for q in [-1,1]:
             f.b('Band',x+q*1.003,.231,37.449,.212,.343,4.253,TRIM)
@@ -218,11 +213,13 @@ def civil_order(f):
     pediment(f,f.L*.5,41.217,6.761,2.074,'Royal',.792)
     archfill(f,f.L*.5,41.398,.721,.526,'Coal',1.,16,ORN)
     arch(f,f.L*.5,41.402,.736,.112,.621,'Dressed',1.,13,True)
-    for i in [0,2]:railing(f.offset(i*step+.37,(i+1)*step-.37),41.086,.844,.249,'Iron',.13,1)
+    council.statuary(f)
 def chambers():
     group(C+'/05  City Chambers · west pavilion')
     a=(13.798,-53.107);b=(26.596,-53.992);c=(26.293,-58.173);d=(32.548,-58.615);e=(31.914,-68.647);v=(66.954,-68.417)
     f=Frame(b,a);civil_order(f)
+    q=Frame((32.661,-68.618),(31.914,-68.647))
+    q.b('Ashlar',.33,-.261,25.301,1.386,.844,31.826,WALL)
     q=Frame(a,(11.787,-99.269))
     # Blockwork west side along the stairs. Full-height openings above the receding ground.
     rows=[(9.776,1.316,2.429),(14.32,1.241,2.12),(18.056,1.216,2.192),(21.708,1.294,2.434),(25.659,1.249,2.156),(29.41,1.267,2.109),(33.248,1.275,2.331),(36.762,1.288,2.763)]
@@ -276,20 +273,35 @@ def chambers():
     group(C+'/08  Chambers · high eastern range')
     # Tall rear range is set back a further ten metres. Altered bay depths break up the skyline.
     rowsR=[(11.733+3.378*i,1.391 if i<9 else 1.216,2.053 if i<9 else 1.743)for i in range(10)]
-    for i,(a1,b1,n,base)in enumerate([((67,-68.41),(59.058,-67.617),2,45.748),((59.058,-67.617),(58.79,-70.47),1,45.71),((58.79,-70.47),(50.352,-69.764),3,45.78),((50.352,-69.764),(42.18,-69.346),3,45.836),((42.18,-69.346),(31.914,-68.647),3,45.82)]):
+    for i,(a1,b1,n,base)in enumerate([((67,-68.41),(59.058,-67.617),3,45.748),((59.058,-67.617),(58.79,-70.47),1,45.71),((58.79,-70.47),(50.352,-69.764),3,45.78),((50.352,-69.764),(42.18,-69.346),2,45.836),((42.18,-69.346),(31.914,-68.647),3,45.82)]):
         f=Frame(a1,b1)
         rr=rowsR[:]
-        if i==3:rr=rr[:4]+[(26.341,1.718,4.051),(31.337,1.718,4.794)]+rr[8:]
-        facade(f,8.628,base,'Stuart' if i!=2 else 'Ashlar',rr,n,1,'Sash B','Sill',0,3,.084)
+        if i==3:rr=rr[:4]+[(25.45,1.224,3.635),(29.686,1.274,6.918)]+rr[8:]
+        facade(f,8.628,base,'Weather' if i==3 else 'Silver' if i in [0,2] else 'Whinstone',rr,n,1,'Milk','Band',-1,2,.041)
+        gutter(f,base-.104)
+        if i==3:
+            for x0 in [0,f.L]:
+                f.b('Stuart',x0,.417,29.37,.674,1.266,32.519,TRIM)
+                ledge(f,45.593,'Band',1.189,.416,x0-.469,x0+.469)
+                pipework(f,x0-.456,11.2,45.469,.126,.082)
+        if i!=1:
+            for j in range(n):
+                x0=(j+.5)*f.L/n
+                for z0,wid,ht in rr:
+                    f.b('Sill',x0,.027,z0-.057,wid+.233,.194,.125,TRIM)
+                    if ht>3:
+                        for u0 in range(1,round(ht/1.548)):
+                            f.b('Milk',x0,-.119,z0+ht*u0/round(ht/1.548),wid,.069,.051,TIMBER)
+            for q0 in [11.26,24.58]:
+                f.b('Damp',f.L*.5,.09,q0,f.L,.241,.188,TRIM)
+                f.b('Stone moss',f.L*.5,.149,q0+.094,f.L,.126,.054,TRIM)
         for z in [11.342,24.692,35.092,41.967]:ledge(f,z,'Band',.092,.159)
         cornice(f,45.471,.558,.436,'Band')
         pipework(f,.119,11.35,45.462,.176,.084)
         if i!=1:
             pitch(f,base,11.777,3.723,'Roof','Stuart',i==0)
-            for x in [.465,f.L-.749]:
-                chimney(*f.p(x,-5.546),50.564,f.a+pi/2,2.252,.878,4.429,5,'Stuart')
-            for j in range(n):
-                if (j+i)%2==0:dormer(f,(j+.5)*f.L/n,45.895,1.35,1.275,-1.481,'Zinc','flat','Sash B')
+            for x in [f.L*.43]:
+                f.b('Zinc',x,-3.741,48.15,.966,1.338,.327,ROOF)
         if i==0:
             finial(f.p(0,.121,45.91),2.524,'Band')
             finial(f.p(f.L,.121,45.91),2.524,'Band')
@@ -326,4 +338,5 @@ def chambers():
     for i in [(-18.15,-117.749),(48.873,-78.69)]:
         spindle('Silver',*i,[(42.,.056),(56.,.043)],9,key=IRON)
     flag(Frame((45.848,-78.247),(49.623,-77.044)),3.0,.682,45.5,10.644,1.2)
+    council.roofs()
     world.status()

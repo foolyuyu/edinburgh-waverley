@@ -92,12 +92,12 @@ def deck():
                         tube(m,t.p(1.,-.33,z+2.315),t.p(1.,d,z+2.315),r,16,key=ORN)
                     finial((x,y,upper(y)+1.453),1.12,'Gilt')
     world.status()
-def dome(p,z,r,h,m='Smoke',n=20):
+def dome(p,z,r,h,m='Smoke',n=20,finial_scale=.911):
     x,y=p
     spindle(m,x,y,[(z+t*h,q*r)for t,q in [(-.07,.916),(.0,1.),(.067,1.031),(.122,.958),(.356,.91),(.539,.764),(.81,.492),(.901,.277),(.947,.174),(1.,.086)]],n,key=ROOF)
     for dx,dy in circle(8):
         pipe('Leaded',[(x+dx*q*r,y+dy*q*r,z+t*h)for t,q in [(.09,1.006),(.354,.918),(.558,.786),(.814,.519),(.925,.21)]],.051,5,ROOF)
-    finial((x,y,z+h-.111),r*.911,'Band',ORN)
+    finial((x,y,z+h-.111),r*finial_scale,'Band',ORN)
 def office():
     group(N+'/03  The Scotsman · curved parapets and newspaper office')
     a=(197.01,-22.461);b=(181.81,-22.613)

@@ -142,8 +142,8 @@ class Finish(Graph):
             self.b('Roughness',self.remap(self.noise(.65),.36,.61,.68,.36))
         elif k in {'Roof','Blue slate'}:
             tint,u=self.surface('roof_slates_03',3.7,.158,1.32)
-            self.b('Base Color',self.mult(tint,self.remap(self.noise(.81),.34,.66,1.28,.64)))
-            self.b('Roughness',self.remap(self.noise(1.62),.32,.57,.28,.49))
+            self.b('Base Color',self.mult(tint,self.remap(self.noise(.81),.34,.66,.982,.552)))
+            self.b('Roughness',self.remap(self.noise(1.62),.32,.57,.336,.578))
         elif k in {'Earth','Mulch','Grass','Woodland','Bark','Bark light','Trunk','Ballast','Moss','Stone moss'}:
             tint,u=self.surface('mossy_rock',3.2,.15,1.07)
             self.b('Base Color',self.mult(tint,self.remap(self.noise(.8),.24,.68,.36,1.2)))
@@ -321,12 +321,12 @@ class Finish(Graph):
                 self.b('Normal',self.bump(worn,.0035,.68))
             elif k in ('Wood','Wood B','Door','Sash','Sash B','Sash dark','Forest','Carmine','Cream','Peacock','Pine','White','Sash black','Claret','Oxblood','Prussian','Charcoal'):
                 flake=self.noise(7.,self.scale(self.pos,(1.8,1.8,.41)),detail=5,rough=.59)
-                self.b('Base Color',self.mult(self.base,self.remap(flake,.28,.696,1.14,.59)))
+                self.b('Base Color',self.mult(self.base,self.remap(flake,.28,.696,1.27 if k=='Sash' else 1.14,.78 if k=='Sash' else .59)))
                 self.b('Normal',self.bump(flake,.002,.6))
                 self.b('Coat Weight',.13);self.b('Coat Roughness',.25)
             elif k in {'Leaves','Leaves A','Leaves B','Leaves C','Leaves D','Leaves E','Sycamore','Copperleaf','Russet leaf','Senescent','Fallen','Fallen B','Fallen C','Holly','Ivy','Lime','Heather','Fern','Spruce','Foliage'}:
-                self.b('Base Color',self.mult(self.base,self.remap(self.noise(1.6),.28,.68,.36,1.43)))
-                self.b('Sheen Weight',.064)
+                self.b('Base Color',self.mult(self.base,self.remap(self.noise(1.6),.28,.68,.57,1.78)))
+                self.b('Sheen Weight',.051)
                 # A small amount of transmission keeps clusters airy in the skylight.
                 ff=self.n('BsdfTranslucent',{'Color':self.mult(self.base,c(1.48))})
                 self.put(self.out,0,self.n('MixShader',{0:.228,1:self.bs.outputs[0],2:ff.outputs[0]}).outputs[0])

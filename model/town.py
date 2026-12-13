@@ -172,11 +172,12 @@ def plain(t,e,bottom,foot,mat,i,near,hidden,front=False):
             t.b('Leaded',u,-1.62,e+.571,1.53,2.411,1.738,ROOF)
             window(t.offset(0,t.L,-.402),u,e+.094,1.,1.176,'Sash',alt,1,0,0,False)
 def make():
+    import newtown
     rng.seed(1794)
     graph=parcels();ids=list(graph)
     tree=STRtree([graph[k][0] for k in ids])
     for j,i in enumerate(ids):
-        if i in first:continue
+        if i in first or i in [62065007,-963741]:continue
         g,low,e,pk,mat=graph[i]
         x,y=g.centroid.coords[0];tag=ways[i][1]
         if y>210:zone=T+'/04  Princes Street'
@@ -216,6 +217,7 @@ def make():
                 hidden=max(hidden,height)
             # Site-specific range over Cook's Close is higher on the Mile than it is on the north slope.
             ranked.append(((2.7 if high else 1.12 if front else 1.)*t.L,t))
+            if newtown.streetfront(i,t,e,mat):continue
             if high:
                 mile.ridge_face(i,t,e,mat,y>-143)
             else:

@@ -123,6 +123,20 @@ def roofs():
     for x,y in [(42.712,-78.614),(46.762,-78.97)]:
         f=Frame((x,y),(x+2.219,y-.159))
         slate_panel(f.p(0,0,47.239),f.p(2.138,0,47.239),f.p(2.138,.956,48.365),f.p(0,.956,48.365),'Skylight')
+    # Side-on chimney heads, iron pot guards and patchwork roof lights visible from the bridge.
+    for j,(x,y,z) in enumerate([(37.242,-76.084,50.087),(45.665,-76.527,50.903),(53.762,-76.12,50.695),(61.408,-74.614,50.481)]):
+        chimney(x,y,z,-.047,2.483,.685,3.839,6,'Silver')
+        for k in (0,4):
+            px=x-1.01+.41*k
+            spindle('Soot',px,y,[(z+.112,.154),(z+.554,.143),(z+.598,.169),(z+.624,.17)],8,key=CHIM)
+        for s in [-1,1]:
+            # Low cast guards set just above the lead flashing.
+            beam('Iron',(x-1.393,y+s*.463,z-.542),(x+1.39,y+s*.463,z-.542),.053,.057,CHIM)
+    for x,y in [(34.091,-68.829),(38.844,-69.105),(43.553,-69.457),(48.459,-69.732),(53.006,-70.014),(57.479,-70.381),(61.085,-67.813),(63.716,-68.128)]:
+        def q(u,t):return (x+u*.793-t*.081,y-1.849-t*1.231-.068*u,47.044+t*.778-.021*u)
+        slate_panel(q(0,0),q(1,0),q(1,1),q(0,1),'Skylight')
+        for u in (0,.5,1):beam('Flashing',q(u,0),q(u,1),.068,.061,ROOF)
+        for v in (0,1):beam('Flashing',q(0,v),q(1,v),.094,.091,ROOF)
     rng.setstate(state)
 
 def roxburgh():

@@ -120,6 +120,7 @@ def gallery():
         if j%2==0:
             back.cyl('Cast',x,1.243,z+4.421,z+4.651,.184,11,IRON)
             ball('Gas',back.p(x,1.243,z+4.403),(.142,.142,.073),9,IRON)
+            light('Court lantern',back.p(x,1.243,z+4.231),(1.,.741,.491),49.,.149)
     f.b('Pallor',f.L,0.,z+1.666,.729,.738,3.409,TRIM)
     g=f.offset(5.1*w,11.9*w,.819)
     for x in np.linspace(.776,g.L-.776,6):column(g,x,.391,z+5.244,8.987,.466,'Pallor')

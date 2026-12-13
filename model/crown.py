@@ -55,17 +55,17 @@ def stgiles():
         if j%2==1:
             b('Band',r*u,r*v,50.167,1.692,1.694,21.396,TRIM)
             for zz in [51.48,55.916,59.762]:b('Sill',r*u,r*v,zz,1.99,1.99,.336,TRIM)
-            pinnacle(x,y,59.478,7.471,.795,'Whinstone')
-        else:pinnacle(x,y,59.666,4.632,.572,'Band')
+            pinnacle(x,y,59.478,8.371,.842,'Whinstone')
+        else:pinnacle(x,y,59.666,6.155,.749,'Band')
         def rib(t,dr=0,side=0):
             rad=r*(1.0-.924*t**1.72)+dr
             return p(u*rad-side*v,v*rad+side*u,59.932+9.168*(1-(1-t)**1.276))
         for l,r0 in pairs(np.linspace(0.,1.,19)):
-            beam('Whinstone',rib(l),rib(r0),.674,.662,ROOF)
+            beam('Whinstone',rib(l),rib(r0),.861,.775,ROOF)
             for q in [-1,1]:tube('Band',rib(l,-.164,q*.31),rib(r0,-.164,q*.31),.085,6,key=ROOF)
-        for t in np.linspace(.215,.929,11):
-            beam('Sill',rib(t,.17),add(rib(t,.497),(0.,0.,.392)),.161,.137,ORN)
-        if j%2:pinnacle(*xy(.663*u,.663*v),68.375,3.136,.237,'Band',False)
+        for t in np.linspace(.215,.929,13):
+            beam('Sill',rib(t,.17),add(rib(t,.637),(0.,0.,.512)),.196,.176,ORN)
+        if j%2:pinnacle(*xy(.977*u,.977*v),68.033,3.836,.301,'Band',False)
     spindle('Smoke',X,Y,[(67.471,.593),(68.734,1.023),(69.003,1.24),(69.517,1.172),(69.62,1.53),(69.917,.96),(70.788,.83),(71.689,.358),(72.5,.111)],10,key=ROOF)
     pinnacle(X,Y,70.326,3.897,.429,'Band')
     tube('Gilt',p(0,0,73.6),p(0,0,75.643),.07,8,key=ORN)

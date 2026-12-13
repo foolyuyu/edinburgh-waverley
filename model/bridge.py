@@ -287,7 +287,16 @@ def station():
                 pilaster(g,q,-.53,4.144,.332,.171,'Whitewash')
             for q in (g.L-2.259,g.L-5.501):
                 g.pane('Pane',q-.864,q+.864,.481,2.912,.089,GLASS)
-                archfill(g,q,2.912,.864,.089,'Pane')
+                archfill(g,q,2.912,.864,.089,'Pane grey')
+                # Radial casements and secondary glazing behind the abutment at the station.
+                for a0 in np.linspace(0.,pi,11)[1:-1]:
+                    g.line('Sash B',q,2.912,q+.859*cos(a0),2.912+.859*sin(a0),.129,.029,.026,TIMBER)
+                arch(g,q,2.912,.292,.035,.128,'Iron green',1.,11,False,.104,False,TIMBER)
+                g.pane('Pane pale',q-.801,q+.801,.582,2.881,.095,GLASS)
+                for j in range(2):
+                    g.b('Sash B',q,.124,1.356+j*.767,1.71,.037,.042,TIMBER)
+                for u in (-1,1):
+                    g.b('Coal',q+u*.884,.19,2.891,.281,.184,.116,TRIM)
                 arch(g,q,2.912,.864,.118,.15,'Whitewash')
                 g.b('Sash',q,.104,2.906,1.727,.071,.094,TIMBER)
                 for d0 in (-.418,.418):
@@ -303,6 +312,10 @@ def station():
     f=Frame((21.223,102.279),(12.709,102.341))
     f.b('Render',f.L/2,.123,4.871,f.L,.156,.681,SHOP)
     f.txt('THE  BOOKING  OFFICE',f.L/2,4.864,.219,.409,'Coal','Roman',f.L-.44,.018)
+    # Green weathered copper coping, painted frames and an intermediate moulding.
+    for a0,z0 in [(.104,5.58),(.199,4.197)]:
+        f.b('Iron green',f.L*.5,a0,z0,f.L+.084,.441,.052,TRIM)
+    for u in np.linspace(.16,f.L-.146,19):f.b('Whitewash',u,.148,4.107,.151,.136,.147,TRIM)
     for x in [1.805,8.106,14.263,19.557]:wall_lamp(Frame((12.712,102.343),(12.851,81.194)),x,3.666,.787,.52)
     world.status()
 def build():

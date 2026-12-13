@@ -90,3 +90,7 @@ The bridge camera has no survey-grade exterior orientation. A robust least-squar
 - [Waverley Bridge - geograph.org.uk - 6312059.jpg](https://commons.wikimedia.org/wiki/File:Waverley_Bridge_-_geograph.org.uk_-_6312059.jpg)
 - [Waverley Bridge, Edinburgh - geograph.org.uk - 7085894.jpg](https://commons.wikimedia.org/wiki/File:Waverley_Bridge%2C_Edinburgh_-_geograph.org.uk_-_7085894.jpg)
 - [Waverley Bridge.jpg](https://commons.wikimedia.org/wiki/File:Waverley_Bridge.jpg)
+
+## Street life
+
+Two small sets of portrait and hand geometry use the CC0 MakeHuman hm08 mesh. The [asset note and provenance](../assets/people/README.md) includes links to the source and its grant. The ensemble is fictional. The cars and buses are purpose-built approximations with illustrative registrations and destination signs. The rolling stock illustrates rail activity and does not reconstruct a particular service or timetable.

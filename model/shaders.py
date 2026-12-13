@@ -1,7 +1,7 @@
 """Cycles materials. Each texture set uses real-world metre UVs, plus a world-space weather layer."""
 import bpy,os,math
 from pathlib import Path
-from palette import chips,emission,coachpaint
+from palette import chips,emission,coachpaint,cloth,skin_tones
 from functools import lru_cache
 ROOT=Path(__file__).resolve().parents[1]
 TILES=ROOT/'assets/tiles'
@@ -191,6 +191,35 @@ class Finish(Graph):
                 self.b('Coat Weight',.242);self.b('Coat Roughness',.107)
             else:
                 self.b('Emission Color',self.base);self.b('Emission Strength',emission[k][1])
+        elif k in cloth or k in {'Satchel','Brown bag','Backpack','Oiled boot','Dark leather','Laced boot','Vintage leather'}:
+            fleck=self.noise(326.,detail=2.,warp=.03)
+            iridescence=self.noise(6.2,detail=4.,warp=.08)
+            tint=self.mult(self.base,self.remap(iridescence,.302,.708,.653,1.25))
+            if k in ('Forest tartan','Green tartan'):
+                u,v=self.n('SeparateXYZ',{0:self.pos}).outputs[0:2]
+                w=self.n('SeparateXYZ',{0:self.pos}).outputs[2]
+                for phase in (self.add(u,v),w):
+                    phase=self.mul(phase,8.032)
+                    p=self.math('FRACT',phase)
+                    tint=self.mix(self.remap(p,.68,.695,.0,.52),tint,rgb('172131'))
+                    line=self.math('ABSOLUTE',self.add(p,-.424))
+                    tint=self.mix(self.remap(line,.017,.039,.537,.0),tint,rgb('9f7536'))
+            self.b('Base Color',self.mult(tint,self.remap(fleck,.28,.69,.811,1.222)))
+            self.b('Normal',self.bump(fleck,.00071,.434))
+            if k in cloth:
+                shell=k.startswith('Umbrella') or k in ('Red mac','Rubberised navy','Windshell','Waxed cotton','Black silk','Bottle silk','Dijon','Scarlet')
+                self.b('Sheen Weight',.143 if shell else .31)
+                self.b('Sheen Tint',self.base)
+                self.b('Roughness',.451 if shell else .771)
+                if shell:self.b('Coat Weight',.172);self.b('Coat Roughness',.354)
+            else:self.b('Coat Weight',.137);self.b('Coat Roughness',.239)
+        elif k in skin_tones:
+            grain=self.noise(28.4,detail=4.,rough=.629)
+            self.b('Base Color',self.mult(self.base,self.remap(grain,.228,.66,.782,1.19)))
+            self.b('Specular IOR Level',.273)
+        elif k.endswith(' hair'):
+            self.b('Sheen Weight',.125);self.b('Sheen Tint',self.base)
+            self.b('Normal',self.bump(self.noise(162.,detail=2.),.0015,.52))
         elif k in coachpaint:
             speck=self.noise(96.,detail=2.,rough=.53)
             film=self.noise(2.2,self.scale(self.pos,(1.4,1.4,.43)),detail=4.,rough=.69)

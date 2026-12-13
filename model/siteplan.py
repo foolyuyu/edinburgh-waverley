@@ -109,8 +109,10 @@ def zroad(x,y):
     if y>-15 and (x< -18 or x>25):return ma
     if y<-111:
         top=zhigh(x)-.01*min(6.,abs(y-yhigh(x)))
-        if abs(x-166)>12 or y<-139:return top
-        return lerp(top,zc(x,y),smoothstep((y+139)/8.))
+        if abs(x-166)>17 or y<-139:return top
+        # The Mile falls towards the Tron, the last part of Cockburn rises to meet it.
+        weight=smoothstep((17.-abs(x-166))/10.5)
+        return lerp(top,zc(x,y),weight*smoothstep((y+139)/11.))
     if x< -39:return ma
     if y> -31:
         c0=zc(x,y)+.022*max(-9,min(14,2-x))

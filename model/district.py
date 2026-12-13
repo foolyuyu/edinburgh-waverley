@@ -60,7 +60,7 @@ def shots():
     shot('North Bridge · upper deck',(199.644,73.096,11.974),(209.211,130.118,13.778),29.889,.069)
     shot('Across Princes Street',(-6.217,199.738,7.724),(44.617,217.729,10.092),34.514,.047)
 def main():
-    import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon,gardens,promenade,furnishings,vehicles
+    import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon,gardens,promenade,furnishings,vehicles,travellers
     world.start()
     ground.roads()
     rng.seed(1856)
@@ -85,6 +85,7 @@ def main():
     promenade.build()
     furnishings.build()
     vehicles.build()
+    travellers.build()
     shots()
     world.done()
 if __name__=='__main__':main()

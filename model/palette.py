@@ -45,3 +45,17 @@ shades({'Dun leaf':'806138','Soaked leaf':'714527','Mud':'3c3326','Dead oak':'a6
 shades({'Brushed aluminium':'adb2ae','Enamel ivory':'e3dbbf'},.212,.59)
 shades({'Bitter':'342016','Honey whisky':'99511f'},.12,.23)
 shades({'Bread':'cc8b42','Golden crust':'a6602b','Coffee sack':'b18f5f'},.61)
+
+# Pigmented masonry and the changing colour of the joinery below Victoria Terrace.
+bowpaint={
+    'Bow blue':'1477bb','French blue':'14459f','Kingfisher':'138992','Lake turquoise':'1faeb4',
+    'Malachite':'174843','Bow ink':'22334b','Bow grey':'656a76','Pigeon grey':'757779',
+    'Books blue':'647ac0','Quaker sage':'a6aaa1','Trades blue':'455a83','Parma':'50468a',
+    'Plaster pink':'b63971','Oink pink':'d94b8d','Clove brown':'402a29',
+    'Forty orange':'ee884a','Ochre lime':'e2b453','Bone white':'e6dfcd',
+    'Bow vermilion':'d23423','Bow red':'b01c21','Heather lime':'946671','Marmalade':'da593f',
+    'Fired ochre':'c07453','Leith red':'a84637','Church door':'982329','Writers white':'cabfa8',
+    'Oxide green':'375851','Violet slate':'474157','Faded buff':'cbb797',
+}
+shades(bowpaint,.412)
+shades({'Waxed rind':'c79955','Farmhouse':'dbcba1','Wine wax':'6f2c25','Burlap':'a69876','Wax paper':'e7dbc0'},.52)

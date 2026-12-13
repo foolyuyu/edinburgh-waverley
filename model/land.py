@@ -79,7 +79,8 @@ def field():
     square=(xx>=-91)&(xx<=-31)&(yy<-147)&(yy>=-184)
     court=27.365+.034*(yy+164.)-.0021*(xx+63.)
     z[square]=np.maximum(z[square],court[square])
-    Z=z
+    from bowplan import subgrade
+    Z=subgrade(xx,yy,z)
 def elevation(x,y):
     i=clamp(x+LIMIT,.0,2*LIMIT-.001);j=clamp(y+LIMIT,.0,2*LIMIT-.001)
     a,b=int(i),int(j);l,h=Z[b],Z[b+1]

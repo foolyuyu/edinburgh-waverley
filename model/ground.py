@@ -26,6 +26,10 @@ def paving(poly,m,z,step=1.5,uvfn=None,k=None,side=False):
         a=orient(a)
         if a.area<.002:continue
         a=sh.segmentize(a,step*1.25)
+        if a.geom_type!='Polygon':
+            for part in segments(a):
+                if part.area>.002:paving(sh.set_precision(part,0),m,z,step,uvfn,k,side)
+            continue
         coords=[];segs=[];holes=[]
         for i,ring in enumerate([a.exterior]+list(a.interiors)):
             l=list(ring.coords)[:-1]
@@ -65,6 +69,9 @@ def region():
     # Remove the raised walk across the lower end of the two pends and the far side of the station steps.
     side=side.difference(Polygon([(-27.04,-126.812),(-22.696,-126.812),(-22.71,-116.3),(-27.59,-116.3)]))
     side=side.difference(Polygon([(152.516,-76.85),(155.413,-76.85),(157.412,-54.11),(154.14,-54.11)]))
+    # Continue the two cross streets through the old western footway.
+    from bowplan import road
+    side=side.difference(road.buffer(.129).difference(lanes.buffer(.149)))
     return lanes,side
 lanes,sidewalks=region()
 def limestone_kerbs():
@@ -79,6 +86,7 @@ def limestone_kerbs():
             o=1 if not lanes.contains(Point(f.p(f.L*.5,.07))) else -1
             mat=rng.choices(['Kerb','Kerb B','Kerb C'],[7,2,1])[0]
             lift=.151+rng.uniform(-.004,.004)
+            if a[1]<-114. and a[0]<-109. and (-129.21<a[0]<-115.86 or a[0]<-233.7):continue
             p=[]
             for t in (0,f.L):
                 r=[]

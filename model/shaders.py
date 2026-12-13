@@ -1,7 +1,7 @@
 """Cycles materials. Each texture set uses real-world metre UVs, plus a world-space weather layer."""
 import bpy,os,math
 from pathlib import Path
-from palette import chips,emission,coachpaint,cloth,skin_tones
+from palette import chips,emission,coachpaint,cloth,skin_tones,bowpaint
 from functools import lru_cache
 ROOT=Path(__file__).resolve().parents[1]
 TILES=ROOT/'assets/tiles'
@@ -319,6 +319,27 @@ class Finish(Graph):
                 self.b('Base Color',self.mix(chip,self.mult(self.base,self.remap(worn,.3,.62,.66,1.22)),rgb('67412c')))
                 self.b('Roughness',self.remap(worn,.39,.69,.27,.69))
                 self.b('Normal',self.bump(worn,.0035,.68))
+            elif k in bowpaint:
+                # Painted masonry. A dilute lime wash follows the joints beneath it. The exposed
+                # undercoat is local to the broken edge of each flake, even in a close-up.
+                uv=self.scale(self.uv,(.351,.351,1.))
+                tooth=self.tex('seaworn_sandstone_brick','normal',uv)
+                surface=self.n('NormalMap',{'Color':tooth,'Strength':.235}).outputs[0]
+                rain=self.noise(2.4,self.scale(self.pos,(1.39,1.39,.211)),4.86,.67,.308)
+                dust=self.noise(.716,detail=4.,rough=.603)
+                fine=self.noise(53.1,detail=3.49,rough=.61,warp=.144)
+                flake=self.add(self.mul(rain,.646),self.mul(fine,.354))
+                chip=self.remap(flake,.652,.677,0.,1.)
+                outer=self.remap(flake,.636,.664,0.,1.)
+                dry=self.remap(dust,.269,.727,1.148,.719)
+                tint=self.mult(self.base,self.mul(dry,self.remap(rain,.351,.679,1.138,.588)))
+                under=self.mix(outer,tint,rgb('85786a'))
+                self.b('Base Color',self.mix(chip,under,self.mult(rgb('62584a'),fine)))
+                irregular=self.bump(self.math('SUBTRACT',1.,chip),.0024,.64,surface)
+                self.b('Normal',self.bump(fine,.0019,.57,irregular))
+                self.b('Roughness',self.remap(flake,.371,.689,.323,.661))
+                self.b('Coat Weight',self.remap(rain,.34,.612,.217,.037))
+                self.b('Coat Roughness',.277)
             elif k in ('Wood','Wood B','Door','Sash','Sash B','Sash dark','Forest','Carmine','Cream','Peacock','Pine','White','Sash black','Claret','Oxblood','Prussian','Charcoal'):
                 flake=self.noise(7.,self.scale(self.pos,(1.8,1.8,.41)),detail=5,rough=.59)
                 self.b('Base Color',self.mult(self.base,self.remap(flake,.28,.696,1.27 if k=='Sash' else 1.14,.78 if k=='Sash' else .59)))

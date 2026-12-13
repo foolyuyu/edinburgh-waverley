@@ -318,21 +318,12 @@ def chambers():
         t=h.offset(l,r)
         facade(t,21.45,44.647,'Royal',rowsH+[(28.17,1.39,2.166)],3,1,panes=3)
         cornice(t,44.44);pitch(t,44.68,12.26,3.812,'Roof','Royal',True)
-    o=h.offset(10.,h.L-10.18);w=o.L/5
-    for j in range(5):
-        x=(j+.5)*w
-        arch(o,x,29.194,w/2-.476,.436,.318,'Royal',.877,17,True,-1.222)
-        for q in (-1,1):pilaster(o,x+q*(w/2-.172),24.379,29.228,.59,.321,'Royal')
-        o.b('Royal',x,-.533,31.687,w,1.76,1.14,WALL)
-    ledge(o,32.129,'Dressed',.477,.534)
-    railing(o,32.443,.93,.069,'Iron',.18,1)
-    o.txt('C I T Y    C H A M B E R S',o.L/2,31.593,.364,.424,'Brass','Roman',12.1)
-    for t in [h.offset(7.98,h.L-8.29,-30.043),Frame(h.p(10,-30.04),h.p(10)),Frame(h.p(h.L-10.18),h.p(h.L-10.18,-30.04))]:
+    for t in [h.offset(7.98,h.L-8.29,-30.043),Frame(h.p(10),h.p(10,-30.04)),Frame(h.p(h.L-10.18,-30.04),h.p(h.L-10.18))]:
         facade(t,22.536,44.603,'Sand',rowsH+[(28.162,1.41,2.159)],round(t.L/3.34),1,panes=3)
         cornice(t,44.28)
         pitch(t,44.62,11.125,3.43,'Roof','Royal',True)
     door(h.offset(8.,h.L-8.,-29.951),14.045,26.755,2.145,3.813,'Door')
-    box('Walk',41.84,-108.39,26.378,26.94,33.301,.518,h.a,WALL)
+
     p=footprint(26564164);cut=Polygon([h.p(a,b)for a,b in [(10,1),(h.L-10.18,1),(h.L-10.18,-30.04),(10,-30.04)]])
     triangulated('Roof',p.difference(cut),41.217,key=ROOF)
     for i in [(-18.15,-117.749),(48.873,-78.69)]:

@@ -97,6 +97,9 @@ def shots():
     shot('Under North Bridge',(165.147,-3.249,.16),(211.24,-3.469,3.631),32.107,.034)
     shot('The steps in the square',(-67.661,-149.046,30.399),(-57.173,-179.93,32.88),24.164,.097)
     shot('The colonnade',(-74.731,-178.187,29.514),(-44.066,-179.91,29.841),24.882,.039)
+    shot('The Royal Exchange',(40.58,-135.721,27.612),(42.221,-112.18,30.82),21.944,.095)
+    shot('Inside the quadrangle',(38.961,-120.591,27.706),(42.986,-96.289,31.812),22.589,.136)
+    shot('Under the seven arches',(51.571,-114.214,27.823),(35.317,-127.118,30.101),23.492,.076)
 def main():
     import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon,gardens,promenade,furnishings,vehicles,travellers,wynds,railway,tidemark
     world.start()
@@ -135,6 +138,8 @@ def main():
     square.build()
     import displays
     displays.library()
+    import exchange
+    exchange.build()
     shots()
     import accretion
     accretion.bake()

@@ -188,3 +188,21 @@ These visual studies informed the west return of Parliament Square, the rusticat
 - [Hotel and restaurant, Market Street - geograph.org.uk - 5549930.jpg](https://commons.wikimedia.org/wiki/File:Hotel_and_restaurant%2C_Market_Street_-_geograph.org.uk_-_5549930.jpg)
 - [Market Street - geograph.org.uk - 4086106.jpg](https://commons.wikimedia.org/wiki/File:Market_Street_-_geograph.org.uk_-_4086106.jpg)
 - [Market Street - geograph.org.uk - 8236676.jpg](https://commons.wikimedia.org/wiki/File:Market_Street_-_geograph.org.uk_-_8236676.jpg)
+
+
+## The courtyard of the former Royal Exchange
+
+Street and courtyard views used to check the seven arches and the relative heights of High Street and the inner court, stone balusters, fanlights, giant order and equestrian group.
+
+- [Ayuntamiento - panoramio (10).jpg](https://commons.wikimedia.org/wiki/File:Ayuntamiento_-_panoramio_%2810%29.jpg)
+- [British and Scottish flags at Edinburgh City Chambers.jpg](https://commons.wikimedia.org/wiki/File:British_and_Scottish_flags_at_Edinburgh_City_Chambers.jpg)
+- [City Chambers - geograph.org.uk - 233195.jpg](https://commons.wikimedia.org/wiki/File:City_Chambers_-_geograph.org.uk_-_233195.jpg)
+- [City Chambers courtyard, Edinburgh - geograph.org.uk - 5995775.jpg](https://commons.wikimedia.org/wiki/File:City_Chambers_courtyard%2C_Edinburgh_-_geograph.org.uk_-_5995775.jpg)
+- [City Chambers Courtyard, High Street, Edinburgh - geograph.org.uk - 4579116.jpg](https://commons.wikimedia.org/wiki/File:City_Chambers_Courtyard%2C_High_Street%2C_Edinburgh_-_geograph.org.uk_-_4579116.jpg)
+- [City Chambers Édimbourg 1.jpg](https://commons.wikimedia.org/wiki/File:City_Chambers_%C3%89dimbourg_1.jpg)
+- [City Chambers Édimbourg 2.jpg](https://commons.wikimedia.org/wiki/File:City_Chambers_%C3%89dimbourg_2.jpg)
+- [City Chambers Édimbourg 3.jpg](https://commons.wikimedia.org/wiki/File:City_Chambers_%C3%89dimbourg_3.jpg)
+- [City Chambers Édimbourg 4.jpg](https://commons.wikimedia.org/wiki/File:City_Chambers_%C3%89dimbourg_4.jpg)
+- [City Chambers Édimbourg 5.jpg](https://commons.wikimedia.org/wiki/File:City_Chambers_%C3%89dimbourg_5.jpg)
+- [City Chambers, High Street - geograph.org.uk - 1339886.jpg](https://commons.wikimedia.org/wiki/File:City_Chambers%2C_High_Street_-_geograph.org.uk_-_1339886.jpg)
+- [City Chambers, Royal Mile - geograph.org.uk - 2050275.jpg](https://commons.wikimedia.org/wiki/File:City_Chambers%2C_Royal_Mile_-_geograph.org.uk_-_2050275.jpg)

@@ -75,6 +75,10 @@ def field():
     # Streets under the upper foot of the closes, continuation of Bank Street, Parliament Square.
     for x in range(15,70):
         z[LIMIT-155:LIMIT-143,LIMIT+x]=zhigh(x)-.031
+    # Interpolate the small court down from the return at the High Street to the portico.
+    square=(xx>=-91)&(xx<=-31)&(yy<-147)&(yy>=-184)
+    court=27.365+.034*(yy+164.)-.0021*(xx+63.)
+    z[square]=np.maximum(z[square],court[square])
     Z=z
 def elevation(x,y):
     i=clamp(x+LIMIT,.0,2*LIMIT-.001);j=clamp(y+LIMIT,.0,2*LIMIT-.001)
@@ -168,8 +172,8 @@ def boundaries():
         z=zp(x);g=Frame((x,yp(x)),(x+3,yp(x+3)))
         for d in [-1.,1.]:
             g.b('Asphalt',g.L*.5,d*4.023,z-.27,g.L+.016,8.091,.531,WALL)
-            if d>0 or abs(x+1.5)>5.6:g.b('Walk',g.L*.5,d*12.496,z-.162,g.L+.023,8.964,.611,WALL)
-            if d>0 or abs(x+1.5)>8.9:g.b('Kerb',g.L*.5,d*8.061,z+.037,g.L+.021,.252,.228,TRIM)
+            if d<0 or abs(x+1.5)>5.6:g.b('Walk',g.L*.5,d*12.496,z-.162,g.L+.023,8.964,.611,WALL)
+            if d<0 or abs(x+1.5)>8.9:g.b('Kerb',g.L*.5,d*8.061,z+.037,g.L+.021,.252,.228,TRIM)
             g.b('White paint',g.L*.5,d*4.273,z+.014,1.846,.106,.016,TRIM)
             if x<0 or x<176:
                 for h in [1.009,2.441]:

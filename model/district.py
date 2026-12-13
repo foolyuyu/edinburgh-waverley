@@ -89,10 +89,14 @@ def shots():
     shot('General Register House',(200.114,203.631,8.66),(206.119,252.184,12.061),27.947,.057)
     shot('Waverley Gate',(193.554,233.568,8.201),(227.991,199.106,14.297),29.933,.113)
     shot('The department store',(-72.437,201.861,7.827),(-106.517,230.832,13.826),29.012,.091)
-    shot('Princes Street tram lines',(17.441,226.976,7.881),(-48.686,223.685,11.746),31.284,.052)
+    shot('Princes Street tram lines',(13.214,227.884,7.779),(-48.686,221.685,12.457),30.178,.061)
     shot('View up North Bridge',(205.014,21.049,13.749),(205.486,173.192,16.463),37.545,.085)
     shot('Tram stop',(31.279,211.763,7.691),(72.016,216.163,9.261),38.391,.059)
     shot('From the upper terminus',(82.192,228.424,8.116),(41.428,218.341,9.866),28.087,.097)
+    shot('The west square',(-60.426,-142.221,30.141),(-86.99,-158.432,32.733),24.683,.091)
+    shot('Under North Bridge',(165.147,-3.249,.16),(211.24,-3.469,3.631),32.107,.034)
+    shot('The steps in the square',(-67.661,-149.046,30.399),(-57.173,-179.93,32.88),24.164,.097)
+    shot('The colonnade',(-74.731,-178.187,29.514),(-44.066,-179.91,29.841),24.882,.039)
 def main():
     import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon,gardens,promenade,furnishings,vehicles,travellers,wynds,railway,tidemark
     world.start()
@@ -127,6 +131,8 @@ def main():
     wynds.build()
     railway.build()
     tidemark.build()
+    import square
+    square.build()
     import displays
     displays.library()
     shots()

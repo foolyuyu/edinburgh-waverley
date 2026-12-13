@@ -166,3 +166,25 @@ The oculus surrounds, roof walks, sash divisions and return elevations were chec
 - [Edinburgh – Princes Street - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh_%E2%80%93_Princes_Street_-_panoramio.jpg)
 - [Edinburgh, Princes Street - geograph.org.uk - 6232475.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh%2C_Princes_Street_-_geograph.org.uk_-_6232475.jpg)
 - [Edinburgh- Princes Street - 51231102498.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh-_Princes_Street_-_51231102498.jpg)
+
+
+## At the ends of the walk
+
+These visual studies informed the west return of Parliament Square, the rusticated openings of Lothian Chambers and views below North Bridge.
+
+- [Consulat Général France Édimbourg 1.jpg](https://commons.wikimedia.org/wiki/File:Consulat_G%C3%A9n%C3%A9ral_France_%C3%89dimbourg_1.jpg)
+- [Consulat Général France Édimbourg 2.jpg](https://commons.wikimedia.org/wiki/File:Consulat_G%C3%A9n%C3%A9ral_France_%C3%89dimbourg_2.jpg)
+- [Consulat Général France Édimbourg 5.jpg](https://commons.wikimedia.org/wiki/File:Consulat_G%C3%A9n%C3%A9ral_France_%C3%89dimbourg_5.jpg)
+- [Consulate General of France, Edinburgh.jpg](https://commons.wikimedia.org/wiki/File:Consulate_General_of_France%2C_Edinburgh.jpg)
+- [Edinburgh - Edinburgh, George Iv Bridge, Midlothian County Buildings - 20140421003609.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh_-_Edinburgh%2C_George_Iv_Bridge%2C_Midlothian_County_Buildings_-_20140421003609.jpg)
+- [Edinburgh img 3136 (3657398607).jpg](https://commons.wikimedia.org/wiki/File:Edinburgh_img_3136_%283657398607%29.jpg)
+- [Colonnade, Parliament Square - geograph.org.uk - 2396841.jpg](https://commons.wikimedia.org/wiki/File:Colonnade%2C_Parliament_Square_-_geograph.org.uk_-_2396841.jpg)
+- [Court of Session - geograph.org.uk - 7047376.jpg](https://commons.wikimedia.org/wiki/File:Court_of_Session_-_geograph.org.uk_-_7047376.jpg)
+- [High Court Of Justiciary And Court Of Session, Edinburgh 2.jpg](https://commons.wikimedia.org/wiki/File:High_Court_Of_Justiciary_And_Court_Of_Session%2C_Edinburgh_2.jpg)
+- [Law Courts entrance, Parliament Square.JPG](https://commons.wikimedia.org/wiki/File:Law_Courts_entrance%2C_Parliament_Square.JPG)
+- [Buildings along Market Street, Edinburgh, 06.08.2015.jpg](https://commons.wikimedia.org/wiki/File:Buildings_along_Market_Street%2C_Edinburgh%2C_06.08.2015.jpg)
+- [East Market Street - geograph.org.uk - 5138998.jpg](https://commons.wikimedia.org/wiki/File:East_Market_Street_-_geograph.org.uk_-_5138998.jpg)
+- [Edinburgh , Market Street - geograph.org.uk - 4960054.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh_%2C_Market_Street_-_geograph.org.uk_-_4960054.jpg)
+- [Hotel and restaurant, Market Street - geograph.org.uk - 5549930.jpg](https://commons.wikimedia.org/wiki/File:Hotel_and_restaurant%2C_Market_Street_-_geograph.org.uk_-_5549930.jpg)
+- [Market Street - geograph.org.uk - 4086106.jpg](https://commons.wikimedia.org/wiki/File:Market_Street_-_geograph.org.uk_-_4086106.jpg)
+- [Market Street - geograph.org.uk - 8236676.jpg](https://commons.wikimedia.org/wiki/File:Market_Street_-_geograph.org.uk_-_8236676.jpg)

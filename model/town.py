@@ -177,7 +177,7 @@ def make():
     graph=parcels();ids=list(graph)
     tree=STRtree([graph[k][0] for k in ids])
     for j,i in enumerate(ids):
-        if i in first or i in [62065007,-963741]:continue
+        if i in first or i in [62065007,-963741,42407061]:continue
         g,low,e,pk,mat=graph[i]
         x,y=g.centroid.coords[0];tag=ways[i][1]
         if y>210:zone=T+'/04  Princes Street'

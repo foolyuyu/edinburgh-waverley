@@ -96,7 +96,24 @@ def lots():
             span=rng.uniform(13.721,29.23);a=rng.uniform(-.259,.281)
             box(rng.choice(['Smoke','Stuart','North','Royal','Silver']),x,y,(z+h)*.5-2.5,span,14.337,h-z+3.071,a,WALL)
             t=frame_at(x+6.976*sin(a),y-6.976*cos(a),a,span)
-            pitch(t,h-.987,14.079,rng.uniform(1.428,3.183),'Roof','Silver',True)
+            peak=rng.uniform(1.428,3.183)
+            pitch(t,h-.987,14.079,peak,'Roof','Silver',True)
+            # Distant lights break up the valley wall in the high-angle shots. Only
+            # the inward-facing side of each block receives the extra detail.
+            if hypot(x,y)>657:continue
+            for v in [frame_at(x+side*7.181*sin(a),y-side*7.181*cos(a),a+(0 if side==1 else pi),span) for side in (1,-1)]+[
+                    frame_at(x+.501*span*side*cos(a),y+.501*span*side*sin(a),a+side*pi*.5,14.333)for side in (1,-1)]:
+                if hypot(*v.p(v.L*.5,9.))>hypot(*v.p(v.L*.5)):continue
+                v.pane('Band',0,v.L,h-1.494,h-.947,.026,TRIM)
+                count=round(v.L/3.286)
+                for j in range(count):
+                    u=(j+.5)*v.L/count
+                    for k,base in enumerate(np.arange(h-3.72,max(z,h-24),-3.76)):
+                        v.pane(['Pane grey','Pane grey','Coal','Pane grey','Smoke'][(j*3+x+y+k)%5],u-.737,u+.737,base,base+1.984,.042,GLASS)
+            for u in (.216,.787):
+                px,py=t.p(u*span,-6.713)
+                box('Whinstone',px,py,h+peak-.169,1.476,.998,3.36,a,CHIM)
+                box('Sill',px,py,h+peak+1.406,1.592,1.074,.313,a,CHIM)
 def backdrop():
     group(T+'/04  Calton Hill')
     x,y=628.31,232.48

@@ -313,7 +313,7 @@ class Finish(Graph):
             self.b('Normal',self.bump(w,.018,.76))
             self.b('Base Color',self.mult(self.base,self.remap(w,.32,.68,.46,1.29)))
         elif not self.paving() and not self.stone():
-            if k in ('Iron','Iron dark','Iron green','Brass','Pipe','Cast','Gilt','Steel','Cover','Rust','Copper','Flashing','Leaded','Zinc','Lantern','Bark','Bronze','Rail','Tarnish'):
+            if k in ('Iron','Iron dark','Iron green','Brass','Pipe','Cast','Gilt','Steel','Cover','Rust','Copper','Flashing','Leaded','Zinc','Lantern','Bark','Bronze','Patinated bronze','Rail','Tarnish'):
                 worn=self.noise(6.6,detail=5,rough=.68)
                 chip=self.remap(worn,.615,.718,0.,1.)
                 self.b('Base Color',self.mix(chip,self.mult(self.base,self.remap(worn,.3,.62,.66,1.22)),rgb('67412c')))

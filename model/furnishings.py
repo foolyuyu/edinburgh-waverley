@@ -279,14 +279,28 @@ def chair(name,m):
 def cafe_table():
     group(LIB+'Bistro')
     spindle('Cast',0,0,[(.018,.264),(.04,.257),(.062,.196),(.093,.074),(.165,.043),(.624,.037),(.691,.116),(.722,.14)],13,key=IRON,smooth=True)
-    spindle('Wood B',0,0,[(.719,.333),(.739,.351),(.761,.349),(.768,.339)],18,key=TIMBER)
-    spindle('Nickel',0,0,[(.736,.352),(.749,.352)],18,key=IRON)
-    spindle('Porcelain',.16,.08,[(.768,.062),(.78,.081),(.786,.079),(.79,.045),(.848,.054)],11,key=SHOP)
-    spindle('Café',.16,.08,[(.847,.049),(.85,.05)],11,key=SHOP)
-    spindle('Bottle',-.08,-.02,[(.769,.038),(.879,.035),(.898,.017),(.933,.018)],9,key=SHOP)
-    tube('Ivy',(-.08,-.02,.888),(-.11,.012,1.018),.0042,5,key=SHOP)
-    for d in range(5):
-        axis_leaf('White flower',(-.11,.012,1.018),d*tau/5,.034,.032,.428,.1,SHOP,True)
+    spindle('Wood B',0,0,[(.719,.333),(.739,.351),(.761,.349),(.768,.339)],38,key=TIMBER)
+    spindle('Nickel',0,0,[(.736,.352),(.749,.352)],38,key=IRON)
+    spindle('Porcelain',.16,.08,[(.768,.036),(.773,.046),(.78,.081),(.786,.079),(.788,.045),(.792,.034),(.802,.038),(.836,.048),(.848,.05),(.85,.047)],24,key=SHOP)
+    spindle('Café',.16,.08,[(.847,.045),(.848,.046)],24,key=SHOP)
+    spindle('Coffee sack',.16,.08,[(.8486,.044),(.849,.038),(.8492,.033)],21,key=SHOP)
+    for j in range(4):
+        a=j*.37
+        ball('Opal',(.16+.015*sin(a),.08+.015*cos(a),.8494),(.008,.015,.0003),8,SHOP)
+    pipe('Porcelain',[(.121-.022*sin(pi*i/10),.08,.823-.017*cos(pi*i/10)) for i in range(11)],.0043,6,SHOP)
+    tube('Stainless',(.24,.038,.774),(.208,.104,.79),.003,7,key=SHOP)
+    ball('Nickel',(.207,.104,.791),(.008,.014,.003),8,SHOP)
+    spindle('Bottle',-.08,-.02,[(.769,.038),(.778,.039),(.865,.038),(.88,.034),(.898,.016),(.933,.014),(.936,.019),(.945,.018)],15,key=SHOP)
+    for n,(u,v,z0) in enumerate([(-.11,.012,1.043),(-.121,-.068,1.067),(-.034,-.017,1.016)]):
+        tube('Ivy',(-.08,-.02,.914),(u,v,z0),.0026,5,key=SHOP)
+        for d in range(7):
+            axis_leaf('White flower' if n!=1 else 'Petals',(u,v,z0),d*tau/7,.022,.018,.428,.1,SHOP,True)
+        ball('Ochre',(u,v,z0+.002),(.007,.007,.007),7,SHOP)
+        for j in range(3):
+            axis_leaf('Holly',along((-.08,-.02,.927),(u,v,z0),.33+.182*j),n*1.76+j*.888,.057,.022,.517,.13,SHOP,True)
+    # A crease and a short shadow at the edge of the folded napkin.
+    box('Cotton',-.029,.173,.771,.13,.076,.006,.34,SHOP)
+    box('Parchment',-.031,.172,.774,.124,.071,.0011,.34,SHOP)
 def seats(f,u,d=1.367,n=2):
     x,y=f.p(u,d);z=pavement(x,y)
     copygroup(LIB+'Bistro',(x,y,z-.014),incline(x,y,rng.uniform(-.57,.53),.27,.27))

@@ -30,7 +30,7 @@ south=[
  (70870589,(136.9,-83.8),(126.94,-79.14),26.713,3,2,P,'oriel',[('HOUSE   OF   MINALIMA','Claret','books')]),
  (70870584,(142.61,-86.61),(136.9,-83.8),28.69,2,2,W,'peak',[('A R C A D E','Forest','bar')]),
  (288924174,(150.816,-91.611),(145.964,-88.511),27.476,2,2,V,'corner',[('S W I S H','Peacock','books')]),
- (288924175,(159.04,-111.869),(156.736,-98.47),29.33,4,2,S,'end',[('SCOTTISH   GIFTS','Indigo','books'),('The Milkman','Wood B','cafe')]),
+ (288924175,(159.04,-111.869),(156.736,-98.47),29.33,4,2,S,'end',[('SCOTTISH   GIFTS','Indigo','books'),('THE MILKMAN','Piano','cafe')]),
  (288924179,(157.818,-130.209),(159.04,-111.869),36.874,5,3,A,'step',[('THE  ROYAL  MILE','Oxblood','bar'),('GALLERY','Forest','gallery')])]
 pubs=[
  (288924181,(52.174,-9.473),(35.688,-10.839),15.413,6,3,S,'pubs',[('THE   DORIC','Black','bar'),('HEBRIDES   BAR','Oxblood','bar')]),
@@ -51,7 +51,8 @@ def eaveblock(i,f,eave,mat,roof,mark=False):
     poly=Polygon(tail)
     if not poly.is_valid:poly=poly.buffer(0)
     triangulated('Roof',poly,eave-.079,key=ROOF)
-    for u,v in pairs(tail):
+    for j,(u,v) in enumerate(pairs(tail)):
+        if i==288924175 and j<4:continue
         t=Frame(u,v)
         k=t.L;h0=eave-4.154
         if i in (288924179,289766261):
@@ -67,9 +68,18 @@ def eaveblock(i,f,eave,mat,roof,mark=False):
         else:t.pane(mat,0,k,-4.578,eave,0,WALL)
         if k>3.1:ledge(t,eave-.113,'Band',.147,.21,style=0)
     d=clamp(poly.area/f.L,6.32,10.918)
-    if i in [288924175,288924174,70870584]:d=6.27
+    if i in [288924174,70870584]:d=6.27
+    if i==288924175:d=4.071
     dep=4.235 if roof in ('corner','turret','step') else rng.uniform(2.894,3.927)
-    pitch(f,eave,d,dep,rng.choice(['Blue slate','Roof']),mat,roof in ['corner','end'])
+    roofmat=rng.choice(['Blue slate','Roof'])
+    if i==288924175:
+        # The rear eaves follow the close rather than a rectangle overhanging it.
+        a,b=f.p(-.11,.138,eave),f.p(f.L+.138,.138,eave)
+        c,d1=(153.598,-98.422,eave),(152.517,-112.186,eave)
+        p0,p1=(155.895,-108.541,eave+dep),(155.339,-100.671,eave+dep)
+        for pt in [[a,p0,p1,b],[d1,c,p1,p0],[b,p1,c],[d1,p0,a]]:face(roofmat,pt,key=ROOF)
+        for u,v in [(p0,p1),(a,p0),(b,p1),(c,p1),(d1,p0)]:beam('Flashing',u,v,.144,.121,ROOF)
+    else:pitch(f,eave,d,dep,roofmat,mat,roof in ['corner','end'])
     n=1+round(f.L/8.24)
     for j in range(n):
         x=lerp(.593,f.L-.688,j/(n-1)) if n>1 else .63
@@ -107,7 +117,8 @@ def local_shop(f,top,d,idx,mark=False):
     aw=(idx%5==2 or 'DORIC' in name or 'VINO' in name) and kind!='gallery'
     if idx%4==0:font='Condensed'
     else:font='Sans' if kind=='gallery' else 'Roman'
-    if 'Milkman' in name:font='Italic'
+    if 'MILKMAN' in name:
+        font='Sans';aw=False;sign=False;doorpos=-1;ink='Milk';active=True
     shopfront(f,z,t,name,paint,ink,kind,doorpos,active,aw,sign,1 if idx%3 else 2,font)
     # Raised threshold bridges the slope on the low side.
     dx=w*.5 if doorpos==0 else .29+clamp(w/4.1,.987,1.47)*.5 if doorpos<0 else w-.29-clamp(w/4.1,.987,1.47)*.5
@@ -119,7 +130,12 @@ def local_shop(f,top,d,idx,mark=False):
         facepos=.706 if doorpos==1 else w-.711
         a_board(f,facepos,zside(*f.p(facepos,1.02)),1.02,'OPEN','LOCAL ALES' if kind=='bar' else 'WELCOME',paint)
     if idx%3==1 or kind=='bar':wall_lamp(f,.349,t+.311,.676,.527)
-    if kind=='bar' and w>5.0:
+    if 'SCOTSMAN' in name:
+        awning(f,.14,w-.14,t-.621,1.793,'Prussian',None,'The Scotsman’s Lounge')
+        for x in [1.26,w-1.26]:
+            wall_lamp(f,x,t+.173,.49,.591)
+            for ix in [-1,1]:f.b('Gilt',x+.32*ix,.331,t-.327,.024,.031,.456,SHOP)
+    elif kind=='bar' and w>5.0:
         # Traditional painted pub boards and the hand-gilded window line
         f.b('Cream',w*.5,.246,t+.473,w-.24,.088,.881,SHOP)
         f.b('Oxblood',w*.5,.298,t+.699,w-.385,.03,.291,SHOP)
@@ -164,6 +180,15 @@ def streetlot(spec,idx,mark=False):
     for j in range(len(shops)):
         end=w*(j+1)/len(shops);begin=w*j/len(shops)
         if i==288924181:end=w*.611 if j==0 else w;begin=0 if j==0 else w*.611
+        if i==288924175 and j==1:
+            end-=1.492
+            t=f.offset(end,w)
+            for zz in [16.584,20.555]:t.b('Stuart',.721,.013,zz,1.511,.142,.624,TRIM)
+            t.b('Band',.728,-.12,21.615,1.589,.264,1.674,WALL)
+            t.pane('Shop glass',.02,t.L,16.886,20.294,-.047,GLASS)
+            t.b('Sash black',.741,.041,20.249,t.L,.159,.332,SHOP)
+            for xx in [0,.74,t.L]:t.b('Milk',xx,.044,18.544,.071,.099,3.354,TIMBER)
+            for zz in [18.876,19.58]:t.b('Milk',.743,.043,zz,t.L,.11,.06,TIMBER)
         local_shop(f.offset(begin,end),header,shops[j],idx*2+j,mark)
     # Canted bays, steep gables and bartizans have a separate rhythm from the shops.
     centers=[step*(j+.5) for j in range(n)]
@@ -176,7 +201,13 @@ def streetlot(spec,idx,mark=False):
         blocked.add(j)
         if roof in ('oriel','gable'):
             oriel(f,x,header+.362,header+level*(count-1)+.012,min(2.844,step*.815),.666,alt,trim,count-1,idx%2==0,3)
-        if roof in ('turret','corner','end'):
+        if i==288924175:
+            import corner
+            state=rng.getstate()
+            corner.cafe()
+            rng.setstate(state)
+            blocked.add(n-1)
+        elif roof in ('turret','corner','end'):
             x0=.258 if roof=='turret' else w-.263
             px,py=f.p(x0,.113)
             r=.971 if roof=='turret' else 1.263

@@ -76,6 +76,11 @@ def shots():
     shot('The wet setts',(17.663,-39.105,zroad(17.663,-39.105)+.731),(28.964,-45.485,5.245),36.79,.067)
     shot('Market Street crossing',(-2.226,17.486,zroad(-2.226,17.486)+1.447),(5.162,-11.515,3.691),28.174,.076)
     shot('At the front door',(.316,-13.135,zroad(.316,-13.135)+1.661),(11.457,-15.738,4.022),30.24,.077)
+    shot('The Milkman • upper corner',(152.242,-83.583,zroad(152.242,-83.583)+1.508),(161.541,-100.624,19.289),23.563,.069)
+    shot('Shop No. 52',(158.271,-88.456,zroad(158.271,-88.456)+1.634),(155.047,-98.413,19.432),23.18,.091)
+    shot('Under the gas lamp',(14.168,-30.287,zside(14.168,-30.287)+1.694),(19.795,-31.594,4.66),37.62,.011)
+    shot('The record sleeves',(24.572,-43.197,zroad(24.572,-43.197)+1.58),(22.719,-33.95,6.172),30.097,.083)
+    shot('The Malt Shovel',(32.679,-48.024,zroad(32.679,-48.024)+1.642),(33.442,-40.073,6.486),32.795,.068)
 def main():
     import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon,gardens,promenade,furnishings,vehicles,travellers,wynds,railway,tidemark
     world.start()
@@ -106,6 +111,8 @@ def main():
     wynds.build()
     railway.build()
     tidemark.build()
+    import displays
+    displays.library()
     shots()
     import accretion
     accretion.bake()

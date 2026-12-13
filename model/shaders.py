@@ -292,11 +292,18 @@ class Finish(Graph):
         elif k in ['Shop glass','Wet glass','Glass','Rail glass']:
             bs=self.n('BsdfTransparent')
             # A single sheet with an angle-dependent reflection and streaks.
-            self.b('Roughness',.087)
+            if k=='Shop glass':
+                # Residual beads, wipe marks and vertical rain tracks on the old panes.
+                track=self.noise(14.32,self.scale(self.pos,(2.1,2.1,.135)),detail=3.,rough=.65,warp=.28)
+                bloom=self.noise(2.08,detail=4.,rough=.639)
+                damp=self.add(self.mul(.46,bloom),self.mul(.54,track))
+                self.b('Roughness',self.remap(damp,.386,.721,.046,.187))
+                bs.inputs[0].default_value=(.912,.947,.944,1.)
+            else:self.b('Roughness',.087)
             self.b('Metallic',.82);self.b('Base Color',(.64,.67,.68,1))
-            self.b('Normal',self.bump(self.noise(1.8,detail=2),.012,.62))
+            self.b('Normal',self.bump(self.noise(1.8,detail=2),.008 if k=='Shop glass' else .012,.62))
             fres=self.n('Fresnel',{'IOR':1.51}).outputs[0]
-            f=self.remap(fres,0.,1.,(.062 if k=='Shop glass' else .079),1.)
+            f=self.remap(fres,0.,1.,(.167 if k=='Shop glass' else .088),1.)
             mx=self.n('MixShader',{0:f,1:bs.outputs[0],2:self.bs.outputs[0]}).outputs[0]
             self.put(self.out,0,mx)
         elif k.startswith('Pane') or k in {'Skylight','Train glass','Mirror'}:

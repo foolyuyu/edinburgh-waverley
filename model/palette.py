@@ -41,3 +41,7 @@ shades({'Satchel':'71432a','Vintage leather':'4d3426','Oiled boot':'36251e','Lac
 
 shades({'Signal box':'656766','Tan paving':'a18f75'},.57)
 shades({'Dun leaf':'806138','Soaked leaf':'714527','Mud':'3c3326','Dead oak':'a68647','Tyres on tar':'454444'},.393)
+
+shades({'Brushed aluminium':'adb2ae','Enamel ivory':'e3dbbf'},.212,.59)
+shades({'Bitter':'342016','Honey whisky':'99511f'},.12,.23)
+shades({'Bread':'cc8b42','Golden crust':'a6602b','Coffee sack':'b18f5f'},.61)

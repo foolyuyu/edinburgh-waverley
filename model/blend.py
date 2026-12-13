@@ -49,14 +49,21 @@ def loadmesh(z,id,entry):
     return ob
 @lru_cache(None)
 def font(f):return bpy.data.fonts.load(str(ROOT/'assets/fonts'/(f+'.ttf')),check_existing=True)
-def textob(desc):
-    path,body,loc,a,h,mat,ft,ll,e,align=desc
+@lru_cache(None)
+def lettering(body,h,mat,ft,e,align):
     c=bpy.data.curves.new(body,'FONT');c.font=font(ft)
     c.body=body;c.align_x=align;c.align_y='CENTER'
-    c.size=h;c.extrude=e;c.resolution_u=4;c.fill_mode='BOTH'
+    c.size=h;c.extrude=e;c.resolution_u=2 if h<.06 else 3 if h<.15 else 4;c.fill_mode='BOTH'
     c.materials.append(material(mat))
+    return c
+def textob(desc):
+    path,body,loc,a,h,mat,ft,ll,e,align=desc
+    c=lettering(body,h,mat,ft,e,align)
     obj=bpy.data.objects.new(body,c)
     collection(path).objects.link(obj);obj.location=loc;obj.rotation_euler=(math.pi*.5,0,a)
+    if path.endswith('/Vertical'):
+        obj.rotation_mode='QUATERNION'
+        obj.rotation_quaternion=Euler((math.pi*.5,0,a)).to_quaternion() @ Euler((0,0,math.pi*.5)).to_quaternion()
     return obj,ll
 def newcopy(desc):
     path,source,loc,ang,scale,name=desc
@@ -71,7 +78,7 @@ def build():
     print('Mesh read',time.time()-t,len(data['mesh']),sum(x['faces'] for x in data['mesh']),flush=True)
     txt=[textob(x) for x in data['text']]
     bpy.context.view_layer.update()
-    widths=[o.dimensions.x if abs(math.sin(o.rotation_euler.z))<.01 else (max(q[0] for q in o.bound_box)-min(q[0] for q in o.bound_box)) for o,ll in txt]
+    widths=[(max(q[0] for q in o.bound_box)-min(q[0] for q in o.bound_box)) for o,ll in txt]
     for (o,ll),a in zip(txt,widths):
         if ll and a>ll:o.scale.x=ll/a
     for d in data['dupes']:newcopy(d)

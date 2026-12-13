@@ -1,5 +1,6 @@
 """Deep street displays, painted shutters, shop doors and lighting."""
 from stonework import *
+import displays
 def door(f,x,z,w=1.37,h=2.64,paint='Door',stone='Dressed',transom=True,number='',d=.045):
     depth=.075
     f.b(paint,x,d,z+h/2,w,depth,h,SHOP)
@@ -78,7 +79,7 @@ def lamps(f,x,z,d,h=.5,n=1):
     spindle('Iron dark',*p,[(z-h,.009),(z,.009)],6,key=INT)
     spindle(rng.choice(['Brass','Copper','Black']),*p,[(z-h-.138,.181),(z-h-.096,.172),(z-h-.042,.094),(z-h+.065,.041)],10,key=INT)
     ball('Filament',f.p(x,d,z-h-.141),.076,8,INT)
-def shop_room(f,l,r,z,top,kind,bright=True,deep=2.1,detail=2):
+def shop_room(f,l,r,z,top,kind,bright=True,deep=2.1,detail=2,name=""):
     w=r-l;mid=(r+l)*.5;h=top-z
     f.b('Floor',mid,-deep*.48,z+.04,w,deep+.1,.151,INT)
     f.b('Soffit',mid,-deep*.489,top-.033,w,deep+.069,.099,INT)
@@ -102,11 +103,8 @@ def shop_room(f,l,r,z,top,kind,bright=True,deep=2.1,detail=2):
                 x=l+.2+(w-.4)*rng.random()
                 if kind=='bar':
                     hh=rng.uniform(.238,.414)
-                    spindle(rng.choice(['Bottle','Amber','Glaze green','Grape']),*f.p(x,-.89),[(z+1.028,.06),(z+hh+.913,.059),(z+hh+.94,.024),(z+hh+1.04,.022)],6,key=INT)
-                    f.cyl('Paper',x,-.89,z+1.08,z+1.165,.061,6,INT)
-                else:
-                    f.cyl('Porcelain',x,-.754,z+1.024,z+1.124,.053,8,INT)
-                    f.cyl('White',x,-.754,z+1.124,z+1.139,.059,8,INT)
+                    # Keep the historic bay schedule stable for later lots.
+                    rng.choice(['Bottle','Amber','Glaze green','Grape'])
     else:
         for a in [1.025,1.43,1.84]:
             f.b('Wood',mid,-.811,z+a,w-.12,.321,.039,INT)
@@ -117,6 +115,7 @@ def shop_room(f,l,r,z,top,kind,bright=True,deep=2.1,detail=2):
                 f.b(m,x,-.802,z+a+.023+dh/2,dw,.23,dh,INT)
                 if rng.random()<.22:f.pane('Gilt',x-dw*.46,x+dw*.46,z+a+.06,z+a+.086,-.683,INT)
                 x+=dw+.009
+    displays.deck(f,l,r,z,top,name,kind)
     light('Display • '+kind,f.p(mid,-.91,top-.32),(1,.557,.285),min(102,w*29.),max(.71,w*.55),'AREA',f.p(mid,-.62,z+.45),.56)
 def shopfront(f,z,top,name,paint='Forest',ink='Gilt',kind='cafe',doorpos=0,lit=True,canopy=False,sign=False,detail=2,font='Roman'):
     L=f.L;mid=L*.5
@@ -144,7 +143,7 @@ def shopfront(f,z,top,name,paint='Forest',ink='Gilt',kind='cafe',doorpos=0,lit=T
     for l,r in shelves:
         w=r-l
         if w<.218:continue
-        shop_room(f,l,r,z,head,kind,lit,2.31,detail)
+        shop_room(f,l,r,z,head,kind,lit,2.31,detail,name)
         f.pane('Shop glass',l,r,z+.47,head,.051,GLASS)
         f.b(paint,(l+r)/2,.077,z+.246,w,.336,.521,SHOP)
         f.b(paint,(l+r)/2,.127,z+.521,w+.05,.344,.081,SHOP)

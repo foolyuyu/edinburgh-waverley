@@ -7,7 +7,7 @@ from render_setup import enable_gpu
 out=Path(os.environ['WV_PANO']).resolve();out.mkdir(exist_ok=True,parents=True)
 s=bpy.context.scene
 # list of frame numbers in the order in which they appear on the walking map
-STATIONS=[1,2,3,6,7,8,4370,73,5910,44,25,37,13,57,59,60,12,18,16564,55,66,10,95]
+STATIONS=[1,2,3,6,7,8,4370,73,5910,44,25,37,98,57,59,60,12,18,16564,55,97,10,95]
 all_views=[]
 for src in STATIONS:
     s.frame_set(src);o=s.camera;cam=o.matrix_world

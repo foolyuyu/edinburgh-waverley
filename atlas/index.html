@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14262c">
+<meta name="color-scheme" content="dark">
+<title>雨后的爱丁堡 · Waverley Bridge</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="crown" viewBox="0 0 56 52">
+  <path d="M3 48h50M6 44h44M8 44V29M48 44V29M11 44v-6q2-5 4 0v6M41 44v-6q2-5 4 0v6M20 44v-6q2-6 4 0v6M32 44v-6q2-6 4 0v6M28 44V31M5 31h46M6 28h44M7 27l2-10 2 10m34 0 2-10 2 10M8 19V14m40 5V14M11 25Q15 15 28 10q13 5 17 15M14 28Q15 17 28 12q13 5 14 16M23 28l5-16 5 16M28 28V2m-3 4h6M16 18l-1-5m25 5 1-5M6 46V34m44 12V34" fill="none" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor"/>
+ </symbol>
+ <symbol id="map" viewBox="0 0 24 24"><path d="m2 5 7-2.4 6 2.4 7-2.4V19l-7 2.4L9 19l-7 2.4ZM9 2.6V19m6-14v16.4"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 11v6m0-10v.5"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5l14 14"/></symbol>
+ <symbol id="jump" viewBox="0 0 24 24"><path d="m4 12 8-6 8 6m-16 6 8-6 8 6" stroke-width="2"/></symbol>
+ <symbol id="prev" viewBox="0 0 24 24"><path d="M22 12H2m9 8-9-8 9-8"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="M2 12h20M13 4l9 8-9 8"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M1.4 12C7 2 17 2 22.6 12 17 22 7 22 1.4 12Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+ <symbol id="look" viewBox="0 0 30 24"><path d="M7 10 1 14l6 4M1 14q12 6 24 1M23 7l6 4-6 4m6-4Q19 5 7 9"/></symbol>
+</svg>
+<main id="viewer">
+ <canvas id="world" aria-label="360 度全景。拖动环视，滚轮变焦。按左右方向键切换站点。" tabindex="0"></canvas>
+ <div id="wash"></div>
+ <div id="hotspots"></div>
+ <header class="hud">
+  <button id="brand" title="回到威弗利桥" aria-label="回到威弗利桥"><svg class="crest"><use href="#crown"/></svg><span>雨后的爱丁堡</span></button>
+  <nav aria-label="浏览工具">
+   <button id="audio" aria-label="开启环境音" title="开启环境音"><svg><use href="#mute"/></svg></button>
+   <button id="tips" aria-label="浏览方法与资料" title="浏览方法与资料"><svg><use href="#info"/></svg></button>
+   <button id="expand" aria-label="全屏" title="全屏"><svg><use href="#full"/></svg></button>
+   <button id="openmap" aria-label="街区地图"><svg><use href="#map"/></svg><span>街区地图</span></button>
+  </nav>
+ </header>
+ <aside class="hud magnify" aria-label="视角">
+  <button id="compass" aria-label="恢复初始视角" title="恢复初始视角">
+   <svg viewBox="0 0 60 60"><g id="needle">
+    <path d="M36 6A24.8 24.8 0 1 1 24 6" stroke="currentColor" stroke-opacity=".76" fill="none" stroke-width="1"/>
+    <text x="30" y="9" fill="currentColor" stroke="none" text-anchor="middle" font-size="10">N</text>
+    <path d="M30 14 24 31 30 28 36 31Z" fill="#f9cb77" stroke="none"/>
+    <path d="M30 46 24 31 30 34 36 31Z" fill="#fefdf9" stroke="none"/>
+   </g></svg>
+  </button>
+  <div><button id="zoomin" aria-label="放大" title="放大"><svg><use href="#plus"/></svg></button>
+  <button id="zoomout" aria-label="缩小" title="缩小"><svg><use href="#minus"/></svg></button></div>
+  <button id="vanish" aria-label="隐藏界面" title="隐藏界面"><svg><use href="#eye"/></svg></button>
+ </aside>
+ <div class="hud" id="hint" hidden><svg><use href="#look"/></svg><span>拖动环视，滚轮缩放</span></div>
+ <div id="returnbar"><button id="reveal" aria-label="显示界面" title="显示界面"><svg><use href="#eye"/></svg></button></div>
+ <footer class="hud">
+  <section id="caption" aria-live="polite">
+   <h1 lang="en" id="title"></h1>
+   <div class="sub"><strong id="name"></strong><span id="note"></span></div>
+  </section>
+  <div class="stepper" aria-label="顺序浏览">
+   <button id="before" aria-label="上一站"><svg><use href="#prev"/></svg></button>
+   <button id="count" title="全部站点" aria-label="全部站点"><span id="index"></span><b>/</b><span id="total"></span></button>
+   <button id="after" aria-label="下一站"><svg><use href="#next"/></svg></button>
+  </div>
+ </footer>
+ <div id="loading" role="status"><svg class="crest"><use href="#crown"/></svg><span>正在载入街景</span></div>
+ <div role="status" id="feedback" hidden></div>
+</main>
+<dialog id="guide" aria-labelledby="mapheading">
+ <div class="guidebar"><h2 id="mapheading">街区导览</h2><button class="dismiss" aria-label="关闭导览"><svg><use href="#close"/></svg></button></div>
+ <div class="tabs"><button id="maptab" aria-pressed="true">步行地图</button><button id="listtab" aria-pressed="false">全部站点</button></div>
+ <section id="cartography">
+  <div class="paper"><svg xmlns="http://www.w3.org/2000/svg" id="plan" viewBox="-169 -230 386 421" role="group" aria-label="老城街区地图。选择编号切换到对应的全景。"></svg>
+   <small class="credit">© OpenStreetMap contributors · ODbL 1.0</small>
+  </div>
+  <div id="legend"><span>桥与高街</span><span>两条石巷</span><span>车站与肉市巷</span></div>
+  <div id="where"><b id="mapnum"></b><div><strong id="mapname"></strong><small id="mapdetail"></small></div></div>
+ </section>
+ <section id="list" hidden></section>
+</dialog>
+<dialog id="about" aria-labelledby="aboutheading">
+ <div class="guidebar"><h2 id="aboutheading">如何浏览</h2><button class="dismiss" aria-label="关闭说明"><svg><use href="#close"/></svg></button></div>
+ <p>从威弗利桥望向山脊，沿着弯道上坡。每一站都能转身看，也可以仰望屋顶，低头看雨后的铺石。</p>
+ <dl>
+  <dt>环视</dt><dd>拖动画面，或按 W A S D</dd>
+  <dt>缩放</dt><dd>滚轮、双指捏合，或按 ＋ 和 －</dd>
+  <dt>换站</dt><dd>点击街上的箭头，或用左右方向键按编号浏览</dd>
+  <dt>声音</dt><dd>点扬声器开启。戴上耳机，转向车站或教堂听声音的方位</dd>
+  <dt>定位</dt><dd>点击指南针复位。按 M 看地图，H 收起界面</dd>
+ </dl>
+ <h3>关于这条路</h3>
+ <p id="context"></p>
+ <p>由 Blender 场景渲染。各站是固定视点的球形全景。要在站点间自由行走，请打开配套的 Waverley.blend。</p>
+ <details><summary>制作与来源</summary>
+ <p>爱丁堡老城的当代外景重建。建筑体量、地形和街路参考公开测绘数据，人物、交通、店面及天气经过艺术处理。随附工程内有完整参考目录。</p>
+ <p lang="en"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors, ODbL 1.0</a><br>Contains public sector information licensed under the Open Government Licence v3.0. Scottish Government LiDAR Phase 5. Contains OS data © Crown copyright and database right 2016.<br>Poly Haven · MakeHuman · CC0</p>
+ <p>声音含爱丁堡的鸟鸣、电车铃与从城堡望向城市时的环境声。另配列车、脚步、屋檐滴水和合成的钟声。浏览器如不支持 Web Audio，将只播放环境底声。</p>
+ <details><summary>Freesound · CC0 1.0</summary><p>DJWiggles · Bpianoholic · AmazingRolo · gecop · kyles · Motmant · jc144940 · jackmichaelking · TRP · xkeril · SoftDistortionFX · cybergrrl</p></details>
+ <details><summary>EB Garamond · SIL OFL 1.1</summary><pre lang="en">@@LICENCE@@</pre></details></details>
+</dialog>
+<audio preload="none" id="track" loop data-src="@@SOUND@@"></audio>
+<script>const places=@@CATALOG@@, cartography=@@BASEMAP@@;</script>
+@@PICTURES@@
+<script>@@CODE@@</script>
+</body>
+</html>

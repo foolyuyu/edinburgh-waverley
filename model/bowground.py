@@ -159,24 +159,30 @@ def lining():
     # and the strip at the foot of the church are visible through the open cast iron.
     group(B+'/08  The intrados and upper turns')
     face0=Frame(turns[0][0],turns[0][1])
-    cover=Polygon([(-214.8,-192.84),(-212.93,-190.25),(-206.39,-189.54),(-205.81,-191.719),
-                   (-204.09,-191.691),(-204.12,-189.639),(-202.64,-189.58),
-                   (-201.7,-193.786),(-215.51,-194.716)])
-    over=Polygon([(-214.96,-190.936),(-212.88,-190.119),(-206.288,-189.606),(-205.94,-191.756),
-                  (-204.14,-191.741),(-204.162,-189.281),(-202.027,-189.352),
-                  (-201.891,-194.438),(-215.622,-194.487)])
-    apron=over.union(cover)
-    filler=apron.difference(deck.buffer(.004))
-    paving(filler,'Walk',terracez,.319,k='Millimetre joints',side=True)
+    mouth=Polygon([(-217.462,-192.917),(-213.786,-194.231),(-202.579,-194.136),
+                   (-201.931,-183.576),(-202.308,-180.327),(-218.226,-180.597)])
+    opening=Polygon([(-205.875,-191.782),(-204.086,-191.782),(-204.221,-189.393),
+                     (-204.436,-187.367),(-209.662,-187.739),(-209.962,-186.221),
+                     (-211.944,-186.479),(-211.964,-190.059),(-206.291,-189.731)])
+    def ramp(x,y):
+        a=terracez(x,y)
+        t=smoothstep((y+191.481)/5.565)
+        h=lerp(a,uz(x,y)+.026,t)
+        return lerp(h,uz(x,y)+.026,smoothstep((x+210.375)/1.173)*smoothstep((y+188.74)/1.339))
+    filler=mouth.difference(deck).difference(opening).difference(road.buffer(.127))
+    paving(filler,'Flag C',ramp,.328,k='Church landing',side=True)
+    # Stone sides to the exposed cuts at the stair corners.
+    for j,(a,b) in enumerate(cycle(polyps(opening))):
+        if j in (0,4):continue
+        p,q=[xyz(u,ramp(*u)) for u in (a,b)]
+        if j not in [1,2,3,5,6,7,8]:continue
+        face('Close',[xyz(a,20.092),xyz(b,20.092),q,p],key='Well lining')
+        beam('Band',p,q,.095,.114,'Well capping')
     # Rear faces of the lower shops have stone back walls, kept clear of the vaulted entrance.
     for a,b in [((-214.912,-192.829),(-212.886,-190.386)),((-212.886,-190.386),(-206.297,-189.723)),
                 ((-204.206,-189.389),(-191.395,-189.036))]:
         f=Frame(a,b)
         f.b('Whinstone',f.L*.5,0,23.42,f.L,.146,7.672,'Stone lining')
-    # Narrow triangular stretch between the second flight and the mouth of Upper Bow.
-    q=Polygon([(-209.83,-186.097),(-209.61,-187.923),(-204.538,-187.431),(-203.81,-188.131),
-               (-202.771,-187.787),(-202.821,-181.41),(-205.811,-182.489),(-205.337,-186.726)])
-    paving(q,'Flag B',lambda x,y:27.963,.393,k='North cap',side=True)
     for a,b in [((-209.63,-187.973),(-209.841,-186.362)),((-212.09,-187.802),(-212.128,-186.471))]:
         f=Frame(a,b)
         f.b('Whinstone',f.L*.5,0,26.024,f.L,.226,3.676,'Flight returns')
@@ -216,14 +222,6 @@ def stairs():
     cap([(-206.33,-189.864),(-204.346,-189.662),(-204.534,-187.526),(-206.417,-187.731)],24.852,'Lower landing')
     cap([(-211.938,-190.071),(-210.442,-190.014),(-210.61,-187.789),(-211.972,-187.907)],27.221,'Upper landing')
     cap([(-211.144,-187.969),(-209.515,-187.834),(-209.852,-186.325),(-211.936,-186.522)],27.221,'Upper landing edge')
-    # North and west of the opening a level stone landing gives access to Upper Bow.
-    q=Polygon([(-216.792,-192.726),(-213.2,-191.913),(-212.37,-190.119),(-212.15,-187.93),
-               (-211.938,-186.44),(-209.764,-186.298),(-206.547,-187.285),(-204.51,-186.893),
-               (-204.5,-183.),(-209.55,-181.49),(-217.,-182.23)])
-    paving(q,'Flag',lambda x,y:uz(x,y)+.033,.424,k='Turn to Upper Bow',side=True)
-    # A second route at the west edge rejoins the walk along the railings.
-    p=Polygon([(-216.01,-192.46),(-212.57,-191.73),(-211.931,-190.79),(-212.012,-186.731),(-211.94,-184.239),(-216.31,-184.89)])
-    paving(p,'Flag C',lambda x,y:27.326+.112*(y+191.41),.47,k='Church landing',side=True)
     # Close the sides of the well, except the exit at the head of each run.
     for a,b in [((-204.259,-190.741),(-204.624,-187.282)),((-204.64,-187.282),(-209.55,-187.78)),
                 ((-212.012,-190.31),(-211.918,-187.73)),((-210.19,-190.106),(-206.274,-189.778))]:

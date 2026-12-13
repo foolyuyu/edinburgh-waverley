@@ -288,7 +288,18 @@ def hotel_west():
             pediment(f,x,19.775,1.592,.68,'Band',.175,True)
         ledge(f,17.654,'Sill',.161,.155)
         pipework(f,.114,2.68,18.68)
-        pitch(f,19.,9.136,3.932,'Blue slate','Stuart',True)
+        # The narrow back wynd clips this plan. Each slate face shares one ridge instead
+        # of extending a complete pitched block normal to the crooked street.
+        crest=[(-7.276,-25.801,22.956),(-7.148,-24.996,22.931),(-8.718,-21.138,22.604),(-9.723,-19.961,22.309)]
+        slate_panel(crest[i],crest[i+1],f.p(f.L,.086,19.051),f.p(0,.086,19.051),'Blue slate')
+        beam('Flashing',crest[i],crest[i+1],.163,.178,ROOF)
+        beam('Leaded',f.p(.0,.072,19.096),crest[i],.108,.104,ROOF)
+    for facet in [
+            [(-20.317,-30.331,18.939),(-1.127,-29.877,18.939),crest[0],(-18.817,-25.248,22.605)],
+            [crest[0],crest[1],crest[2],crest[3],(-19.427,-18.156,21.644),(-18.817,-25.248,22.605)],
+            [crest[3],(-6.41,-17.651,19.064),(-19.427,-18.156,21.644)]]:
+        face('Roof',facet,key=ROOF)
+    beam('Leaded',crest[0],(-18.817,-25.248,22.605),.222,.191,ROOF)
     f=Frame((-20.284,-30.223),edges[0])
     facade(f,-.6,18.912,'Smoke',[(4.31,.997,1.479),(7.398,1.09,2.215),(11.076,1.09,2.194),(14.817,1.09,2.006)],6,1,panes=1)
     for z in [7.1,10.6,14.22,18.73]:ledge(f,z,'Band')

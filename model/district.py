@@ -100,6 +100,8 @@ def shots():
     shot('The Royal Exchange',(40.58,-135.721,27.612),(42.221,-112.18,30.82),21.944,.095)
     shot('Inside the quadrangle',(38.961,-120.591,27.706),(42.986,-96.289,31.812),22.589,.136)
     shot('Under the seven arches',(51.571,-114.214,27.823),(35.317,-127.118,30.101),23.492,.076)
+    shot('Above the cutting',(-114.711,56.234,10.239),(-17.331,87.076,-1.953),27.969,.024)
+    shot('Landing above Market Street',(9.294,-72.182,17.314),(11.652,-42.72,7.98),26.788,.039)
 def main():
     import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon,gardens,promenade,furnishings,vehicles,travellers,wynds,railway,tidemark
     world.start()
@@ -140,6 +142,8 @@ def main():
     displays.library()
     import exchange
     exchange.build()
+    import returns
+    returns.build()
     shots()
     import accretion
     accretion.bake()

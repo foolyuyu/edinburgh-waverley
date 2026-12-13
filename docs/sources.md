@@ -206,3 +206,15 @@ Street and courtyard views used to check the seven arches and the relative heigh
 - [City Chambers Édimbourg 5.jpg](https://commons.wikimedia.org/wiki/File:City_Chambers_%C3%89dimbourg_5.jpg)
 - [City Chambers, High Street - geograph.org.uk - 1339886.jpg](https://commons.wikimedia.org/wiki/File:City_Chambers%2C_High_Street_-_geograph.org.uk_-_1339886.jpg)
 - [City Chambers, Royal Mile - geograph.org.uk - 2050275.jpg](https://commons.wikimedia.org/wiki/File:City_Chambers%2C_Royal_Mile_-_geograph.org.uk_-_2050275.jpg)
+
+
+## Market Street, north side
+
+These references informed the treatment of the stone arched bays, local travel posters, glazing and station entrance on the railway side of the street.
+
+- [Fruitmarket - geograph.org.uk - 3015907.jpg](https://commons.wikimedia.org/wiki/File:Fruitmarket_-_geograph.org.uk_-_3015907.jpg)
+- [Market St and North Bridge - geograph.org.uk - 2301105.jpg](https://commons.wikimedia.org/wiki/File:Market_St_and_North_Bridge_-_geograph.org.uk_-_2301105.jpg)
+- [Market Street - geograph.org.uk - 6230580.jpg](https://commons.wikimedia.org/wiki/File:Market_Street_-_geograph.org.uk_-_6230580.jpg)
+- [Market Street - geograph.org.uk - 6311990.jpg](https://commons.wikimedia.org/wiki/File:Market_Street_-_geograph.org.uk_-_6311990.jpg)
+- [Market Street entrance to Waverley Station - geograph.org.uk - 2481681.jpg](https://commons.wikimedia.org/wiki/File:Market_Street_entrance_to_Waverley_Station_-_geograph.org.uk_-_2481681.jpg)
+- [Market Street, Edinburgh - geograph.org.uk - 2475566.jpg](https://commons.wikimedia.org/wiki/File:Market_Street%2C_Edinburgh_-_geograph.org.uk_-_2475566.jpg)

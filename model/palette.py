@@ -24,3 +24,11 @@ shades({'Stainless':'9a9d9b','Chain':'71726f','Reflective':'b4b7b5','Hub':'c4c5b
 shades({'Bakelite':'111519','Bottle glass':'293632','Clear varnish':'362d23','Piano':'242527','Black rubber':'262423'},.235)
 emission.update({'Cool screen':('a0ccb9',.53),'Porcelain globe':('ffe1af',1.33),'Mantle light':('ffe4bd',4.172)})
 for n in ('Cool screen','Porcelain globe','Mantle light'):chips[n]=(emission[n][0],.27,0)
+
+# Coachwork and vehicle interiors. Paint receives a weathered clearcoat in Cycles.
+coachpaint={'Cab black':'10171a','Cab petrol':'1b4a50','Estate slate':'444e57','Van white':'d1d1c8','Maroon':'752734','Livery cream':'dcd2b9','Hatch blue':'203755','Hatch red':'742d26','Cab blue':'143146','Glass black':'13191b','Cab trim':'242425','Slate silver':'81827f','Bus slate':'232b2a','Prism':'b7cecc'}
+shades(coachpaint,.239,.31)
+shades({'Windshield':'102234','Cab glass':'162736','Bus glass':'1c3033','Van glass':'192b34','Mirror glass':'666965','Rear glass':'1b292e','Headlight':'a6a293','Marker glass':'5f1511','Indicator':'cc6420'},.132,.26)
+shades({'Tyre':'19191a','Sidewall':'201f1f','Wheel arch':'0d0d0e','Headrest':'363337','Upholstery':'433f3b','Elastic':'0f0e0c','Wheel liner':'252423','Brake disk':'47474a','Rubber':'191b1e','Oil':'33302b','Carbon':'111319','Blue fabric':'303c48'},.57)
+emission.update({'Front running':('ffe6bc',2.5),'Cab for hire':('fdbc46',1.89),'Running red':('db190f',1.174),'Side amber':('ff7c22',.87),'Bus display':('f6b237',1.863)})
+for n in ('Front running','Cab for hire','Running red','Side amber','Bus display'):chips[n]=(emission[n][0],.214,.145)

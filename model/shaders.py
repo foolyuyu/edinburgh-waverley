@@ -1,7 +1,7 @@
 """Cycles materials. Each texture set uses real-world metre UVs, plus a world-space weather layer."""
 import bpy,os,math
 from pathlib import Path
-from palette import chips,emission
+from palette import chips,emission,coachpaint
 from functools import lru_cache
 ROOT=Path(__file__).resolve().parents[1]
 TILES=ROOT/'assets/tiles'
@@ -191,6 +191,21 @@ class Finish(Graph):
                 self.b('Coat Weight',.242);self.b('Coat Roughness',.107)
             else:
                 self.b('Emission Color',self.base);self.b('Emission Strength',emission[k][1])
+        elif k in coachpaint:
+            speck=self.noise(96.,detail=2.,rough=.53)
+            film=self.noise(2.2,self.scale(self.pos,(1.4,1.4,.43)),detail=4.,rough=.69)
+            self.b('Base Color',self.mult(self.base,self.remap(speck,.31,.67,.72,1.36)))
+            self.b('Roughness',self.remap(film,.26,.69,.162,.36))
+            self.b('Metallic',.53)
+            self.b('Coat Weight',.801);self.b('Coat Roughness',.079)
+            self.b('Coat Normal',self.bump(self.noise(1.43,detail=2.),.0024,.428))
+        elif k in ['Windshield','Cab glass','Bus glass','Rear glass','Van glass']:
+            self.b('Roughness',.063);self.b('Metallic',.371)
+            self.b('Coat Weight',.539);self.b('Coat Roughness',.049)
+            t=self.n('BsdfTransparent',{'Color':(.614,.721,.759,1.)})
+            fres=self.n('Fresnel',{'IOR':1.57}).outputs[0]
+            f=self.remap(fres,.0,1.,.334 if k in ('Windshield','Cab glass') else .706,.97)
+            self.put(self.out,0,self.n('MixShader',{0:f,1:t.outputs[0],2:self.bs.outputs[0]}).outputs[0])
         elif k in ['Shop glass','Wet glass','Glass','Rail glass']:
             bs=self.n('BsdfTransparent')
             # A single sheet with an angle-dependent reflection and streaks.

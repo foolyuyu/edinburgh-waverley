@@ -52,8 +52,15 @@ def shots():
     shot('By the bike racks',(11.189,33.692,zside(11.189,33.692)+1.581),(7.757,24.89,1.77),26.724,.049)
     shot('The upper crossing',(166.723,-104.238,zroad(166.723,-104.238)+1.659),(166.791,-122.877,22.629),23.638,.107)
     shot('Second cup',(35.459,-48.328,zroad(35.459,-48.328)+1.611),(45.131,-43.142,8.274),31.897,.054)
+    shot('The taxi stance',(-.633,74.927,zroad(-.633,74.927)+1.634),(-4.681,60.824,1.779),36.28,.042)
+    shot('Roundabout to the Royal',(6.783,5.524,zside(6.783,5.524)+1.54),(-8.637,-14.351,4.83),26.117,.083)
+    shot('At the rank',(-.874,50.749,zroad(-.874,50.749)+1.415),(-3.931,58.331,1.053),29.771,.082)
+    shot('Lower Market',(21.169,-5.417,zroad(21.169,-5.417)+1.62),(45.3,-2.95,3.97),29.749,.091)
+    shot('Westbound trains',(-9.104,75.824,zside(-9.104,75.824)+2.18),(-70.121,76.258,-3.155),31.447,.021)
+    shot('North Bridge · upper deck',(199.644,73.096,11.974),(209.211,130.118,13.778),29.889,.069)
+    shot('Across Princes Street',(-6.217,199.738,7.724),(44.617,217.729,10.092),34.514,.047)
 def main():
-    import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon,gardens,promenade,furnishings
+    import ground,gateway,ridge,crown,bridge,rows,land,town,mile,market,crossing,princes,mound,horizon,gardens,promenade,furnishings,vehicles
     world.start()
     ground.roads()
     rng.seed(1856)
@@ -77,6 +84,7 @@ def main():
     gardens.build()
     promenade.build()
     furnishings.build()
+    vehicles.build()
     shots()
     world.done()
 if __name__=='__main__':main()

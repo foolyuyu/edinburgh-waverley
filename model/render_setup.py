@@ -39,7 +39,13 @@ def config(scene):
     m=g.n('Mapping',{'Vector':vec,'Rotation':(0,0,1.386),'Scale':(1.,1.,1.48)})
     e=g.n('TexEnvironment',{'Vector':m.outputs[0]},image=image('kloppenheim_07_puresky_4k.hdr'))
     bg=g.n('Background',{'Color':e.outputs[0],'Strength':3.498})
-    g.put(out,0,bg.outputs[0])
+    # Keep the cool directional light. Replace the thin part of the pre-dawn dome with dense daytime cloud.
+    m2=g.n('Mapping',{'Vector':vec,'Rotation':(0,0,1.28),'Scale':(1.,1.,1.726)})
+    clouds=g.n('TexEnvironment',{'Vector':m2.outputs[0]},image=image('overcast_soil_puresky.hdr'))
+    day=g.n('Background',{'Color':g.mult(clouds.outputs[0],(.798,.902,1.035,1.)),'Strength':1.535})
+    rays=g.n('LightPath')
+    is_sky=g.math('MAXIMUM',rays.outputs['Is Camera Ray'],rays.outputs['Is Glossy Ray'])
+    g.put(out,0,g.n('MixShader',{0:is_sky,1:bg.outputs[0],2:day.outputs[0]}).outputs[0])
     g.tidy(out)
     s.world.mist_settings.start=10.
     s.world.mist_settings.depth=530.

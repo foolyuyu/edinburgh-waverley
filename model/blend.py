@@ -60,7 +60,9 @@ def textob(desc):
     path,body,loc,a,h,mat,ft,ll,e,align=desc
     c=lettering(body,h,mat,ft,e,align)
     obj=bpy.data.objects.new(body,c)
-    collection(path).objects.link(obj);obj.location=loc;obj.rotation_euler=(math.pi*.5,0,a)
+    collection(path).objects.link(obj);obj.location=loc;obj.rotation_euler=(math.pi*.5,0,a if not isinstance(a,list) else 0.)
+    if path.endswith('/Inscriptions'):
+        obj.rotation_euler=tuple(a)
     if path.endswith('/Vertical'):
         obj.rotation_mode='QUATERNION'
         obj.rotation_quaternion=Euler((math.pi*.5,0,a)).to_quaternion() @ Euler((0,0,math.pi*.5)).to_quaternion()
@@ -96,11 +98,11 @@ def build():
     s.frame_end=max(1,*[m.frame for m in s.timeline_markers])
     if 'Walks' in data['properties']:
         from follow import bind
-        s.frame_end=bind(s,BUILD,collection('00  Photography/Walking routes'))
+        s.frame_end=max(s.frame_end,bind(s,BUILD,collection('00  Photography/Walking routes')))
         s.sync_mode='FRAME_DROP'
         import edit, handoff
         editlist=edit.assemble(s,collection('00  Photography/Film • After Rain'))
-        s.frame_end=editlist[-1]['end']
+        s.frame_end=max(s.frame_end,editlist[-1]['end'])
         (BUILD/'edit.json').write_text(json.dumps(editlist,ensure_ascii=False,indent=2))
         handoff.guide(s,editlist)
     s.frame_set(1)

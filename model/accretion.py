@@ -7,7 +7,7 @@ Fine grain and mortar remain procedural at render resolution.
 from mesh import *
 from scipy.ndimage import gaussian_filter,zoom
 from PIL import Image
-N=4096
+N=6144
 areas=[]
 pipes=[]
 shelves=[]

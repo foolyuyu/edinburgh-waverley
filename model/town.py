@@ -171,7 +171,7 @@ def plain(t,e,bottom,foot,mat,i,near,hidden,front=False):
         for u in np.arange(1.7,t.L-.55,5.415):
             t.b('Leaded',u,-1.62,e+.571,1.53,2.411,1.738,ROOF)
             window(t.offset(0,t.L,-.402),u,e+.094,1.,1.176,'Sash',alt,1,0,0,False)
-def make():
+def make(rebuilt=()):
     import newtown
     rng.seed(1794)
     graph=parcels();ids=list(graph)
@@ -190,6 +190,7 @@ def make():
         if i in mile.pend:mile.undercroft(i,g)
         name=tag.get('name','') or tag.get('addr:housenumber','')+' '+tag.get('addr:street','')
         if i in mile.trades:name=' '.join(mile.trades[i][0][0].split())
+        ntext,nlight,ninstance=len(world.text),len(world.lights),len(world.dupes)
         group(zone+'/'+str(i)+'  '+(name.strip() or 'Plot').replace('/',' · '))
         near=2 if (i in mile.trades or -82<x<34 and -142<y<-20 or 72<x<158 and -111<y< -20) else 1 if (-155<x<206 and -171<y<-6 or y>180 and y<253 and abs(x)<165) else 0
         start=min(low,land.elevation(x,y),e-3.)
@@ -226,6 +227,13 @@ def make():
         if not ranked:continue
         f=max(ranked,key=lambda a:a[0])[1]
         roofs(i,g,f,e,pk,mat,near)
+        if i in rebuilt:
+            # Preserve the random choices of the previously fitted streets while
+            # replacing this packet with a surveyed, through-cut street front.
+            world.active.clear()
+            del world.text[ntext:]
+            del world.lights[nlight:]
+            del world.dupes[ninstance:]
     world.prop['Registered sites']=len(graph)
     world.status()
 if __name__=='__main__':

@@ -10,7 +10,7 @@ def kerb(line,fn,stone='Kerb',raiseby=.151):
         p,q=[line.interpolate((i+t)/n,normalized=True).coords[0] for t in (.006,.994)]
         if dist(p,q)<.25:continue
         x,y=along(p,q,.5)
-        if protected.contains(Point(x,y))or y>-70.:continue
+        if protected.contains(Point(x,y))or y>-31.611:continue
         f=Frame(p,q)
         s=1 if not road.contains(Point(f.p(.25,.15))) else -1
         if y>-194. and x< -192. and y< -179.9:continue
@@ -57,7 +57,7 @@ def surface():
     paving(lower,'Walk',lambda x,y:depth(x,y)+.144,.739,k='Pavement',side=True)
     for p in segments(road):
         for r in [p.exterior]+list(p.interiors):kerb(LineString(r.coords),depth)
-    paving(unary_union([extent(-234.,-136.88,-132.,-117.95),extent(-233.,-155.7,-138.,-137.3),
+    paving(unary_union([extent(-234.,-136.88,-132.,-117.95),extent(-233.,-155.7,-138.,-137.3).difference(extent(-192.,-156.,-149.,-149.3)),
            extent(-257.,-157.,-228.,-132.)]).difference(sidewalks.union(road.buffer(.127)).union(foot)).difference(lanes),
         'Walk',zside,.928,k='Lawnmarket aprons',side=True)
     for sign in (-1,1):
@@ -240,6 +240,7 @@ def makars():
     group('22  The Lawnmarket/01  Makars’ Court · ground')
     q=Polygon([(-185.821,-127.465),(-139.421,-127.446),(-139.147,-90.672),(-143.75,-82.527),
                (-180.747,-82.562),(-184.7,-102.54)])
+    q=q.difference(extent(-184.92,-83.627,-173.396,-82.365))
     paving(q,'Setts',courtz,.52,k='Courtyard paving',side=True)
     def walk(p0,p1,w):
         g=Frame(p0,p1)

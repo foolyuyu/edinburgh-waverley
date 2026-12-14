@@ -117,7 +117,9 @@ def main():
     rows.build()
     ground.granite_setts()
     land.build()
-    town.make()
+    import bowground,bowshops,terrace,westbow,libraries,lawnmarket,makars,gate
+    rebuilt=terrace.sites|westbow.sites|libraries.sites|lawnmarket.sites|makars.sites
+    town.make(rebuilt)
     mile.mile_details()
     market.build()
     crossing.build()
@@ -144,7 +146,14 @@ def main():
     exchange.build()
     import returns
     returns.build()
+    for area in (bowground,bowshops,terrace,westbow,libraries,lawnmarket,makars):
+        area.build()
+    wings=set(map(int,json.loads((ROOT/'survey/wings.json').read_text())['ways']))
+    gate.build(rebuilt|set(town.parcels())|wings)
+    world.prop['Western frontages']=len(rebuilt)
     shots()
+    import westviews
+    westviews.add()
     import accretion
     accretion.bake()
     import walk

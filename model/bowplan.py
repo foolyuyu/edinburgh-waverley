@@ -109,19 +109,29 @@ turns=[
     ((-206.331,-188.659),(-210.516,-189.071),24.852,27.221,12),
     ((-210.78,-187.788),(-210.968,-186.383),27.221,27.958,4)]
 pendwalk=LineString([(-204.45,-198.38),(-204.78,-195.088),(-205.424,-188.56),(-210.77,-189.1)]).buffer(1.13)
+# The eastern end of the Mound has a much tighter radius at Bank Street than on the long descent.
+bankcorners=row(3908329)
+bankway=Alignment(section(bankcorners,.411))
+northdata=[(p[0],level(*p))for p in bankcorners[::-1]]
+def bankz(x,y):
+    return sample(northdata,x)-.021
+def bstreet(x,y):
+    if y<-79.119:return gz(x,y)
+    return lerp(gz(x,y),bankz(x,y),smoothstep(max((-x-120.883)/9.966,(y+71.718)/9.198)))
 def path_geom():
-    strip=LineString([(-112.,-320.)]+g4.ps[::-1]+[(-143.,-69.)])
-    york=strip.buffer(6.084,quad_segs=8)
+    strip=LineString([(-112.,-320.)]+g4.ps[::-1])
+    york=strip.buffer(6.084,quad_segs=8).union(bankway.line.buffer(4.869,quad_segs=9))
     victoria=bow.line.buffer(3.74,quad_segs=6)
     wynd=upper.line.buffer(2.331,quad_segs=4)
     plaza=Polygon([(-263.84,-240.9),(-276.,-241.),(-279.61,-258.38),(-295.,-265.7),(-313.4,-274.72),
                    (-305.,-294.8),(-236.67,-286.58),(-254.3,-265.71)])
     mall=york.union(victoria).union(plaza).buffer(2.58,quad_segs=6).buffer(-2.58,quad_segs=6)
     road=mall.union(wynd).simplify(.021)
-    foot=unary_union([strip.buffer(12.384),bow.line.buffer(11.9),plaza.buffer(8.),upper.line.buffer(7.045),extent(-219.,-193.,-202.,-180.)])
+    foot=unary_union([strip.buffer(12.384),bankway.line.buffer(10.311),bow.line.buffer(11.9),plaza.buffer(8.),upper.line.buffer(7.045),extent(-219.,-193.,-202.,-180.)])
     return road,foot,york,plaza
 road,foot,york,plaza=path_geom()
 def depth(x,y):
+    if y>-81.:return bstreet(x,y)
     if y>-169.71 and x>-162:return gz(x,y)
     if y>-194.5 and x<-190.2 and abs(up(x,y)[1])<10.2 and up(x,y)[0]<51.08:return uz(x,y)
     if x>-129.81 and (y<-239.7 or y> -212.18 or x>-124.7):return gz(x,y)
@@ -152,6 +162,10 @@ def subgrade(xx,yy,z):
                                   (-209.8,-205.9,-158.,-149.,32.318)]:
         k=(xx>xmin)&(xx<xmax)&(yy>ymin)&(yy<ymax)
         z[k]=np.minimum(z[k],h)
+    k=(xx<=-144.7)&(xx>=-172.88)&(yy> -85.1)&(yy<-77.3)
+    z[k]=np.minimum(z[k],26.986)
+    k=(xx<=-172.9)&(xx>=-184.9)&(yy> -84.6)&(yy< -63.7)
+    z[k]=np.minimum(z[k],21.831)
     from gate import paving_limits
     paving_limits(xx,yy,z)
     return z

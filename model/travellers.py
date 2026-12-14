@@ -475,6 +475,11 @@ def build():
         if abs(x)<8.176:continue
         if j==20:y+=1.016
         put(rng.randrange(1,24),x,y,pi*(j%2)+.074,z=zp(x)+.117)
+    # Static street groups in the western extension. Each record stores the
+    # wardrobe, surveyed XY, heading, uniform scale and contact height.
+    for name,rows in json.loads((ROOT/'model/westcast.json').read_text()).items():
+        group(D+'/'+name)
+        for row in rows:put(*row)
     # Per-person site schedule for clearance tests; the scene does not need this file to open.
     (BUILD/'cast.json').write_text(json.dumps(points))
     world.prop['Travellers']=len(points)

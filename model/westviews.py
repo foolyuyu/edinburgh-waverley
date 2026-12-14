@@ -6,7 +6,7 @@ def add():
     def view(n,title,x,y,u,v,z,l,shift,h=1.648,fn=vz):
         fr=20600+n
         world.cams.append([f'{fr:05d}  {title}',fr,(x,y,fn(x,y)+h),(u,v,z),l,shift])
-    view(1,'George IV Bridge',-107.314,-138.1,-139.831,-169.186,34.936,29,.121,1.648,gz)
+    view(1,'George IV Bridge',-114.512,-141.31,-122.847,-179.186,32.964,28,.12,1.648,gz)
     view(2,'Between the libraries',-127.401,-181.415,-111.118,-232.415,31.437,26,.129,1.648,gz)
     view(3,'The head of Victoria Street',-110.226,-226.85,-151.881,-222.201,31.053,25,.092,1.648,gz)
     view(4,'National Library of Scotland',-122.13,-227.304,-104.656,-236.691,30.256,20,.122,1.648,gz)
@@ -96,3 +96,5 @@ def add():
     view(88,'Castle Rock',-329.916,21.536,-541.591,-125.91,58.734,42.142,.034,0.,lambda x,y:67.416)
     view(89,'The southern scarp',-413.631,-230.397,-548.717,-168.624,54.913,46.102,.073,0.,lambda x,y:48.719)
     view(90,'Two levels of the Mile',-501.518,-124.837,-158.522,-147.562,52.73,34.881,.011,0.,lambda x,y:101.282)
+    view(91,'The Bank of Scotland',-121.044,-101.322,-119.113,-62.841,34.921,26.681,.13,1.654,gz)
+    view(92,'The South Portico',-130.226,-68.797,-120.886,-56.74,30.479,23.131,.101,1.661,bankz)

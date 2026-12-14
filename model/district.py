@@ -159,6 +159,8 @@ def main():
     castlefront.build()
     castlesouth.build()
     castle.build()
+    import westlife
+    westlife.build()
     world.prop['Western frontages']=len(rebuilt)
     shots()
     import westviews

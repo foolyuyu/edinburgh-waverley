@@ -15,7 +15,7 @@ def guide(scene,edits):
     pts=sorted(scene.timeline_markers,key=lambda m:m.frame)
     listings='EDINBURGH    /    AFTER RAIN\n\n     FRAME    CAMERA & CHAPTER DIRECTORY    •    24 fps\n'
     for m in pts:
-        if m.frame in (1,101,10201,15401,18001):listings+='\n'
+        if m.frame in (1,101,10201,15401,18001,20601,20701,27301,32601,38101,42501):listings+='\n'
         listings+='     %05d    %s\n'%(m.frame,m.name)
     embed('01  Views  •  机位与章节',listings)
     embed('02  Survey  •  资料来源',(ROOT/'docs/sources.md').read_text())

@@ -1088,6 +1088,9 @@ def fishers():
         size=rng.uniform(.27,.59)
         copygroup(LIB+'Trailing ivy',g.p(x,.093,34.827),g.a,(size,size,size))
     wall_lamp(g,.481,33.193,.52,.581)
+    wall_lamp(g,g.L-1.423,32.301,.492,.438)
+    light('Lantern at the repaired wall',g.p(1.016,.768,32.728),(1.,.681,.387),88.,.341)
+    light('Light on the step',g.p(g.L-1.63,.647,31.923),(1.,.703,.43),44.,.247)
     q=measured(286632968)[4]
     for j in range(4):
         u=(j+.5)*q.L/4

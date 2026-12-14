@@ -318,7 +318,13 @@ def south_face():
         finial(g.p(s,dp(s),37.761),.356,'Iron',IRON)
     tube('Iron',g.p(g.L*.5,.933,37.296),g.p(g.L*.5,1.146,37.296),.212,22,key=ORN)
     ball('Cast',g.p(g.L*.5,1.142,37.296),(.184,.095,.188),11,ORN)
-    f.b('Whitewash',-.811,-.213,36.113,1.568,3.713,13.396,WALL)
+    f.b('Stuart',-.811,-.213,36.113,1.568,3.713,13.396,WALL)
+    returnwall=Frame(f.p(-1.591,1.667),f.p(-.026,1.667))
+    for z in [30.273,33.629,36.917,39.917]:
+        window(returnwall,.713,z,.653,1.436,'Sash B','Door stone',2,-1,2,False)
+        ledge(returnwall,z-.089,'Sill',.137,.147,.171,1.319)
+    pipework(returnwall,1.313,29.984,42.704,.151,.063,'Pipe')
+    ledge(returnwall,42.799,'Coping',.284,.243)
     group(A+'/04  A board on the threshold')
     a_board(f,3.051,courtz(*f.p(3.051,1.025)),1.025,'MUSEUM','OPEN','Bone white')
 def museum():

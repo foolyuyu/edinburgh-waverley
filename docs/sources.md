@@ -784,3 +784,10 @@ Selected exterior studies of Boswell’s Court, the former school, Cannonball Ho
 - [Castlehill from the Half Moon Battery - geograph.org.uk - 4349148.jpg](https://commons.wikimedia.org/wiki/File:Castlehill_from_the_Half_Moon_Battery_-_geograph.org.uk_-_4349148.jpg)
 - [Edinburgh , Castlehill - geograph.org.uk - 4959161.jpg](https://commons.wikimedia.org/wiki/File:Edinburgh_%2C_Castlehill_-_geograph.org.uk_-_4959161.jpg)
 - [Edinburgh IMG 3928 (14732684250).jpg](https://commons.wikimedia.org/wiki/File:Edinburgh_IMG_3928_%2814732684250%29.jpg)
+
+## From the shops to the castle gate
+
+- [Historic Environment Scotland, LB47901](https://portal.historicenvironment.scot/designation/LB47901). The public walk above the Victoria Street shops, cast ironwork, drain, round arch and stair explain how the two streets meet. The exact treads and intermediate landings here are fitted to the available rise and run.
+- [Historic Environment Scotland, LB28263](https://portal.historicenvironment.scot/designation/LB28263). The five-bay advance on the Bank Street front, arched entry with grille, contrasting basement and copper dome were checked against this account of the two elevations. The orders, applied ornament and sculpture are simplified.
+
+The scene combines several observation dates. The cast, parked traffic, lights, shop displays, paving repairs and distribution of rainwater are staged. The level of detail is highest along the marked walks. Beyond the gate tunnel only the massing of Castle Rock is developed. Views through unvisited courts, across the railway and behind the buildings can reveal simplified fabric. This is an exterior study of the contemporary city, with no claim to reconstruct one particular historical year.

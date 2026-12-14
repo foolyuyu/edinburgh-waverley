@@ -111,3 +111,72 @@ def new_college():
     world.status()
 def build():
     rng.seed(1806);bank();new_college()
+    south_entry(Frame((-145.079,-54.847),(-94.786,-58.933)))
+
+def south_entry(street):
+    """Five bays on Bank Street. The outer two sit back behind the central portico."""
+    from shop import door, wall_lamp
+    from bowplan import bstreet
+    group(T+'/05  Head office · entrance on Bank Street')
+    g=street.offset(street.L*.5-9.869,street.L*.5+9.869,.846)
+    x=g.L*.5
+    for s in (-1,1):
+        side=g.offset(x-9.78,x-5.431) if s<0 else g.offset(x+5.431,x+9.78)
+        u=side.L*.5
+        side.b('Bank',u,-.427,32.537,side.L,.879,17.588,WALL)
+        for z in [25.822,31.181,37.557,41.195]:ledge(side,z,'Royal',.492,.356,style=2)
+        for z,h in [(27.241,2.97),(32.296,4.053)]:
+            window(side,u,z,1.775,h,'Sash B','Dressed',3,3,3,False)
+            pediment(side,u,z+h+.381,2.722,.632,'Sill',.432)
+        cornice(side,41.531,.672,.566,'Dressed')
+        for u in [.137,side.L-.162]:pilaster(side,u,31.347,37.281,.498,.281,'Royal',True)
+        for u in [x+4.051*s,x+8.713*s]:
+            g.b('Royal',u,.041,28.531,.667,.541,5.326,TRIM)
+            wall_lamp(g.offset(0,g.L,.303),u,29.456,.777,.639)
+        rail=street.offset(.631,street.L*.5-6.007,1.927) if s<0 else street.offset(street.L*.5+6.007,street.L-.631,1.927)
+        z0,z1=[bstreet(*rail.p(t))+.165 for t in [0.,rail.L]]
+        beam('Band',rail.p(0,0,z0+.16),rail.p(rail.L,0,z1+.16),.385,.484,TRIM)
+        railing(rail,(z0+.33,z1+.33),1.09,m='Iron',spacing=.124,ornate=1)
+        for u in [0.,rail.L]:
+            base=bstreet(*rail.p(u))+.131
+            rail.b('Royal',u,0,base+.721,.682,.697,1.477,TRIM)
+            rail.b('Sill',u,0,base+1.419,.859,.849,.179,TRIM)
+            finial(rail.p(u,0.,base+1.513),.712,'Cast')
+    g.b('Bank',x,-.249,28.167,11.208,1.047,6.226,WALL)
+    for i in range(8):
+        h=25.996+i*.631
+        for u in [-4.782,-1.628,1.628,4.782]:g.b('Royal',x+u,.241,h,.963,.14,.598,TRIM)
+    for a in [-3.296,0,3.296]:
+        u=x+a;t=29.102
+        arch(g,u,t,1.225,.336,.517,'Dressed',.982,15,True,.19)
+        archfill(g,u,t,1.215,.381,'Cavity',.986)
+        for aa in np.arange(0.,pi+.002,pi/12):g.line('Cast',u,t,u+1.242*cos(aa),t+1.19*sin(aa),.449,.071,.036,IRON)
+        for r in [.385,.841,1.193]:
+            pipe('Cast',[g.p(u+r*cos(aa),.466,t+r*.986*sin(aa))for aa in np.linspace(0,pi,25)],.027,6,IRON)
+        door(g,u,26.198,2.318,2.798,'Sash black','Dressed',False,'',.381)
+        for p in [-1,1]:
+            for k in range(7):g.b('Iron dark',u+p*(.135+k*.149),.551,27.573,.034,.062,2.753,IRON)
+            for z in [26.574,27.337,28.651]:g.b('Cast',u+.561*p,.559,z,1.116,.046,.041,IRON)
+    for j in range(4):
+        u=x+(j-1.5)*3.381
+        spindle('Royal',*g.p(u,1.202),[(25.95,.519),(26.315,.541),(26.355,.427),(26.499,.48),(26.59,.383),
+            (30.012,.329),(30.116,.361),(30.208,.344),(30.27,.477),(30.379,.512)],20,key=TRIM)
+        for h in (26.283,30.433):g.b('Sill',u,1.196,h,1.147,1.114,.193,TRIM)
+        for aa in np.arange(0,tau,.3927):
+            g.line('Band',u+.354*cos(aa),26.711,u+.322*cos(aa),29.955,1.21+.334*sin(aa),.036,.046,TRIM)
+    for i in range(3):g.b('Dressed',x,1.405,26.14-.145*i,11.589+.32*i,1.812+.648*i,.173,TRIM)
+    g.b('Royal',x,.95,30.946,11.712,2.074,.851,TRIM)
+    ledge(g,30.589,'Sill',2.112,.141,x-5.924,x+5.924)
+    g.txt('B A N K   O F   S C O T L A N D',x,30.989,1.998,.339,'Gilt','Roman',9.517,.013)
+    cornice(g.offset(x-6.,x+6.,1.711),31.503,.622,.591,'Dressed')
+    # Small iron balcony and the deep central arched window above the entablature.
+    railing(g.offset(x-5.726,x+5.726,1.908),31.817,1.116,m='Cast',spacing=.129,ornate=1)
+    g.b('Royal',x,.416,35.016,3.398,.299,6.014,TRIM)
+    g.b('Cavity',x,.596,34.22,2.371,.123,4.116,GLASS)
+    window(g.offset(0,g.L,.688),x,32.269,2.286,3.761,'Sash B','Dressed',4,2,3,False)
+    archfill(g,x,36.069,1.156,.718,'Pane grey',1.)
+    arch(g,x,36.069,1.174,.189,1.012,'Dressed',1.,19,True,.568)
+    for s in (-1.,1.):
+        pilaster(g,x+1.594*s,32.077,37.576,.344,.684,'Dressed',True)
+        pilaster(g,x+5.31*s,31.986,37.589,.519,.459,'Sill',True)
+        pipework(street,street.L*.5+11.591*s,25.625,41.297,.833,.074,'Pipe',.874)

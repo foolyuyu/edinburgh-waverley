@@ -120,3 +120,22 @@ WV_PANO="$PWD/build/panorama" \
 ```sh
 python navigation/package.py build build/release
 ```
+
+## 复查连续路线和离线取景
+
+[沿途的 24 幅画面](continuous/README.md) 使用交付版的连续摄影机，直接在每段的起点和选定章节取样。保留原镜头的焦距、垂直移轴和场景曝光。输出为 PNG，文档中另存为相同尺寸的 JPEG。
+
+```sh
+mkdir -p build/through
+export WV_SHOT=48201,49899,51237,52718,53657,55963,58281,60170,60810,62596,64785,65803,66727,67076,67563,68209,69192,69969,70961,72226,72745,73965,75063,75585
+WV_IMAGE="$PWD/build/through/%.png" WV_WIDTH=1500 WV_HEIGHT=914 WV_SPP=48 WV_BITS=8 \
+  "$BLENDER" -b --factory-startup --disable-autoexec build/Waverley.blend --python-exit-code 1 -P model/shot.py
+unset WV_SHOT
+```
+
+最后三张在完整工程的一份临时副本中拍摄。使用未改动的工程和新的输出目录。程序调用面板的定位、脱离和新建相机操作，将视口移开并转向。在退出面板并重新打开副本后，检查眼位、方向、焦距、地面和视线，再渲染三张图。临时副本在结束时移除。
+
+```sh
+WV_PHOTOS="$PWD/build/sidewalk" \
+  "$BLENDER" -b --factory-startup --disable-autoexec build/Waverley.blend --python-exit-code 1 -P navigation/field_test.py
+```

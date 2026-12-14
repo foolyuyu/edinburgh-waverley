@@ -114,3 +114,9 @@ python tools/fieldmap.py build/panorama raw --archive build/Edinburgh.kmz
 WV_PANO="$PWD/build/panorama" \
   "$BLENDER" -b build/Waverley.blend --python-exit-code 1 -P navigation/check.py
 ```
+
+要同时生成与模型并排存放的四个文件以及独立的导航下载包，运行下列命令。脚本将文件回读并检查内容与 Mac 启动器的执行权限。
+
+```sh
+python navigation/package.py build build/release
+```

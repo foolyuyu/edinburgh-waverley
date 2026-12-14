@@ -9,6 +9,14 @@ const ambience={
  town:   [ .56,.14,.58,.77,.27,9000  ],
  mile:   [ .85,.06,.22,.81,.73,16500 ],
  close:  [ .36,.08,.92,.26,.24,3350  ],
+ crossing:[ .69,.07,.28,.77,.36,12600 ],
+ bow:     [ .41,.02,.64,.83,.16, 7350 ],
+ stair:   [ .29,.01,.95,.27,.13, 2460 ],
+ terrace: [ .62,.02,.56,.57,.21,10980 ],
+ court:   [ .37,.04,.77,.31,.24, 4220 ],
+ ridge:   [ .74,.02,.28,.84,.34,15800 ],
+ castle:  [ .96,.02,.07,.52,.12,18200 ],
+ gate:    [ .52,.01,.34,.42,.11, 3520 ],
  high:   [ .79,.34,.04,.18,.42,11600 ]
 }
 function bearings(){
@@ -18,6 +26,7 @@ function bearings(){
  if(pose.id===14){levels[5]=1640;levels[4]=.55;levels[3]=.4}
  if(pose.id===21){levels[1]=1;levels[3]=.23}
  if(pose.id===23){levels[3]=.37;levels[2]=.42;levels[5]=6500}
+ if(pose.id===47){levels[1]=.06;levels[4]=.18}
  if(pose.id===19){levels[1]=.23;levels[4]=.08}
  const point=(a,b)=>Math.atan2(a-x,b-y)
  const bearings=[0,point(clamp(x+24,-65,133),87),pose.yaw*RAD+1.23,pose.yaw*RAD-.78,point(-9,-155)]

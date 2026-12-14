@@ -35,7 +35,17 @@ def make():
     g,model,_=read_data()
     poses=json.loads((args.panoramas/'survey.json').read_text())
     pages=json.loads((here/'stations.json').read_text())
-    assert len(pages)==len(poses)
+    from optics import STOPS
+    assert len(pages)==len(poses)==len(STOPS)
+    assert [s['frame']for s in poses]==[st[0]for st in STOPS]
+    links={i:page[4] for i,page in enumerate(pages,1)}
+    for start in links:
+        seen=set();todo=[start]
+        while todo:
+            i=todo.pop()
+            if i in seen:continue
+            seen.add(i);todo.extend(links[i])
+        assert seen==set(links),start
     pp={key[1]:key for key in model['cams']}
     records=[];included=[]
     pictures=[]

@@ -74,11 +74,12 @@
  <div class="guidebar"><h2 id="mapheading">街区导览</h2><button class="dismiss" aria-label="关闭导览"><svg><use href="#close"/></svg></button></div>
  <div class="tabs"><button id="maptab" aria-pressed="true">步行地图</button><button id="listtab" aria-pressed="false">全部站点</button></div>
  <section id="cartography">
+  <nav id="sheets" aria-label="地图分区"><button data-sheet="0">桥与车站</button><button data-sheet="1">双层街道</button><button data-sheet="2">城堡山</button></nav>
   <div class="paper"><svg xmlns="http://www.w3.org/2000/svg" id="plan" viewBox="-169 -230 386 421" role="group" aria-label="老城街区地图。选择编号切换到对应的全景。"></svg>
    <small class="credit">© OpenStreetMap contributors · ODbL 1.0</small>
   </div>
   <div id="legend"><span>桥与高街</span><span>两条石巷</span><span>车站与肉市巷</span></div>
-  <div id="where"><b id="mapnum"></b><div><strong id="mapname"></strong><small id="mapdetail"></small></div></div>
+  <div id="where"><b id="mapnum"></b><div><strong id="mapname"></strong><small id="mapdetail"></small></div><div class="datum"><small>镜头高程</small><span id="altitude"></span></div></div>
  </section>
  <section id="list" hidden></section>
 </dialog>
@@ -90,9 +91,10 @@
   <dt>缩放</dt><dd>滚轮、双指捏合，或按 ＋ 和 －</dd>
   <dt>换站</dt><dd>点击街上的箭头，或用左右方向键按编号浏览</dd>
   <dt>声音</dt><dd>点扬声器开启。戴上耳机，转向车站或教堂听声音的方位</dd>
-  <dt>定位</dt><dd>点击指南针复位。按 M 看地图，H 收起界面</dd>
+  <dt>定位</dt><dd>点击指南针复位。按 M 看分区地图，H 收起界面</dd>
  </dl>
  <h3>关于这条路</h3>
+ <p>走到第 12 站，向西可经维多利亚街上露台。在第 33 站继续往西到城门，或向东进入作家庭院。图上的彩线对应工程内的步行路线。浅色等高线每隔 5 米绘制一条，镜头高程以场景基准换算，包含视点高度。</p>
  <p id="context"></p>
  <p>由 Blender 场景渲染。各站是固定视点的球形全景。要在站点间自由行走，请打开配套的 Waverley.blend。</p>
  <details><summary>制作与来源</summary>

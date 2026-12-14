@@ -30,7 +30,20 @@ def check(b,mode):
         assert abs(p.evaluate('az')-179.9)<1
         p.locator('#openmap').click()
         snap('map')
-        assert p.locator('.pin').count()==p.evaluate('places.length')
+        n=p.evaluate('places.length')
+        assert p.locator('.pin').count()==p.evaluate('places.filter(x=>sheets[0].inside(x.id)).length')
+        if n>23:
+            for i in (1,2,0):
+                p.locator(f'[data-sheet="{i}"]').click()
+                expected=p.evaluate(f'places.filter(x=>sheets[{i}].inside(x.id)).length')
+                assert expected==p.locator('.pin').count()>0
+                assert p.locator('.pin').evaluate_all('''pins=>{
+                  const map=document.querySelector('#plan').getBoundingClientRect()
+                  const boxes=pins.map(x=>x.getBoundingClientRect())
+                  return boxes.every((b,j)=>b.left>=map.left&&b.top>=map.top&&b.right<=map.right&&b.bottom<=map.bottom&&
+                     boxes.every((q,k)=>j===k||Math.hypot(q.x+q.width/2-b.x-b.width/2,q.y+q.height/2-b.y-b.height/2)>(b.width+q.width)*.46))
+                }'''),i
+                snap('map-'+str(i))
         p.locator('.pin[aria-label*="内院"]').click()
         expect(p.locator('#title')).to_have_text('The Royal Exchange')
         p.wait_for_selector('#viewer:not(.switching)')
@@ -71,17 +84,29 @@ def check(b,mode):
         p.set_viewport_size({'width':390,'height':844})
         snap('phone')
         p.keyboard.press('m');snap('phone-map')
+        if n>23:
+            p.locator('[data-sheet="1"]').click();snap('phone-middle')
+            p.locator('.pin[aria-label*="维多利亚露台"]').click()
+            expect(p.locator('#title')).to_have_text('Victoria Terrace')
+            snap('terrace')
+            p.keyboard.press('m')
+            assert p.locator('[data-sheet="1"]').get_attribute('aria-pressed')=='true'
+            p.locator('[data-sheet="2"]').click();snap('phone-west')
+            p.locator('.pin[aria-label*="门洞里"]').click()
+            expect(p.locator('#title')).to_have_text('Within the gateway');snap('gate')
+            p.keyboard.press('m')
+            assert p.locator('[data-sheet="2"]').get_attribute('aria-pressed')=='true'
         p.keyboard.press('Escape')
         p.locator('#brand').click()
         expect(p.locator('#title')).to_have_text('Waverley Bridge')
         snap('mobile')
-        if p.evaluate('places.length')==23:
+        if n>=23:
             p.locator('.jump[aria-label="前往车站南口"]').click()
             expect(p.locator('#name')).to_have_text('车站南口')
             p.locator('#before').click()
             expect(p.locator('#title')).to_have_text('Waverley Bridge')
-        if mode=='normal' and p.evaluate('places.length')==23:
-            for idx in range(2,24):
+        if mode=='normal' and n>=23:
+            for idx in range(2,n+1):
                 p.keyboard.press('ArrowRight')
                 expect(p.locator('#index')).to_have_text('%02d'%idx)
                 p.wait_for_timeout(143)

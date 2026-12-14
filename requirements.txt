@@ -1,0 +1,7 @@
+# Geometric build in CPython 3.12. Blender uses its own interpreter.
+numpy==2.5.5
+scipy==1.18.1
+shapely==2.2.0
+mapbox-earcut==2.1.0
+triangle==20250106
+Pillow==13.0.0

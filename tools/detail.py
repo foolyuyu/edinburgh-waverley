@@ -6,9 +6,12 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'model'))
 from render_setup import enable_gpu
+from optics import STOPS
 folder=Path(os.environ['WV_PANO'])
 catalog=json.loads((root/'atlas/stations.json').read_text())
 survey=json.loads((folder/'survey.json').read_text())
+assert len(catalog)==len(survey)==len(STOPS)
+assert [x[0] for x in STOPS]==[x["frame"] for x in survey]
 s=bpy.context.scene
 s.timeline_markers.clear()
 data=bpy.data.cameras.new('Optical centre')
@@ -40,7 +43,7 @@ for t in selected.split(','):
     s.render.resolution_x=3840 if i==1 else int(os.environ.get('WV_WIDTH','3024'))
     s.render.resolution_y=round(s.render.resolution_x*11/16)
     s.cycles.samples=52 if i==1 else quality
-    s.view_settings.exposure=ev+{4:.18,5:.23,6:.26,7:.28,8:.26,9:.16,13:.39,14:.52,15:.43,16:.34,19:.49,23:.21}.get(i,.068)
+    s.view_settings.exposure=ev+STOPS[i-1][1]
     s.render.filepath=str(folder/'recording.jpg')
     bpy.context.view_layer.update()
     print('STATION',i,lens,params['frame'],flush=True)

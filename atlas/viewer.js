@@ -8,7 +8,7 @@ const pad = n => String(n).padStart(2,'0')
 const place = id => places.find(p=>p.id === +id)
 const setLabel = (el,t) => { el.title=t; el.setAttribute('aria-label',t) }
 const changeIcon = (el,i) => el.querySelector('use').setAttribute('href','#'+i)
-const allZones = {bridge:'桥与车站',town:'科伯恩街',mile:'皇家一英里',close:'台阶与石巷',station:'铁路街区',high:'山脊上空'}
+const allZones = {bridge:'桥与车站',town:'科伯恩街',mile:'皇家一英里',close:'台阶与石巷',station:'铁路街区',high:'山脊上空',crossing:'银行与图书馆',bow:'维多利亚街',stair:'巷道与石阶',terrace:'双层街道',court:'作家庭院',ridge:'皇家一英里',castle:'城堡广场',gate:'城堡门楼'}
 let pose=places[0], loading=0, ready=false, az=0, el=0, zoom=1, screenW=1, screenH=1, span=1
 let raf, timer, feedbackTime, settleTime, gesture=false, shouldNudge=true
 let front=null, insert=null, requested=null
@@ -376,7 +376,17 @@ function drawing(lines,fill,stroke,width,alpha=1){
 function label(x,y,t,angle=0,sz=10,fill='#38525b'){
  component(plan,'text',{transform:'translate('+x+' '+y+') rotate('+angle+')',fill,'font-family':'Exchange,Georgia,serif','font-size':sz,'text-anchor':'middle',stroke:'#eef3f1','stroke-width':2,'stroke-opacity':'.82','paint-order':'stroke'},t)
 }
-const callouts={3:[-12,-7],4:[-12,-1],16:[-11,5],5:[-8,8],6:[9,-5],8:[-4,-5],9:[5,5],11:[11,5],14:[-5,5],23:[-2,-6]}
+const callouts={3:[-12,-7],4:[-12,-1],16:[-11,5],5:[-8,8],6:[9,-5],8:[-4,-5],9:[5,5],11:[11,5],14:[-5,5],23:[-2,-6],28:[5,-2],29:[-4,3],30:[7,2],31:[-4,3],32:[-4,-6],35:[-4,-4],36:[4,1],40:[-7,4],46:[-9,9],47:[0,-14]}
+const inks=['#164d58','#943e46','#98651c','#164d58','#a13845','#9b641b','#514b86','#164d58']
+const names=['桥与高街','两条石巷','车站与肉市巷','下坡','上露台','作家庭院','银行','城门']
+const sheets=[
+ {box:[-169,-230,386,421],routes:[0,1,2],inside:i=>i<=23},
+ {box:[-316,16,273,295],routes:[3,4,5,6],inside:i=>i===12||(i>=24&&i<=40)},
+ {box:[-558,-34,378,411],routes:[7],inside:i=>i===33||i>=40}
+]
+const sheetOf=id=>id<24?0:id<40?1:2
+for(const a of $('sheets').children)a.onclick=()=>createPlan(+a.dataset.sheet)
+
 let cone
 function orientMap(){
  if(!cone)return
@@ -387,11 +397,28 @@ function locate(p){
  $('mapnum').textContent=pad(places.indexOf(p)+1)
  $('mapname').textContent=p.title
  $('mapdetail').textContent=p.name+'  ·  第 '+p.frame+' 帧'
+ $('altitude').textContent=(p.position[2]+60).toFixed(1)+' m'
 }
-function createPlan(){
+function createPlan(n=sheetOf(pose.id)){
+ const sheet=sheets[n]
+ const {box,routes,inside}=sheet
+ const [left,top,width,height]=box
+ const k=width/386
+ plan.setAttribute('viewBox',box.join(' '))
+ for(const a of $('sheets').children){
+  a.setAttribute('aria-pressed',+a.dataset.sheet===n)
+  a.toggleAttribute('data-here',+a.dataset.sheet===sheetOf(pose.id))
+  a.disabled=!places.some(p=>sheets[+a.dataset.sheet].inside(p.id))
+ }
+ $('legend').replaceChildren(...routes.map(i=>{
+   const legend=document.createElement('span')
+   legend.textContent='ABCEFGHI'[i]+'  '+names[i]
+   legend.style.setProperty('--swatch',inks[i]);return legend
+ }))
  plan.replaceChildren()
  const g=cartography
  drawing(g.park,'#c6d6c8','#b3c5bf',.42)
+ drawing(g.terrain,'none','#829d92',.66,.43)
  drawing(g.other,'none','#fcfcfa',4.7)
  drawing(g.paths,'none','#fffefa',1.25)
  drawing(g.steps,'none','#c0a787',1.6).setAttribute('stroke-dasharray','0.7,1.15')
@@ -401,8 +428,11 @@ function createPlan(){
  drawing(g.tracks,'none','#97aaae',.55,.94)
  drawing(g.roads,'none','#ffffff',8.5)
  drawing([g.roads[3],g.roads[5]],'none','#fff',15.6)
- drawing(g.main,'none','#fff',4.6)
- for(const [i,v] of ['#164d58','#943e46','#9b6917'].entries())drawing([g.main[i]],'none',v,2.78)
+ for(const i of routes){
+   drawing([g.main[i]],'none','#fff',4.6*k)
+   drawing([g.main[i]],'none',inks[i],2.78*k)
+ }
+ if(n===0){
  label(-82,-207,'Princes Street',-2,11.5)
  label(-92,-145,'Princes St Gardens',-3,10,'#376450')
  label(97,-104,'Waverley Station',-7,13)
@@ -413,17 +443,38 @@ function createPlan(){
  label(89,161,'High Street',3,10.6)
  label(-11,163,'St Giles’',-6,11.7)
  label(-90,113,'Old Town',-4.4,14)
- const north=component(plan,'g',{transform:'translate(-144,-194) rotate(14)'})
+ }else if(n===1){
+   label(-218,57,'North Bank St',-4,8.5)
+   label(-94,65,'The Mound',9,8.7)
+   label(-204,88,'Makars’ Court',-7,8.8)
+   label(-195,126,'Lawnmarket',-4,8.4)
+   label(-98,209,'George IV Bridge',90,8.4)
+   label(-222,220,'Victoria Street',-12,8.4)
+   label(-258,247,'West Bow',65,8.7)
+   label(-203,275,'Cowgate',-6,8.6)
+   label(-275,132,'The Hub',0,9.1)
+ }else{
+   label(-373,63,'Princes Street Gardens',-4,13,'#376450')
+   label(-371,101,'Ramsay Garden',-4,10.8)
+   label(-435,169,'Esplanade',-2.3,11.2)
+   label(-318,125,'Castlehill',-3,10.2)
+   label(-270,184,'The Hub',-2,12)
+   label(-386,217,'Johnston Terrace',-8,12.4)
+   label(-366,285,'Grassmarket',-11,14.2)
+   label(-499,89,'Castle Rock',-6,12.6)
+ }
+ const north=component(plan,'g',{transform:`translate(${left+25*k},${top+36*k}) scale(${k}) rotate(14)`})
  component(north,'path',{d:'M0 -13 L-5 7 L0 3 L5 7Z',fill:'#164d58',stroke:'#164d58','stroke-width':.8})
  component(north,'path',{d:'M0 -12V2.6L4.5 6Z',fill:'#edf1ef'})
  component(north,'text',{x:0,y:-17,fill:'#164d58','font-size':10,'text-anchor':'middle','font-weight':600},'N')
- const rule=component(plan,'g',{transform:'translate(-153 176)'})
+ const rule=component(plan,'g',{transform:`translate(${left+16*k} ${top+height-15*k})`})
  component(rule,'path',{d:'M0 -4V0H50V-4M25 0V-4',fill:'none',stroke:'#14262c','stroke-width':1.34})
- label(-128,168,'50 m',0,10.1)
- cone=component(plan,'g',{})
+ label(left+16*k+25,top+height-23*k,'50 m',0,10.1*k)
+ cone=component(plan,'g',{visibility:inside(pose.id)?'visible':'hidden'})
  component(cone,'path',{d:'M0 0L-16 -29A33 33 0 0 1 16 -29Z',fill:'#d89936',opacity:.51})
  orientMap()
  for(const p of places){
+   if(!inside(p.id))continue
    const [u,v]=p.position
    const [dx,dy]=callouts[p.id]||[0,0]
    const x=u+dx,y=-v+dy
@@ -431,7 +482,7 @@ function createPlan(){
      component(plan,'line',{x1:u,y1:-v,x2:x,y2:y,stroke:'#294951','stroke-width':1.36})
      component(plan,'circle',{cx:u,cy:-v,r:1.89,fill:'#294951'})
    }
-   const pin=component(plan,'g',{class:'pin'+(p===pose?' active':''),transform:'translate('+x+' '+y+')',
+   const pin=component(plan,'g',{class:'pin'+(p===pose?' active':''),transform:'translate('+x+' '+y+') scale('+k+')',
       role:'button',tabindex:0,'aria-label':'第 '+p.id+' 站 '+p.title})
    component(pin,'title',{},p.title+' · '+p.name)
    component(pin,'circle',{r:p===pose?10.8:9.44})

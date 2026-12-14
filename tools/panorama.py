@@ -4,10 +4,11 @@ from pathlib import Path
 from mathutils import Vector
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'model'))
 from render_setup import enable_gpu
+from optics import STOPS
 out=Path(os.environ['WV_PANO']).resolve();out.mkdir(exist_ok=True,parents=True)
 s=bpy.context.scene
 # list of frame numbers in the order in which they appear on the walking map
-STATIONS=[1,2,3,6,7,8,4370,73,5910,44,25,37,98,57,59,60,12,18,16564,55,97,10,95]
+STATIONS=[pair[0] for pair in STOPS]
 all_views=[]
 for src in STATIONS:
     s.frame_set(src);o=s.camera;cam=o.matrix_world
@@ -40,7 +41,7 @@ for i in os.environ.get('WV_SELECT',','.join(str(i)for i in range(1,len(all_view
     fw=int(os.environ.get('WV_WIDTH','5120'))
     s.render.resolution_x=fw;s.render.resolution_y=fw//2
     s.cycles.samples=int(os.environ.get('WV_SPP','24'))
-    s.view_settings.exposure=start+{4:.18,5:.23,6:.26,7:.28,8:.26,9:.16,13:.39,14:.52,15:.43,16:.34,19:.49,23:.21}.get(i,.068)
+    s.view_settings.exposure=start+STOPS[i-1][1]
     s.render.filepath=str(out/'panorama.jpg')
     bpy.context.view_layer.update()
     print('STATION',i,cam,flush=True)

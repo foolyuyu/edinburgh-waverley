@@ -150,6 +150,8 @@ def main():
         area.build()
     wings=set(map(int,json.loads((ROOT/'survey/wings.json').read_text())['ways']))
     gate.build(rebuilt|set(town.parcels())|wings)
+    import highkirk
+    highkirk.build()
     world.prop['Western frontages']=len(rebuilt)
     shots()
     import westviews

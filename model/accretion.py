@@ -25,7 +25,7 @@ def rectangle(w,h):
 def attach(f,b,t,openings,detail):
     x,y=f.p(.5*f.L)
     if not detail or f.L<.336 or t-b<.472:return None
-    west=world.section.startswith(('19 ','20 ','21 ','22 ','23 ','24 '))
+    west=world.section.startswith(('19 ','20 ','21 ','22 ','23 ','24 ','25 ','26 '))
     if not west and not(-157<x<209 and -181<y<225):return None
     if world.section.startswith('Library/'):return None
     hero=world.section.startswith(('02 ','03 ','06 ')) and not 'rear' in world.section
@@ -43,7 +43,7 @@ def attach(f,b,t,openings,detail):
     areas.append((f,b,t,openings,ppm,x0,y0,width,height,hero))
     return lambda l,r,z0,z1:[((x0+2+x*ppm)/N,1-(y0+2+(t-clamp(z,b,t))*ppm)/N)for x,z in [(l,z0),(r,z0),(r,z1),(l,z1)]]
 def signal(x,y,a,b):
-    if -309<x<212 and -288<y<226:pipes.append((x,y,a,b))
+    if -700<x<212 and -288<y<226:pipes.append((x,y,a,b))
 def add_plane(f,m,l,r,b,t,key,project):
     if r<=l or t<=b:return
     f.pane(m,l,r,b,t,.0,key)

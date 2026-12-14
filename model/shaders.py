@@ -104,6 +104,46 @@ class Finish(Graph):
         bloom=self.remap(deposits,.41,.67,1.,.415)
         # A calibrated three-channel mask is baked from the window and drainage schedule.
         raw=self.mult(self.mult(tint,self.mul(bloom,dark)),dye)
+        self.patina(raw,mix)
+    def cutstone(self):
+        """Metres in the facade plane, with the same wetting field around corners."""
+        k=self.key
+        # Colour pairs from clean repairs and the darkest dressed margins.
+        values={
+            'Smoked ashlar':('292623','776353',.533,1.),
+            'Belfry stone':('1e1b19','594c3f',.593,1.),
+            'Lothian stone':('3e3731','a58863',.28,1.),
+            'Pale ashlar':('57504c','bda387',.27,.9),
+            'Castle dressing':('574938','c09c75',.351,1.34),
+            'Gatehouse red':('553b30','b57856',.287,1.09),
+            'Castle stone':('2f2c2b','a8967c',.366,1.),
+            'Castle rubble':('272828','8b8166',.434,.854),
+            'Rock face':('292829','736b5b',.421,1.79)
+        }
+        deep,pale,point,scale=values[k]
+        rough=k in {'Castle rubble','Castle stone','Rock face'}
+        pat='fieldstone' if rough else 'course'
+        s=1./((8.92 if rough else 7.812)*scale)
+        uv=self.scale(self.uv,(s,s,1.))
+        node=self.n('TexImage',{'Vector':uv},image=image(pat+'.png',True))
+        node.label='Relief   /   exposed stone   /   block variation'
+        h,w,slab=self.n('SeparateColor',{0:node.outputs['Color']}).outputs[:3]
+        leaks=self.noise(2.187,self.scale(self.pos,(1.4,1.4,.113)),4.3,.63,.494)
+        stain=self.noise(.281,self.scale(self.pos,(1.,1.,.457)),5.6,.646,.331)
+        pitting=self.noise(39.,detail=3.4,rough=.641)
+        grain=self.noise(203.,detail=2.31,rough=.606)
+        washed=self.add(w,self.add(self.mul(leaks,-.331),self.mul(stain,-.611)))
+        factor=self.remap(washed,point-.714,point-.092,.008,.957)
+        v=self.mix(factor,rgb(deep),rgb(pale))
+        hue=self.mix(self.remap(slab,.171,.879,.0,1.),(.691,.743,.871,1.),(1.21,1.108,.922,1.))
+        v=self.mult(v,hue)
+        fresh=self.remap(self.add(pitting,self.mul(grain,.681)),.492,1.179,.611,1.376)
+        raw=self.mult(v,fresh)
+        a=self.bump(h,.054 if rough else .032,.891)
+        b=self.bump(pitting,.0037 if rough else .0027,.712,a)
+        self.b('Normal',self.bump(grain,.00118,.651,b))
+        self.patina(raw,self.add(self.mul(leaks,.38),self.mul(stain,.62)))
+    def patina(self,raw,mix):
         patina=Path(os.environ.get('WV_BUILD',ROOT/'build'))/'runoff.png'
         if not patina.exists():
             self.b('Base Color',raw)
@@ -126,7 +166,9 @@ class Finish(Graph):
     def stone(self):
         k=self.key
         ash={'Ashlar','Dressed','Stuart','Royal','Whinstone','Pale','Silver','Smoke','Sand','Station','North','NewTown','Bank','Dumfries','Pink sandstone','Red stone','Door stone'}
-        if k in ash:
+        if k in {'Smoked ashlar','Belfry stone','Lothian stone','Pale ashlar','Castle rubble',
+                 'Castle stone','Rock face','Castle dressing','Gatehouse red'}:self.cutstone()
+        elif k in ash:
             if k in ['Stuart','Whinstone','North','Smoke']:self.masonry('old_stone_wall_02',3.48,.174,1.0,1.04)
             elif k in ['Silver','Station','Bank','NewTown']:self.masonry('seaworn_sandstone_brick',2.67,.199,.71,.71)
             else:self.masonry('seaworn_sandstone_brick',2.81,.199,.86,1.08)
@@ -340,6 +382,12 @@ class Finish(Graph):
                 self.b('Roughness',self.remap(flake,.371,.689,.323,.661))
                 self.b('Coat Weight',self.remap(rain,.34,.612,.217,.037))
                 self.b('Coat Roughness',.277)
+            elif k in ('Vermilion','Hub red'):
+                timber=self.noise(4.72,self.scale(self.pos,(4.28,4.28,.381)),detail=4.,rough=.681)
+                self.b('Base Color',self.mult(self.base,self.remap(timber,.32,.663,1.036,.857)))
+                self.b('Normal',self.bump(timber,.0004,.57))
+                self.b('Coat Weight',.133)
+                self.b('Coat Roughness',.214)
             elif k in ('Wood','Wood B','Door','Sash','Sash B','Sash dark','Forest','Carmine','Cream','Peacock','Pine','White','Sash black','Claret','Oxblood','Prussian','Charcoal'):
                 flake=self.noise(7.,self.scale(self.pos,(1.8,1.8,.41)),detail=5,rough=.59)
                 self.b('Base Color',self.mult(self.base,self.remap(flake,.28,.696,1.27 if k=='Sash' else 1.14,.78 if k=='Sash' else .59)))

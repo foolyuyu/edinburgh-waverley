@@ -46,6 +46,12 @@ shades({'Brushed aluminium':'adb2ae','Enamel ivory':'e3dbbf'},.212,.59)
 shades({'Bitter':'342016','Honey whisky':'99511f'},.12,.23)
 shades({'Bread':'cc8b42','Golden crust':'a6602b','Coffee sack':'b18f5f'},.61)
 
+shades({'Smoked ashlar':'534a3f','Belfry stone':'413933','Lothian stone':'8d745f',
+        'Pale ashlar':'a79680','Castle dressing':'907658','Gatehouse red':'936449',
+        'Castle stone':'796f62','Castle rubble':'655f53','Rock face':'494641'})
+emission.update({'Vent red':('fa7735',.283),'Vent gold':('f79d54',.388)})
+shades({'Vent red':'fa7735','Vent gold':'f79d54'})
+shades({'Vermilion':'ce2414','Hub red':'a71a0f'},.376)
 # Pigmented masonry and the changing colour of the joinery below Victoria Terrace.
 bowpaint={
     'Bow blue':'1477bb','French blue':'14459f','Kingfisher':'138992','Lake turquoise':'1faeb4',

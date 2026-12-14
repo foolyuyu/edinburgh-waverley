@@ -98,23 +98,6 @@ def new_college():
             pilaster(t,.231,24.06,roof,.657,.581,'North')
             pinnacle(*t.p(.191,.11),roof-.31,7.141,.553,'Whinstone')
             for n in range(5):t.b('Band',(n+.5)*side/5,.0,roof+.406,.666,.624,.942,TRIM)
-    x,y=-265.21,-160.581
-    box('Smoke',x,y,51.289,10.431,10.423,35.489,-.073,WALL)
-    for j in range(4):
-        a=.5*pi*j-.073
-        t=frame_at(x+sin(a)*5.27,y-cos(a)*5.27,a,10.49)
-        for u in (2.568,5.249,7.925):lancet(t,u,54.716,1.624,10.515,.054,'Sill','Coal',False)
-        for z in [48.849,53.839,66.847,69.193]:ledge(t,z,'Band',.613,.462)
-        pinnacle(*t.p(.223,.107),68.817,9.71,.778,'Whinstone')
-    spindle('Smoke',x,y,[(66.887,6.418),(68.537,6.247),(71.379,5.338),(99.649,.618),(103.514,.052)],8,key=ROOF,offset=pi/8)
-    for dx,dy in circle(8,pi/8):
-        beam('Band',(x+5.42*dx,y+5.42*dy,71.21),(x+.346*dx,y+.346*dy,102.159),.182,.197,ORN)
-        pinnacle(x+4.8*dx,y+4.8*dy,69.32,13.052,.67,'Soot',False)
-    for x0,y0,L,w,ht in [(-288.,-163.89,44.282,15.112,50.37),(-302.221,-168.618,15.32,23.414,50.284)]:
-        box('Smoke',x0,y0,40.577,L,w,ht-31.114,-.08,WALL)
-        g=frame_at(x0,y0+w*.5,pi-.08,L)
-        pitch(g,ht,w,7.592,'Blue slate','Stuart')
-        for u in np.arange(2.13,L-1.49,4.172):lancet(g,u,37.59,2.074,10.795,1.426,'Sill','Pane blue',False)
     # Doric porticoes of the National Gallery and the Academy
     group(T+'/04  The galleries')
     for i,a,b,ht in [(5182746,(-240.963,105.3),(-272.152,104.394),16.741),(5182745,(-287.,132.52),(-258.931,133.841),15.572),(5182746,(-274.093,28.12),(-241.69,29.53),16.389)]:

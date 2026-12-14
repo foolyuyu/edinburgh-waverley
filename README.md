@@ -2,7 +2,7 @@
 
 沿威弗利桥向南，穿过铁路上方的灰光，沿 Cockburn Street 爬上皇家一英里。到圣吉尔斯教堂向西，顺维多利亚街下坡到井边，再穿进商铺之间的石梯，从上一层露台走到城堡门楼。全程在同一座按米建模的 Blender 街区里。
 
-[下载 Blender 工程与作品](https://github.com/foolyuyu/edinburgh-waverley/releases/tag/v1.0.0) · [如何重新生成与扩建](docs/production.md) · [测绘、摄影和建筑档案](docs/sources.md) · [机位和街景对照](survey/viewpoints.md) · [全景](docs/atlas.md) · [声音](docs/audio.md)
+[下载 Blender 工程与作品](https://github.com/foolyuyu/edinburgh-waverley/releases/tag/v1.0.0) · [如何重新生成与扩建](docs/production.md) · [测绘、摄影和建筑档案](docs/sources.md) · [机位和街景对照](survey/viewpoints.md) · [全景](docs/atlas.md) · [声音](docs/audio.md) · [交付检查](docs/validation.md)
 
 ![沿威弗利桥看向圣吉尔斯石冠，Cycles 渲染](docs/plates/Waverley.jpg)
 

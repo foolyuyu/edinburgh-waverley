@@ -42,7 +42,7 @@ def lots():
     w=0
     for k,(ps,tags) in plots.items():
         i=int(k);p=Polygon(ps)
-        if i in {279451603}:continue
+        if i in {279451603,43013024,279449796,303970698,42997995,42997996,42997997}:continue
         if not p.is_valid:continue
         g=orient(p.simplify(1.01))
         x,y=g.centroid.coords[0]

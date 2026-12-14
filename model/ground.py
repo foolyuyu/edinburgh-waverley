@@ -205,9 +205,11 @@ def manholes():
             if h>.01:beam('Rust',q(-h,y0,.020),q(h,y0,.020),.014,.006)
 def roads():
     group(M+'/01  Surface')
+    from hillplan import west_cut
     # The cut between setts and bitumen is intentional at the street mouth.
     sets=lanes.intersection(unary_union([extent(-254,-253,255,-111),extent(-4,-124,210,-11.4)]))
     asphalt=lanes.difference(sets)
+    sets=sets.difference(west_cut)
     for p in (asphalt,sets):
         if p.is_empty:continue
         if p is asphalt:
@@ -221,7 +223,7 @@ def roads():
                 return d,s
             paving(p,'Setts',zroad,.63,uvs,'Granite setts',True)
     group(M+'/02  Footways')
-    s=sidewalks.difference(lanes.buffer(.13))
+    s=sidewalks.difference(lanes.buffer(.13)).difference(west_cut)
     paved=s.intersection(unary_union([extent(-11,5,13.5,196.3),extent(-54,-12,83,5),extent(-60,-22,-5,-12),extent(-5,-50,40,-12),extent(16,-69,64,-38),extent(64,-83,124,-38),extent(124,-87,155,-53),extent(155,-128,178,-53)]))
     paving(paved,'Grout',lambda x,y:zside(x,y)-.014,.86,k='Pointing',side=True)
     paving(s.difference(paved),'Walk',zside,1.02,k='Sandstone pavement',side=True)

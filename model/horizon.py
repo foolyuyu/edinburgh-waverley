@@ -26,6 +26,7 @@ def apron():
     for y in range(-568,792,8):
         for x in range(-704,1000,8):
             if -n<=x<n and -n<=y<n:continue
+            if -704<=x<-368 and -232<=y<8:continue
             p=[v(x+u,y+w)for u,w in ((0,0),(8,0),(8,8),(0,8))]
             m='Woodland' if (x>478 and y>0 and y<357) or (x<-364 and y>-82 and y<184) else 'Weather'
             if x<-446 and -201<y<-40:m='Basalt'
@@ -41,6 +42,7 @@ def lots():
     w=0
     for k,(ps,tags) in plots.items():
         i=int(k);p=Polygon(ps)
+        if i in {279451603}:continue
         if not p.is_valid:continue
         g=orient(p.simplify(1.01))
         x,y=g.centroid.coords[0]

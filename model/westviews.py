@@ -2,6 +2,7 @@
 from lawnmarket import zroad,zside,southwalk,walked,fisher_z,base_r
 from bowplan import world,vz,gz,uz,courtz,terracez,bankz
 def add():
+    from hillplan import fork,parade
     def view(n,title,x,y,u,v,z,l,shift,h=1.648,fn=vz):
         fr=20600+n
         world.cams.append([f'{fr:05d}  {title}',fr,(x,y,fn(x,y)+h),(u,v,z),l,shift])
@@ -68,3 +69,16 @@ def add():
     view(61,'Past the north aisle',-309.315,-149.97,-265.522,-152.31,49.878,23.13,.097,0,lambda x,y:39.81)
     view(62,'The red doors',-253.852,-160.616,-261.203,-160.838,36.907,22.714,.076,0,lambda x,y:35.417)
     view(63,'Castlehill from above',-280.272,-230.273,-271.023,-144.915,39.139,25.519,0.,0,lambda x,y:95.11)
+    view(64,'Along Castlehill',-245.351,-146.386,-287.35,-150.682,41.48,24.8,.093,1.661,fork)
+    view(65,'The Assembly Hall',-265.223,-149.521,-253.23,-141.42,39.977,20.057,.071,1.673,fork)
+    view(66,'The church and the Assembly Hall',-299.319,-150.797,-258.324,-149.163,47.703,22.482,.108,1.623,fork)
+    view(67,'Castlehill and the Outlook Tower',-281.782,-149.023,-311.711,-145.945,44.723,26.73,.098,1.649,fork)
+    view(68,'Beside the Witchery',-306.719,-146.322,-324.885,-152.326,42.571,24.719,.116,1.651,fork)
+    view(69,'Down Ramsay Lane',-325.248,-148.897,-312.773,-140.928,47.711,20.748,.107,1.613,fork)
+    view(70,'The Tartan Weaving Mill',-322.981,-146.662,-372.81,-139.752,46.319,27.519,.078,1.655,fork)
+    view(71,'Cannonball House',-339.351,-142.881,-356.602,-149.119,45.31,23.421,.084,1.645,fork)
+    view(72,'From the parade',-381.81,-137.274,-303.816,-143.686,51.142,34.51,.084,1.645,parade)
+    view(73,'The Great Gate',-378.489,-139.192,-522.716,-137.61,57.11,42.815,.05,1.634,parade)
+    view(74,'Across the Esplanade',-430.831,-133.625,-515.341,-138.092,57.938,37.819,.062,1.671,parade)
+    view(75,'Johnston Terrace',-275.821,-187.434,-244.317,-164.382,37.57,30.071,.088,1.631,fork)
+    view(76,'From the south',-244.692,-170.916,-270.742,-162.31,45.948,20.946,.124,1.73,fork)

@@ -168,6 +168,8 @@ def subgrade(xx,yy,z):
     z[k]=np.minimum(z[k],21.831)
     from gate import paving_limits
     paving_limits(xx,yy,z)
+    from hillplan import earthworks
+    earthworks(xx,yy,z)
     return z
 if __name__=='__main__':
     for line in (bow,upper,g4):

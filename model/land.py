@@ -94,6 +94,7 @@ def landscape():
     foot=sh.contains_xy(sidewalks.boundary.buffer(2.),xx,yy)
     mid=((abs(xx)<252)&(abs(yy+8)<239))
     use=(((xx%4)==0)&((yy%4)==0))|(mid&((xx%2)==0)&((yy%2)==0))|foot|full|rail
+    use |= (xx< -233)&(xx>=-368)&(yy<=-112)&(yy>=-218)&(xx%2==0)&(yy%2==0)
     pts=list(zip(xx[use].tolist(),yy[use].tolist(),Z[use].tolist()))
     arr=np.column_stack([xx[use],yy[use]])
     # Adjacent triangles share real vertices and therefore normals and texture coordinates.

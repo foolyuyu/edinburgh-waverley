@@ -49,16 +49,17 @@ def yellow(a,start,end,d,zfun,w=.067,side=1,bias=.01,mat='Old lines'):
 def surface():
     group(B+'/01  George IV Bridge, Bank Street and the West Bow')
     paving(road.difference(lanes).intersection(york),'Asphalt',depth,.714,k='Blacktop',side=True)
-    other=road.difference(lanes).difference(york)
+    from hillplan import west_cut
+    other=road.difference(lanes).difference(york).difference(west_cut)
     paving(other,'Setts',depth,.692,k='Granite paving',side=True)
     outer=foot.difference(sidewalks).difference(lanes).difference(road.buffer(.146))
     # Area under the stairs is excavated. The upper walk rests on retaining walls of its own.
-    lower=outer.difference(pendwalk).difference(extent(-216.6,-194.19,-202.97,-181.84))
+    lower=outer.difference(west_cut).difference(pendwalk).difference(extent(-216.6,-194.19,-202.97,-181.84))
     paving(lower,'Walk',lambda x,y:depth(x,y)+.144,.739,k='Pavement',side=True)
     for p in segments(road):
         for r in [p.exterior]+list(p.interiors):kerb(LineString(r.coords),depth)
     paving(unary_union([extent(-234.,-136.88,-132.,-117.95),extent(-233.,-155.7,-138.,-137.3).difference(extent(-192.,-156.,-149.,-149.3)),
-           extent(-257.,-157.,-228.,-132.)]).difference(sidewalks.union(road.buffer(.127)).union(foot)).difference(lanes),
+           extent(-257.,-157.,-228.,-132.)]).difference(sidewalks.union(road.buffer(.127)).union(foot)).difference(lanes).difference(west_cut),
         'Walk',zside,.928,k='Lawnmarket aprons',side=True)
     for sign in (-1,1):
         for a,b in ((13.33,55.),(76.4,139.6),(163.9,208.4)):

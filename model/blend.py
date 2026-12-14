@@ -96,16 +96,18 @@ def build():
             s.timeline_markers.new(name,frame=fr).camera=c
         if not s.camera:s.camera=c
     s.frame_end=max(1,*[m.frame for m in s.timeline_markers])
+    launch=1
     if 'Walks' in data['properties']:
-        from follow import bind
+        from follow import bind,continuous
         s.frame_end=max(s.frame_end,bind(s,BUILD,collection('00  Photography/Walking routes')))
         s.sync_mode='FRAME_DROP'
         import edit, handoff
         editlist=edit.assemble(s,collection('00  Photography/Film • After Rain'))
         s.frame_end=max(s.frame_end,editlist[-1]['end'])
         (BUILD/'edit.json').write_text(json.dumps(editlist,ensure_ascii=False,indent=2))
+        launch=continuous(s,collection('00  Photography/Through walk • press Space'))
         handoff.guide(s,editlist)
-    s.frame_set(1)
+    s.frame_set(launch)
     for name,val in data['properties'].items():s[name]=val
     for screen in bpy.data.screens:
         for a in screen.areas:
@@ -115,8 +117,11 @@ def build():
                 sp.shading.show_cavity=True;sp.shading.cavity_type='WORLD'
                 sp.shading.studiolight_rotate_z=1.07
                 sp.overlay.show_overlays=False
-                sp.region_3d.view_distance=75.
-                sp.region_3d.view_location=(3,-25,12)
+                # Retain an eye-level free view on leaving the camera with Numpad 0.
+                r=sp.region_3d
+                q=s.camera.matrix_world.to_quaternion()
+                r.view_rotation=q;r.view_distance=4.5
+                r.view_location=s.camera.matrix_world.translation+q@Vector((0.,0.,-4.5))
                 sp.region_3d.view_perspective='CAMERA';sp.region_3d.view_camera_zoom=13
             if a.type=='OUTLINER':
                 a.spaces.active.show_restrict_column_viewport=True

@@ -54,8 +54,8 @@ def check():
             assert not hit,(o.name,t,ob.name)
         f=o['Cut out']+1
     assert f-1==20580
-    assert s.frame_end==max(o['Final frame']for o in s.objects if 'Final frame' in o)
-    assert s.frame_end==48117
+    assert max(o['Final frame']for o in s.objects if 'Final frame' in o)==48117
+    assert s.frame_end==75585
     print('Film cameras and cuts OK',flush=True)
     if os.getenv('WV_AUDIT'):Path(os.environ['WV_AUDIT']).write_text(json.dumps(stats,indent=2,ensure_ascii=False))
 check()

@@ -2,7 +2,7 @@
 
 沿威弗利桥向南，穿过铁路上方的灰光，沿 Cockburn Street 爬上皇家一英里。到圣吉尔斯教堂向西，顺维多利亚街下坡到井边，再穿进商铺之间的石梯，从上一层露台走到城堡门楼。全程在同一座按米建模的 Blender 街区里。
 
-[下载 Blender 工程与作品](https://github.com/foolyuyu/edinburgh-waverley/releases/tag/v1.0.0) · [如何重新生成与扩建](docs/production.md) · [测绘、摄影和建筑档案](docs/sources.md) · [全景](docs/atlas.md) · [声音](docs/audio.md)
+[下载 Blender 工程与作品](https://github.com/foolyuyu/edinburgh-waverley/releases/tag/v1.0.0) · [如何重新生成与扩建](docs/production.md) · [测绘、摄影和建筑档案](docs/sources.md) · [机位和街景对照](survey/viewpoints.md) · [全景](docs/atlas.md) · [声音](docs/audio.md)
 
 ![沿威弗利桥看向圣吉尔斯石冠，Cycles 渲染](docs/plates/Waverley.jpg)
 
@@ -44,6 +44,7 @@
 | 作品 | 观看方法 |
 | --- | --- |
 | `Edinburgh.html` | 保存到电脑后用浏览器打开。47 处可旋转的固定全景，三幅分区图。拖动环顾，滚轮变焦，点路上箭头转场，`M` 看地图，`H` 隐藏控件，`Home` 回正。声音默认关闭，单击扬声器开启五层环境声。全部内容随文件离线保存。 |
+| `Edinburgh.kmz` | 在 Google Earth 中打开八条线路和 47 个站位。选择号码查看取景、方向和工程帧。也可直接在 [机位表](survey/viewpoints.md) 查看附近街景。桥面和露台在地图上为平面投影。 |
 | `After-Rain.mp4` | 107.5 秒、24 fps、1600 × 960。由 2,580 帧 Cycles 画面组成，附 22 章、双语可选字幕和 48 kHz 立体声。短片走到内城，完整西段见工程和导览。 |
 | `Field-Guide.pdf` | 20 页横向图册，含街区总图、路线高程、八组街景、三张站点分区图和所有静态镜头焦距。点街景可以跳到目录。 |
 | `Plates` | 48 张 3600 × 2194 的 16 位 RGB PNG，按东西段分包下载。文件名开头是工程帧号。部分图单独调整了曝光与焦点。 |
@@ -65,6 +66,8 @@
 ## In English
 
 Download `Waverley.blend` from the private release. Open it in Blender 4.5 LTS and press **Space** in the 3D viewport at frame **48201**. The continuous walking shot reaches the church at **58281**, the well at **64785**, the Hub at **69969** and the castle gateway at **75585**. Press **F12** for a Cycles photograph. For a free walk from the bridge, leave camera view with **Numpad 0**, then select **View › Navigation › Walk Navigation**. No add-on or connection is required. Still cameras occupy frames **1–98** and **20601–20692**.
+
+Use the [georeferenced camera index](survey/viewpoints.md) to compare the 47 view centres with nearby street imagery. `Edinburgh.kmz` includes the eight plan traces and a rendered thumbnail for each station.
 
 This is an interpretation of contemporary Edinburgh drawn from several survey and photographic dates. The interior of the castle, most building interiors and some distant roofs are simplified. Pedestrians and traffic are still. The film, first 23 panorama stations and 22 eastern plates predate the western extension. See [survey and sources](docs/sources.md) for individual references.
 

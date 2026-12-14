@@ -1,0 +1,3805 @@
+{
+ "type": "FeatureCollection",
+ "name": "Edinburgh after rain",
+ "credit": "Map data © OpenStreetMap contributors · ODbL 1.0. Scottish Government LiDAR Phase 5. Contains public sector information licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2016.",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19197669,
+     55.95232
+    ]
+   },
+   "properties": {
+    "name": "01  Waverley Bridge",
+    "name_zh": "威弗利桥",
+    "station": 1,
+    "frame": 1,
+    "heading_true": 164.9,
+    "pitch": 2.2,
+    "horizontal_fov": 47,
+    "x_m": 3.3087,
+    "y_m": 162.6512,
+    "z_m": 3.918,
+    "eye_odn_m": 63.92,
+    "observation": "沿桥望向老城，圣吉尔斯的镂空石冠从一层层烟囱后面露出来。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9523200%2C-3.1919767",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9523200%2C-3.1919767&heading=164.9&pitch=2.2&fov=47"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19149752,
+     55.95133666
+    ]
+   },
+   "properties": {
+    "name": "02  The station approach",
+    "name_zh": "车站南口",
+    "station": 2,
+    "frame": 2,
+    "heading_true": 165.7,
+    "pitch": 8.7,
+    "horizontal_fov": 68,
+    "x_m": 3.91,
+    "y_m": 49.18,
+    "z_m": 1.2737,
+    "eye_odn_m": 61.27,
+    "observation": "桥面在这里降到低处。向左转，车站旧售票厅的拱窗就在眼前。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9513367%2C-3.1914975",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9513367%2C-3.1914975&heading=165.7&pitch=8.7&fov=68"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19134855,
+     55.95093154
+    ]
+   },
+   "properties": {
+    "name": "03  Market Street",
+    "name_zh": "市场街环岛",
+    "station": 3,
+    "frame": 3,
+    "heading_true": 162.9,
+    "pitch": 20.4,
+    "horizontal_fov": 78,
+    "x_m": 1.236,
+    "y_m": 3.213,
+    "z_m": 2.3282,
+    "eye_odn_m": 62.33,
+    "observation": "两栋旅馆把路口收窄，红色禁行标志旁边就是上坡的入口。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9509315%2C-3.1913485",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9509315%2C-3.1913485&heading=162.9&pitch=20.4&fov=78"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19123496,
+     55.9507425
+    ]
+   },
+   "properties": {
+    "name": "04  Lower Cockburn Street",
+    "name_zh": "科伯恩街下段",
+    "station": 4,
+    "frame": 6,
+    "heading_true": 140.3,
+    "pitch": 20.6,
+    "horizontal_fov": 76,
+    "x_m": 2.647,
+    "y_m": -18.948,
+    "z_m": 3.5286,
+    "eye_odn_m": 63.53,
+    "observation": "向上看，市政厅背面的圆窗排成一列。路面开始从沥青换成石块。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9507425%2C-3.1912350",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9507425%2C-3.1912350&heading=140.3&pitch=20.6&fov=76"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.1910176,
+     55.95058392
+    ]
+   },
+   "properties": {
+    "name": "05  Warriston’s Close",
+    "name_zh": "沃里斯顿巷口",
+    "station": 5,
+    "frame": 7,
+    "heading_true": 166.4,
+    "pitch": 22.7,
+    "horizontal_fov": 77,
+    "x_m": 11.196,
+    "y_m": -39.51,
+    "z_m": 5.1255,
+    "eye_odn_m": 65.13,
+    "observation": "前面是石阶，左手的弯道则绕坡而上。两条路都通向高街。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9505839%2C-3.1910176",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9505839%2C-3.1910176&heading=166.4&pitch=22.7&fov=77"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19082672,
+     55.95058256
+    ]
+   },
+   "properties": {
+    "name": "06  The first bend",
+    "name_zh": "第一道弯",
+    "station": 6,
+    "frame": 8,
+    "heading_true": 95.0,
+    "pitch": 13.5,
+    "horizontal_fov": 73,
+    "x_m": 22.673,
+    "y_m": -42.739,
+    "z_m": 6.1748,
+    "eye_odn_m": 66.17,
+    "observation": "烘焙店和酒馆的灯光落在石缝里，抬头能看到沿街排列的挑楼。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9505826%2C-3.1908267",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9505826%2C-3.1908267&heading=95.0&pitch=13.5&fov=73"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.18987956,
+     55.9506055
+    ]
+   },
+   "properties": {
+    "name": "07  The long ascent",
+    "name_zh": "长坡中段",
+    "station": 7,
+    "frame": 4370,
+    "heading_true": 90.6,
+    "pitch": 14.1,
+    "horizontal_fov": 70,
+    "x_m": 80.4762,
+    "y_m": -55.5677,
+    "z_m": 10.7691,
+    "eye_odn_m": 70.77,
+    "observation": "街道沿山坡抬升。高处的山墙和烟囱会先于下一排店面出现。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9506055%2C-3.1898796",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9506055%2C-3.1898796&heading=90.6&pitch=14.1&fov=70"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.18865358,
+     55.95052907
+    ]
+   },
+   "properties": {
+    "name": "08  Fleshmarket corner",
+    "name_zh": "肉市巷上口",
+    "station": 8,
+    "frame": 73,
+    "heading_true": 136.4,
+    "pitch": 13.2,
+    "horizontal_fov": 77,
+    "x_m": 152.242,
+    "y_m": -83.583,
+    "z_m": 16.8373,
+    "eye_odn_m": 76.84,
+    "observation": "圆角橱窗把两条路分开。靠近车站的一侧，楼与楼之间露出窄阶。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9505291%2C-3.1886536",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9505291%2C-3.1886536&heading=136.4&pitch=13.2&fov=77"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.1883631,
+     55.9504069
+    ]
+   },
+   "properties": {
+    "name": "09  Upper Cockburn Street",
+    "name_zh": "科伯恩街上段",
+    "station": 9,
+    "frame": 5910,
+    "heading_true": 153.1,
+    "pitch": 13.6,
+    "horizontal_fov": 74,
+    "x_m": 166.2507,
+    "y_m": -101.4102,
+    "z_m": 18.8856,
+    "eye_odn_m": 78.89,
+    "observation": "绕过最后一道弯，石墙终于退开。横在坡顶的就是皇家一英里。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9504069%2C-3.1883631",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9504069%2C-3.1883631&heading=153.1&pitch=13.6&fov=74"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.18900364,
+     55.94994224
+    ]
+   },
+   "properties": {
+    "name": "10  High Street",
+    "name_zh": "高街的红电话亭",
+    "station": 10,
+    "frame": 44,
+    "heading_true": 243.8,
+    "pitch": 6.0,
+    "horizontal_fov": 73,
+    "x_m": 114.232,
+    "y_m": -141.03,
+    "z_m": 24.13,
+    "eye_odn_m": 84.13,
+    "observation": "沿石板路向西。红色电话亭之后，教堂的石冠会重新进入视线。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9499422%2C-3.1890036",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9499422%2C-3.1890036&heading=243.8&pitch=6.0&fov=73"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19003481,
+     55.94984049
+    ]
+   },
+   "properties": {
+    "name": "11  St Giles’ Kirk",
+    "name_zh": "圣吉尔斯东窗",
+    "station": 11,
+    "frame": 25,
+    "heading_true": 248.6,
+    "pitch": 17.1,
+    "horizontal_fov": 82,
+    "x_m": 49.09,
+    "y_m": -135.319,
+    "z_m": 27.398,
+    "eye_odn_m": 87.4,
+    "observation": "东窗朝向长街。转向右侧，市政厅的七道拱门正对着教堂。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9498405%2C-3.1900348",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9498405%2C-3.1900348&heading=248.6&pitch=17.1&fov=82"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19199026,
+     55.94942937
+    ]
+   },
+   "properties": {
+    "name": "12  West Parliament Square",
+    "name_zh": "西议会广场",
+    "station": 12,
+    "frame": 37,
+    "heading_true": 83.2,
+    "pitch": 14.0,
+    "horizontal_fov": 81,
+    "x_m": -80.721,
+    "y_m": -147.943,
+    "z_m": 30.206,
+    "eye_odn_m": 90.21,
+    "observation": "回望教堂西门，向右是法院柱廊，广场的坡度一直延续到石阶。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9494294%2C-3.1919903",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9494294%2C-3.1919903&heading=83.2&pitch=14.0&fov=81"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19091174,
+     55.95029596
+    ]
+   },
+   "properties": {
+    "name": "13  Above the stair",
+    "name_zh": "沃里斯顿巷石阶",
+    "station": 13,
+    "frame": 98,
+    "heading_true": 349.6,
+    "pitch": -14.5,
+    "horizontal_fov": 73,
+    "x_m": 9.294,
+    "y_m": -72.182,
+    "z_m": 17.314,
+    "eye_odn_m": 77.31,
+    "observation": "从平台回望下方，两面高墙把车站和新城的天际线框在一起。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9502960%2C-3.1909117",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9502960%2C-3.1909117&heading=349.6&pitch=-14.5&fov=73"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19058442,
+     55.94992115
+    ]
+   },
+   "properties": {
+    "name": "14  The pend",
+    "name_zh": "拱道",
+    "station": 14,
+    "frame": 57,
+    "heading_true": 164.2,
+    "pitch": 7.5,
+    "horizontal_fov": 79,
+    "x_m": 18.253,
+    "y_m": -117.77,
+    "z_m": 28.331,
+    "eye_odn_m": 88.33,
+    "observation": "走出暖色的石拱，眼前就是圣吉尔斯的北墙。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9499212%2C-3.1905844",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9499212%2C-3.1905844&heading=164.2&pitch=7.5&fov=79"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19140904,
+     55.95010795
+    ]
+   },
+   "properties": {
+    "name": "15  Advocate’s Close",
+    "name_zh": "律师巷",
+    "station": 15,
+    "frame": 59,
+    "heading_true": 342.7,
+    "pitch": -9.3,
+    "horizontal_fov": 69,
+    "x_m": -26.121,
+    "y_m": -84.367,
+    "z_m": 19.636,
+    "eye_odn_m": 79.64,
+    "observation": "沿扶手向下望。远处的新城和山坡只在两排烟囱之间露出一线。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9501080%2C-3.1914090",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9501080%2C-3.1914090&heading=342.7&pitch=-9.3&fov=69"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19152677,
+     55.9505732
+    ]
+   },
+   "properties": {
+    "name": "16  The dogleg",
+    "name_zh": "小巷折角",
+    "station": 16,
+    "frame": 60,
+    "heading_true": 71.6,
+    "pitch": 7.7,
+    "horizontal_fov": 75,
+    "x_m": -19.831,
+    "y_m": -32.439,
+    "z_m": 8.01,
+    "eye_odn_m": 68.01,
+    "observation": "经过酒馆的吊牌，再沿灯光转过墙角，就能回到科伯恩街。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9505732%2C-3.1915268",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9505732%2C-3.1915268&heading=71.6&pitch=7.7&fov=75"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19038713,
+     55.95102746
+    ]
+   },
+   "properties": {
+    "name": "17  Fruitmarket",
+    "name_zh": "旧果市与画廊",
+    "station": 17,
+    "frame": 12,
+    "heading_true": 250.2,
+    "pitch": 13.6,
+    "horizontal_fov": 70,
+    "x_m": 62.0,
+    "y_m": -2.0,
+    "z_m": -1.0528,
+    "eye_odn_m": 58.95,
+    "observation": "从车站南侧回望环岛。沿相反方向走，街面会从北桥底下穿过。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9510275%2C-3.1903871",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9510275%2C-3.1903871&heading=250.2&pitch=13.6&fov=70"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.18919893,
+     55.95122394
+    ]
+   },
+   "properties": {
+    "name": "18  North Bridge",
+    "name_zh": "北桥下",
+    "station": 18,
+    "frame": 18,
+    "heading_true": 84.4,
+    "pitch": 11.7,
+    "horizontal_fov": 77,
+    "x_m": 139.34,
+    "y_m": -0.06,
+    "z_m": -0.49,
+    "eye_odn_m": 59.51,
+    "observation": "抬头看铆接的铁拱。车站在北面，楼下的通道通往肉市巷。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9512239%2C-3.1891989",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9512239%2C-3.1891989&heading=84.4&pitch=11.7&fov=77"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.18878302,
+     55.95091495
+    ]
+   },
+   "properties": {
+    "name": "19  Fleshmarket Close",
+    "name_zh": "肉市巷石阶",
+    "station": 19,
+    "frame": 16564,
+    "heading_true": 166.4,
+    "pitch": 15.0,
+    "horizontal_fov": 73,
+    "x_m": 155.5387,
+    "y_m": -40.0011,
+    "z_m": 8.2394,
+    "eye_odn_m": 68.24,
+    "observation": "跟着墙边的灯上行。巷子中途有平台，再向前就是科伯恩街的转角。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9509149%2C-3.1887830",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9509149%2C-3.1887830&heading=166.4&pitch=15.0&fov=73"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19227761,
+     55.95261971
+    ]
+   },
+   "properties": {
+    "name": "20  Princes Street",
+    "name_zh": "王子街",
+    "station": 20,
+    "frame": 55,
+    "heading_true": 55.5,
+    "pitch": 5.3,
+    "horizontal_fov": 78,
+    "x_m": -6.217,
+    "y_m": 199.738,
+    "z_m": 7.724,
+    "eye_odn_m": 67.72,
+    "observation": "这里是新城一侧。沿路可以看到巴尔莫勒尔酒店，转向南边就回到桥头。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9526197%2C-3.1922776",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9526197%2C-3.1922776&heading=55.5&pitch=5.3&fov=78"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19336145,
+     55.9511223
+    ]
+   },
+   "properties": {
+    "name": "21  Across the tracks",
+    "name_zh": "铁路切口",
+    "station": 21,
+    "frame": 97,
+    "heading_true": 57.4,
+    "pitch": -5.0,
+    "horizontal_fov": 81,
+    "x_m": -114.711,
+    "y_m": 56.234,
+    "z_m": 10.239,
+    "eye_odn_m": 70.24,
+    "observation": "看铁轨在桥下汇合。王子街和老城都在高处，车站夹在两者之间。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9511223%2C-3.1933614",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9511223%2C-3.1933614&heading=57.4&pitch=-5.0&fov=81"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.1925871,
+     55.95160844
+    ]
+   },
+   "properties": {
+    "name": "22  Above the Old Town",
+    "name_zh": "屋顶上方",
+    "station": 22,
+    "frame": 10,
+    "heading_true": 134.2,
+    "pitch": -20.7,
+    "horizontal_fov": 76,
+    "x_m": -54.0,
+    "y_m": 96.0,
+    "z_m": 69.0,
+    "eye_odn_m": 129.0,
+    "observation": "从高处辨认车站玻璃顶、弯成弧线的街道，以及向山脊爬升的窄巷。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9516084%2C-3.1925871",
+    "nearby_panorama": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19025245,
+     55.94994477
+    ]
+   },
+   "properties": {
+    "name": "23  The Royal Exchange",
+    "name_zh": "市政厅内院",
+    "station": 23,
+    "frame": 95,
+    "heading_true": 354.4,
+    "pitch": 21.7,
+    "horizontal_fov": 81,
+    "x_m": 38.961,
+    "y_m": -120.591,
+    "z_m": 27.706,
+    "eye_odn_m": 87.71,
+    "observation": "青铜驯马像背后是市政厅的高窗。转身，能从七道拱门望回高街。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9499448%2C-3.1902525",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9499448%2C-3.1902525&heading=354.4&pitch=21.7&fov=81"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19257362,
+     55.94903045
+    ]
+   },
+   "properties": {
+    "name": "24  George IV Bridge",
+    "name_zh": "乔治四世桥",
+    "station": 24,
+    "frame": 20602,
+    "heading_true": 147.3,
+    "pitch": 12.4,
+    "horizontal_fov": 74,
+    "x_m": -127.401,
+    "y_m": -181.415,
+    "z_m": 29.3018,
+    "eye_odn_m": 89.3,
+    "observation": "沿桥走向两座图书馆。下层的 Cowgate 横穿桥底，从桥上几乎看不见。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9490305%2C-3.1925736",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9490305%2C-3.1925736&heading=147.3&pitch=12.4&fov=74"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19249094,
+     55.94868882
+    ]
+   },
+   "properties": {
+    "name": "25  Victoria Street",
+    "name_zh": "维多利亚街上口",
+    "station": 25,
+    "frame": 20607,
+    "heading_true": 270.4,
+    "pitch": 7.1,
+    "horizontal_fov": 73,
+    "x_m": -132.247,
+    "y_m": -219.483,
+    "z_m": 27.4276,
+    "eye_odn_m": 87.43,
+    "observation": "从桥边的石栏向下转，先看到一排灯火，再看到弧线上方的尖塔。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9486888%2C-3.1924909",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9486888%2C-3.1924909&heading=270.4&pitch=7.1&fov=73"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19319626,
+     55.94878253
+    ]
+   },
+   "properties": {
+    "name": "26  The second curve",
+    "name_zh": "第二道弯",
+    "station": 26,
+    "frame": 20610,
+    "heading_true": 237.3,
+    "pitch": 1.2,
+    "horizontal_fov": 68,
+    "x_m": -172.104,
+    "y_m": -198.015,
+    "z_m": 24.5819,
+    "eye_odn_m": 84.58,
+    "observation": "沿湿石路下坡。抬头看右边的栏杆，那是另一层可以步行的街道。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9487825%2C-3.1931963",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9487825%2C-3.1931963&heading=237.3&pitch=1.2&fov=68"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19435178,
+     55.94844242
+    ]
+   },
+   "properties": {
+    "name": "27  The coloured arches",
+    "name_zh": "彩色拱廊",
+    "station": 27,
+    "frame": 20615,
+    "heading_true": 40.5,
+    "pitch": 18.2,
+    "horizontal_fov": 74,
+    "x_m": -251.612,
+    "y_m": -215.92,
+    "z_m": 19.0419,
+    "eye_odn_m": 79.04,
+    "observation": "彩旗下的楼面沿弯道逐渐展开。面向坡顶，右手的店灯映在路面上。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9484424%2C-3.1943518",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9484424%2C-3.1943518&heading=40.5&pitch=18.2&fov=74"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19449533,
+     55.9480908
+    ]
+   },
+   "properties": {
+    "name": "28  The West Bow",
+    "name_zh": "西弯街",
+    "station": 28,
+    "frame": 20611,
+    "heading_true": 347.0,
+    "pitch": 16.1,
+    "horizontal_fov": 73,
+    "x_m": -270.396,
+    "y_m": -251.408,
+    "z_m": 13.9583,
+    "eye_odn_m": 73.96,
+    "observation": "这里的屋檐忽然变高。沿深色石缝往坡下走，街角就有一座老井。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9480908%2C-3.1944953",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9480908%2C-3.1944953&heading=347.0&pitch=16.1&fov=73"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19453399,
+     55.9479129
+    ]
+   },
+   "properties": {
+    "name": "29  The Bow Well",
+    "name_zh": "西弯街老井",
+    "station": 29,
+    "frame": 20612,
+    "heading_true": 5.9,
+    "pitch": 14.6,
+    "horizontal_fov": 76,
+    "x_m": -277.851,
+    "y_m": -269.912,
+    "z_m": 12.6808,
+    "eye_odn_m": 72.68,
+    "observation": "站在老井旁回望来路。向上走到彩色店面中段，可以从拱洞里穿到露台。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9479129%2C-3.1945340",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9479129%2C-3.1945340&heading=5.9&pitch=14.6&fov=76"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19374756,
+     55.94878589
+    ]
+   },
+   "properties": {
+    "name": "30  Inside the stair",
+    "name_zh": "折梯中段",
+    "station": 30,
+    "frame": 20618,
+    "heading_true": 250.3,
+    "pitch": 14.2,
+    "horizontal_fov": 83,
+    "x_m": -205.269,
+    "y_m": -188.749,
+    "z_m": 26.5,
+    "eye_odn_m": 86.5,
+    "observation": "石墙上只能看见一小条天空。沿着铁扶手向上，红门前的平台通往露台。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9487859%2C-3.1937476",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9487859%2C-3.1937476&heading=250.3&pitch=14.2&fov=83"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19397815,
+     55.94867811
+    ]
+   },
+   "properties": {
+    "name": "31  Victoria Terrace",
+    "name_zh": "维多利亚露台",
+    "station": 31,
+    "frame": 20621,
+    "heading_true": 240.6,
+    "pitch": -2.1,
+    "horizontal_fov": 74,
+    "x_m": -222.284,
+    "y_m": -196.613,
+    "z_m": 29.085,
+    "eye_odn_m": 89.09,
+    "observation": "一层街道架在另一层上面。低处的橱窗在脚下，对面屋顶已经接近视线。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9486781%2C-3.1939781",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9486781%2C-3.1939781&heading=240.6&pitch=-2.1&fov=74"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19395836,
+     55.9488805
+    ]
+   },
+   "properties": {
+    "name": "32  Upper Bow",
+    "name_zh": "上弯街",
+    "station": 32,
+    "frame": 20620,
+    "heading_true": 143.7,
+    "pitch": -6.5,
+    "horizontal_fov": 76,
+    "x_m": -215.263,
+    "y_m": -175.171,
+    "z_m": 30.974,
+    "eye_odn_m": 90.97,
+    "observation": "回头还能看见下方的露台。沿短坡上行就回到皇家一英里西段。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9488805%2C-3.1939584",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9488805%2C-3.1939584&heading=143.7&pitch=-6.5&fov=76"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19423967,
+     55.94914931
+    ]
+   },
+   "properties": {
+    "name": "33  The Lawnmarket",
+    "name_zh": "草布市场街",
+    "station": 33,
+    "frame": 20627,
+    "heading_true": 57.5,
+    "pitch": 12.3,
+    "horizontal_fov": 75,
+    "x_m": -224.496,
+    "y_m": -141.724,
+    "z_m": 34.7963,
+    "eye_odn_m": 94.8,
+    "observation": "西面是教堂尖塔，东面是密集的烟囱。走进北侧的门洞，可以去作家博物馆。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9491493%2C-3.1942397",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9491493%2C-3.1942397&heading=57.5&pitch=12.3&fov=75"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19342868,
+     55.94931796
+    ]
+   },
+   "properties": {
+    "name": "34  Lady Stair’s Close",
+    "name_zh": "斯泰尔夫人巷",
+    "station": 34,
+    "frame": 20631,
+    "heading_true": 326.6,
+    "pitch": 21.0,
+    "horizontal_fov": 76,
+    "x_m": -170.712,
+    "y_m": -136.69,
+    "z_m": 33.0201,
+    "eye_odn_m": 93.02,
+    "observation": "一扇窄门开在成排的橱窗之间。北面通往作家庭院，南面通往费舍尔巷。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9493180%2C-3.1934287",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9493180%2C-3.1934287&heading=326.6&pitch=21.0&fov=76"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19349218,
+     55.94962488
+    ]
+   },
+   "properties": {
+    "name": "35  The Writers’ Museum",
+    "name_zh": "作家博物馆",
+    "station": 35,
+    "frame": 20635,
+    "heading_true": 284.0,
+    "pitch": 29.6,
+    "horizontal_fov": 81,
+    "x_m": -165.707,
+    "y_m": -102.663,
+    "z_m": 31.334,
+    "eye_odn_m": 91.33,
+    "observation": "抬头看伸出墙外的圆角塔楼，金色小招牌就在窗下。庭院北边还有一段下行石阶。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9496249%2C-3.1934922",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9496249%2C-3.1934922&heading=284.0&pitch=29.6&fov=81"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19322693,
+     55.94962811
+    ]
+   },
+   "properties": {
+    "name": "36  Wardrop’s Court",
+    "name_zh": "蓝龙门廊",
+    "station": 36,
+    "frame": 20639,
+    "heading_true": 169.2,
+    "pitch": 14.6,
+    "horizontal_fov": 77,
+    "x_m": -149.611,
+    "y_m": -106.6,
+    "z_m": 31.3028,
+    "eye_odn_m": 91.3,
+    "observation": "蓝色翼龙守在通向街面的门廊上。沿廊下的灯走出去，街对面还有一条窄巷。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9496281%2C-3.1932269",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9496281%2C-3.1932269&heading=169.2&pitch=14.6&fov=77"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19323511,
+     55.94902123
+    ]
+   },
+   "properties": {
+    "name": "37  Fisher’s Close",
+    "name_zh": "费舍尔巷",
+    "station": 37,
+    "frame": 20646,
+    "heading_true": 161.9,
+    "pitch": 4.2,
+    "horizontal_fov": 74,
+    "x_m": -167.576,
+    "y_m": -171.722,
+    "z_m": 32.3985,
+    "eye_odn_m": 92.4,
+    "observation": "沿坡向南，拱顶下能看到露台。往回走，巷子另一头是草布市场街。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9490212%2C-3.1932351",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9490212%2C-3.1932351&heading=161.9&pitch=4.2&fov=74"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19386344,
+     55.94993038
+    ]
+   },
+   "properties": {
+    "name": "38  North Bank Street",
+    "name_zh": "北岸街",
+    "station": 38,
+    "frame": 20655,
+    "heading_true": 70.4,
+    "pitch": 14.4,
+    "horizontal_fov": 70,
+    "x_m": -179.31,
+    "y_m": -63.818,
+    "z_m": 23.903,
+    "eye_odn_m": 83.9,
+    "observation": "从作家庭院的石阶下到这里。顺着坡脚往东，能绕到银行南门。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9499304%2C-3.1938634",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9499304%2C-3.1938634&heading=70.4&pitch=14.4&fov=70"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19280696,
+     55.94974029
+    ]
+   },
+   "properties": {
+    "name": "39  Bank of Scotland",
+    "name_zh": "苏格兰银行",
+    "station": 39,
+    "frame": 20691,
+    "heading_true": 347.9,
+    "pitch": 17.8,
+    "horizontal_fov": 78,
+    "x_m": -121.044,
+    "y_m": -101.322,
+    "z_m": 29.602,
+    "eye_odn_m": 89.6,
+    "observation": "绿色铜穹顶压在正门上方，背面朝向车站和新城。向南可回到议会广场。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9497403%2C-3.1928070",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9497403%2C-3.1928070&heading=347.9&pitch=17.8&fov=78"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.1945429,
+     55.9490604
+    ]
+   },
+   "properties": {
+    "name": "40  The Hub",
+    "name_zh": "尖塔下的岔路",
+    "station": 40,
+    "frame": 20664,
+    "heading_true": 249.2,
+    "pitch": 15.6,
+    "horizontal_fov": 78,
+    "x_m": -245.351,
+    "y_m": -146.386,
+    "z_m": 35.5844,
+    "eye_odn_m": 95.58,
+    "observation": "在红门前分路。沿北侧窄坡上行，穿过两排高墙，就能看到城堡。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9490604%2C-3.1945429",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9490604%2C-3.1945429&heading=249.2&pitch=15.6&fov=78"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19509543,
+     55.94895286
+    ]
+   },
+   "properties": {
+    "name": "41  Castlehill",
+    "name_zh": "城堡山街",
+    "station": 41,
+    "frame": 20667,
+    "heading_true": 260.9,
+    "pitch": 20.2,
+    "horizontal_fov": 76,
+    "x_m": -281.782,
+    "y_m": -149.023,
+    "z_m": 37.9444,
+    "eye_odn_m": 97.94,
+    "observation": "经过钟楼回望老城。沿反方向上坡，小店和塔楼之间会露出一块开阔的灰色地面。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9489529%2C-3.1950954",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9489529%2C-3.1950954&heading=260.9&pitch=20.2&fov=76"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19601122,
+     55.9488724
+    ]
+   },
+   "properties": {
+    "name": "42  Cannonball House",
+    "name_zh": "炮弹屋外",
+    "station": 42,
+    "frame": 20671,
+    "heading_true": 235.1,
+    "pitch": 18.3,
+    "horizontal_fov": 76,
+    "x_m": -339.351,
+    "y_m": -142.881,
+    "z_m": 41.7723,
+    "eye_odn_m": 101.77,
+    "observation": "最后一排山墙在这里收住。左边的石阶向下，前面的街面则展开成一片广场。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9488724%2C-3.1960112",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9488724%2C-3.1960112&heading=235.1&pitch=18.3&fov=76"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.1966318,
+     55.94881347
+    ]
+   },
+   "properties": {
+    "name": "43  The Esplanade",
+    "name_zh": "城堡广场东端",
+    "station": 43,
+    "frame": 20673,
+    "heading_true": 255.6,
+    "pitch": 7.3,
+    "horizontal_fov": 55,
+    "x_m": -378.489,
+    "y_m": -139.192,
+    "z_m": 44.7874,
+    "eye_odn_m": 104.79,
+    "observation": "从这里可以看清城堡各层屋顶。门楼前的石桥和两座铜像要再走近些才看得清。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9488135%2C-3.1966318",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9488135%2C-3.1966318&heading=255.6&pitch=7.3&fov=55"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.1973238,
+     55.94887698
+    ]
+   },
+   "properties": {
+    "name": "44  The memorials",
+    "name_zh": "北缘的纪念碑",
+    "station": 44,
+    "frame": 20687,
+    "heading_true": 262.7,
+    "pitch": 6.5,
+    "horizontal_fov": 68,
+    "x_m": -418.41,
+    "y_m": -121.184,
+    "z_m": 46.9169,
+    "eye_odn_m": 106.92,
+    "observation": "沿广场北侧往西走。靠墙的纪念碑逐一掠过视线，城门在正前方。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9488770%2C-3.1973238",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9488770%2C-3.1973238&heading=262.7&pitch=6.5&fov=68"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.1981941,
+     55.94859039
+    ]
+   },
+   "properties": {
+    "name": "45  The Gatehouse",
+    "name_zh": "爱丁堡城堡门楼",
+    "station": 45,
+    "frame": 20681,
+    "heading_true": 261.8,
+    "pitch": 20.3,
+    "horizontal_fov": 65,
+    "x_m": -479.17,
+    "y_m": -137.937,
+    "z_m": 50.5429,
+    "eye_odn_m": 110.54,
+    "observation": "走上石桥。拱门两侧有铜像，入口上方的徽章与旗帜标着山脊的西端。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9485904%2C-3.1981941",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9485904%2C-3.1981941&heading=261.8&pitch=20.3&fov=65"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19867395,
+     55.94854897
+    ]
+   },
+   "properties": {
+    "name": "46  Within the gateway",
+    "name_zh": "门洞里回望老城",
+    "station": 46,
+    "frame": 20684,
+    "heading_true": 77.5,
+    "pitch": 1.1,
+    "horizontal_fov": 77,
+    "x_m": -509.313,
+    "y_m": -134.638,
+    "z_m": 53.2979,
+    "eye_odn_m": 113.3,
+    "observation": "转过身，门洞把广场收成一幅画。穿过远处的屋顶，又能认出刚才路过的尖塔。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9485490%2C-3.1986739",
+    "nearby_panorama": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.9485490%2C-3.1986739&heading=77.5&pitch=1.1&fov=77"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.19859399,
+     55.94865214
+    ]
+   },
+   "properties": {
+    "name": "47  Above Castlehill",
+    "name_zh": "从城堡俯瞰老城",
+    "station": 47,
+    "frame": 20690,
+    "heading_true": 78.8,
+    "pitch": -7.4,
+    "horizontal_fov": 62,
+    "x_m": -501.518,
+    "y_m": -124.837,
+    "z_m": 101.282,
+    "eye_odn_m": 161.28,
+    "observation": "从高处沿山脊向东，可以辨认尖塔、圣吉尔斯的石冠和远处的车站。",
+    "map": "https://www.google.com/maps/search/?api=1&query=55.9486521%2C-3.1985940",
+    "nearby_panorama": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -3.19197669,
+      55.95232
+     ],
+     [
+      -3.19192378,
+      55.95220495
+     ],
+     [
+      -3.19186509,
+      55.95206212
+     ],
+     [
+      -3.19184127,
+      55.9519938
+     ],
+     [
+      -3.19182305,
+      55.95191379
+     ],
+     [
+      -3.19180836,
+      55.95186684
+     ],
+     [
+      -3.19179273,
+      55.95182746
+     ],
+     [
+      -3.19175314,
+      55.9517385
+     ],
+     [
+      -3.19172116,
+      55.95165983
+     ],
+     [
+      -3.19170664,
+      55.95162785
+     ],
+     [
+      -3.19167637,
+      55.95157168
+     ],
+     [
+      -3.19151331,
+      55.95129286
+     ],
+     [
+      -3.19146802,
+      55.95120858
+     ],
+     [
+      -3.19144768,
+      55.95116607
+     ],
+     [
+      -3.1914293,
+      55.95112328
+     ],
+     [
+      -3.19140933,
+      55.95106944
+     ],
+     [
+      -3.19138043,
+      55.9509793
+     ],
+     [
+      -3.19136819,
+      55.95095101
+     ],
+     [
+      -3.19135392,
+      55.95092401
+     ],
+     [
+      -3.19131019,
+      55.95085405
+     ],
+     [
+      -3.19127759,
+      55.95079531
+     ],
+     [
+      -3.1912569,
+      55.95076516
+     ],
+     [
+      -3.19123442,
+      55.95073763
+     ],
+     [
+      -3.19121188,
+      55.95071381
+     ],
+     [
+      -3.19118991,
+      55.95069493
+     ],
+     [
+      -3.19116886,
+      55.95068076
+     ],
+     [
+      -3.19114529,
+      55.95066858
+     ],
+     [
+      -3.19111936,
+      55.95065852
+     ],
+     [
+      -3.19103703,
+      55.95063582
+     ],
+     [
+      -3.19092094,
+      55.95059786
+     ],
+     [
+      -3.19088373,
+      55.9505873
+     ],
+     [
+      -3.19084216,
+      55.95057827
+     ],
+     [
+      -3.19079129,
+      55.95057004
+     ],
+     [
+      -3.19073204,
+      55.95056307
+     ],
+     [
+      -3.19067732,
+      55.9505588
+     ],
+     [
+      -3.19062792,
+      55.95055663
+     ],
+     [
+      -3.19058419,
+      55.95055601
+     ],
+     [
+      -3.19054,
+      55.95055654
+     ],
+     [
+      -3.19048892,
+      55.95055847
+     ],
+     [
+      -3.19039229,
+      55.95056541
+     ],
+     [
+      -3.19015485,
+      55.95058894
+     ],
+     [
+      -3.19000634,
+      55.95060027
+     ],
+     [
+      -3.18994142,
+      55.95060368
+     ],
+     [
+      -3.18988282,
+      55.95060544
+     ],
+     [
+      -3.18981111,
+      55.95060606
+     ],
+     [
+      -3.1897329,
+      55.9506054
+     ],
+     [
+      -3.18952447,
+      55.95060129
+     ],
+     [
+      -3.1894334,
+      55.95059815
+     ],
+     [
+      -3.18936857,
+      55.95059433
+     ],
+     [
+      -3.18921346,
+      55.95058294
+     ],
+     [
+      -3.18905154,
+      55.95057281
+     ],
+     [
+      -3.18891679,
+      55.95056216
+     ],
+     [
+      -3.18877463,
+      55.95054899
+     ],
+     [
+      -3.18868902,
+      55.95053879
+     ],
+     [
+      -3.18862477,
+      55.95052819
+     ],
+     [
+      -3.18857809,
+      55.95051773
+     ],
+     [
+      -3.18853722,
+      55.95050601
+     ],
+     [
+      -3.18849776,
+      55.95049179
+     ],
+     [
+      -3.18846497,
+      55.95047733
+     ],
+     [
+      -3.18843,
+      55.95045853
+     ],
+     [
+      -3.18840201,
+      55.95044011
+     ],
+     [
+      -3.18837671,
+      55.95041982
+     ],
+     [
+      -3.18835454,
+      55.95039779
+     ],
+     [
+      -3.18833379,
+      55.950371
+     ],
+     [
+      -3.18831562,
+      55.95033973
+     ],
+     [
+      -3.1882814,
+      55.95026538
+     ],
+     [
+      -3.18825881,
+      55.95021205
+     ],
+     [
+      -3.18825172,
+      55.95019147
+     ],
+     [
+      -3.18824804,
+      55.95017539
+     ],
+     [
+      -3.18824587,
+      55.9501343
+     ],
+     [
+      -3.18824137,
+      55.95010378
+     ],
+     [
+      -3.18824328,
+      55.95009548
+     ],
+     [
+      -3.18824682,
+      55.95009026
+     ],
+     [
+      -3.18825239,
+      55.9500855
+     ],
+     [
+      -3.18826391,
+      55.95007917
+     ],
+     [
+      -3.18827846,
+      55.95007364
+     ],
+     [
+      -3.18829524,
+      55.95006871
+     ],
+     [
+      -3.18834364,
+      55.95005775
+     ],
+     [
+      -3.18839368,
+      55.95004935
+     ],
+     [
+      -3.18851417,
+      55.9500328
+     ],
+     [
+      -3.18872679,
+      55.94999697
+     ],
+     [
+      -3.18897287,
+      55.94996026
+     ],
+     [
+      -3.18906236,
+      55.94994986
+     ],
+     [
+      -3.18924296,
+      55.94993399
+     ],
+     [
+      -3.18936514,
+      55.94992193
+     ],
+     [
+      -3.19003775,
+      55.94984711
+     ],
+     [
+      -3.19034029,
+      55.94981761
+     ],
+     [
+      -3.19046238,
+      55.94980493
+     ],
+     [
+      -3.19071212,
+      55.94977641
+     ],
+     [
+      -3.19078214,
+      55.9497673
+     ],
+     [
+      -3.19083899,
+      55.94975884
+     ],
+     [
+      -3.19093874,
+      55.94974127
+     ],
+     [
+      -3.19117343,
+      55.94969565
+     ],
+     [
+      -3.191236,
+      55.94968505
+     ],
+     [
+      -3.19139965,
+      55.94965933
+     ],
+     [
+      -3.19149858,
+      55.94964034
+     ],
+     [
+      -3.19158913,
+      55.94961927
+     ],
+     [
+      -3.19178473,
+      55.94956825
+     ],
+     [
+      -3.19191295,
+      55.94953177
+     ],
+     [
+      -3.19206055,
+      55.94949753
+     ]
+    ]
+   },
+   "properties": {
+    "name": "A    Waverley to St Giles",
+    "first_frame": 101,
+    "last_frame": 10181,
+    "route": "A",
+    "length_m": 660.994
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -3.19104273,
+      55.95062971
+     ],
+     [
+      -3.19102037,
+      55.95059443
+     ],
+     [
+      -3.19098693,
+      55.95054741
+     ],
+     [
+      -3.19095899,
+      55.9504909
+     ],
+     [
+      -3.19086838,
+      55.95028623
+     ],
+     [
+      -3.1908258,
+      55.95016743
+     ],
+     [
+      -3.19078219,
+      55.95007362
+     ],
+     [
+      -3.1907761,
+      55.95005484
+     ],
+     [
+      -3.19076544,
+      55.95001199
+     ],
+     [
+      -3.19075339,
+      55.94998645
+     ],
+     [
+      -3.19074736,
+      55.94997792
+     ],
+     [
+      -3.19074105,
+      55.94997246
+     ],
+     [
+      -3.19073543,
+      55.94996971
+     ],
+     [
+      -3.19072537,
+      55.94996751
+     ],
+     [
+      -3.19071493,
+      55.94996691
+     ],
+     [
+      -3.19070122,
+      55.9499675
+     ],
+     [
+      -3.19065705,
+      55.94997385
+     ],
+     [
+      -3.19064166,
+      55.94997495
+     ],
+     [
+      -3.19062757,
+      55.94997364
+     ],
+     [
+      -3.19061663,
+      55.94996865
+     ],
+     [
+      -3.19060339,
+      55.94995437
+     ],
+     [
+      -3.19059231,
+      55.94993595
+     ],
+     [
+      -3.19057885,
+      55.94990639
+     ],
+     [
+      -3.19055409,
+      55.94985866
+     ],
+     [
+      -3.19054923,
+      55.94984371
+     ],
+     [
+      -3.1905483,
+      55.94983179
+     ],
+     [
+      -3.19055018,
+      55.94982299
+     ],
+     [
+      -3.19055493,
+      55.94981458
+     ],
+     [
+      -3.19056271,
+      55.9498068
+     ],
+     [
+      -3.1905731,
+      55.94979963
+     ],
+     [
+      -3.19058578,
+      55.94979303
+     ],
+     [
+      -3.19060577,
+      55.94978511
+     ],
+     [
+      -3.19062266,
+      55.94977992
+     ],
+     [
+      -3.19064729,
+      55.94977414
+     ],
+     [
+      -3.1906953,
+      55.94976695
+     ],
+     [
+      -3.19079352,
+      55.94975773
+     ],
+     [
+      -3.19085504,
+      55.94975076
+     ],
+     [
+      -3.19104531,
+      55.9497246
+     ],
+     [
+      -3.19109668,
+      55.94971978
+     ],
+     [
+      -3.19112993,
+      55.94971909
+     ],
+     [
+      -3.19115809,
+      55.94972192
+     ],
+     [
+      -3.19117268,
+      55.94972533
+     ],
+     [
+      -3.19118556,
+      55.94972983
+     ],
+     [
+      -3.19119666,
+      55.94973522
+     ],
+     [
+      -3.19120582,
+      55.94974146
+     ],
+     [
+      -3.19121308,
+      55.94974867
+     ],
+     [
+      -3.19121901,
+      55.94975707
+     ],
+     [
+      -3.19140335,
+      55.95009598
+     ],
+     [
+      -3.19147387,
+      55.95021654
+     ],
+     [
+      -3.19150447,
+      55.95027166
+     ],
+     [
+      -3.19156988,
+      55.95039923
+     ],
+     [
+      -3.19160533,
+      55.95047682
+     ],
+     [
+      -3.1916292,
+      55.95051739
+     ],
+     [
+      -3.19163441,
+      55.95053318
+     ],
+     [
+      -3.19163387,
+      55.95054389
+     ],
+     [
+      -3.19162972,
+      55.95055226
+     ],
+     [
+      -3.19162251,
+      55.95055764
+     ],
+     [
+      -3.19161115,
+      55.9505614
+     ],
+     [
+      -3.1915298,
+      55.95057254
+     ],
+     [
+      -3.19142993,
+      55.95059136
+     ],
+     [
+      -3.19123867,
+      55.95062356
+     ],
+     [
+      -3.19116172,
+      55.95063223
+     ],
+     [
+      -3.19113906,
+      55.95063871
+     ],
+     [
+      -3.19112931,
+      55.95064334
+     ],
+     [
+      -3.1911214,
+      55.95064895
+     ],
+     [
+      -3.19111686,
+      55.9506556
+     ],
+     [
+      -3.19111656,
+      55.95065917
+     ],
+     [
+      -3.1911195,
+      55.95066609
+     ],
+     [
+      -3.19112528,
+      55.95067245
+     ],
+     [
+      -3.19114876,
+      55.95068937
+     ],
+     [
+      -3.19120868,
+      55.95072484
+     ],
+     [
+      -3.19123566,
+      55.95074365
+     ],
+     [
+      -3.19126127,
+      55.9507677
+     ],
+     [
+      -3.19129413,
+      55.95080689
+     ]
+    ]
+   },
+   "properties": {
+    "name": "B    The two closes",
+    "first_frame": 10201,
+    "last_frame": 15265,
+    "route": "B",
+    "length_m": 302.286
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -3.18929572,
+      55.95117602
+     ],
+     [
+      -3.18919786,
+      55.95119521
+     ],
+     [
+      -3.18912976,
+      55.95120701
+     ],
+     [
+      -3.18905945,
+      55.95121669
+     ],
+     [
+      -3.18900669,
+      55.95122138
+     ],
+     [
+      -3.18898924,
+      55.95122128
+     ],
+     [
+      -3.18897694,
+      55.95122015
+     ],
+     [
+      -3.18896548,
+      55.95121796
+     ],
+     [
+      -3.18895509,
+      55.9512147
+     ],
+     [
+      -3.18894586,
+      55.95121064
+     ],
+     [
+      -3.18893528,
+      55.95120432
+     ],
+     [
+      -3.18892659,
+      55.95119726
+     ],
+     [
+      -3.18891975,
+      55.95118962
+     ],
+     [
+      -3.1889133,
+      55.95117919
+     ],
+     [
+      -3.18883007,
+      55.95101715
+     ],
+     [
+      -3.1887588,
+      55.95086343
+     ],
+     [
+      -3.1887161,
+      55.95075785
+     ],
+     [
+      -3.18867784,
+      55.9506721
+     ],
+     [
+      -3.18866827,
+      55.95064261
+     ],
+     [
+      -3.18865959,
+      55.95059904
+     ],
+     [
+      -3.18865558,
+      55.95058944
+     ],
+     [
+      -3.18864219,
+      55.95056799
+     ],
+     [
+      -3.18863925,
+      55.95055591
+     ],
+     [
+      -3.18864209,
+      55.95054723
+     ],
+     [
+      -3.18865159,
+      55.95053719
+     ],
+     [
+      -3.18866287,
+      55.9505318
+     ],
+     [
+      -3.18867741,
+      55.95052993
+     ],
+     [
+      -3.18868767,
+      55.95053051
+     ],
+     [
+      -3.18870307,
+      55.95053305
+     ],
+     [
+      -3.18875028,
+      55.95054514
+     ],
+     [
+      -3.18877802,
+      55.95055094
+     ],
+     [
+      -3.18880663,
+      55.95055518
+     ],
+     [
+      -3.18885,
+      55.95055959
+     ]
+    ]
+   },
+   "properties": {
+    "name": "C    The station stair",
+    "first_frame": 15401,
+    "last_frame": 17633,
+    "route": "C",
+    "length_m": 116.304
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -3.19206055,
+      55.94949753
+     ],
+     [
+      -3.1921324,
+      55.94948785
+     ],
+     [
+      -3.19221294,
+      55.9494801
+     ],
+     [
+      -3.19226881,
+      55.94947316
+     ],
+     [
+      -3.19257266,
+      55.94942637
+     ],
+     [
+      -3.19260039,
+      55.9494204
+     ],
+     [
+      -3.1926157,
+      55.94941488
+     ],
+     [
+      -3.19262681,
+      55.94940738
+     ],
+     [
+      -3.19263341,
+      55.94939574
+     ],
+     [
+      -3.19263474,
+      55.94938584
+     ],
+     [
+      -3.1926338,
+      55.94937319
+     ],
+     [
+      -3.19262496,
+      55.94933507
+     ],
+     [
+      -3.19260647,
+      55.94928383
+     ],
+     [
+      -3.19258455,
+      55.94923607
+     ],
+     [
+      -3.19255257,
+      55.9491802
+     ],
+     [
+      -3.19248115,
+      55.94906986
+     ],
+     [
+      -3.19245275,
+      55.94902307
+     ],
+     [
+      -3.19242667,
+      55.94897586
+     ],
+     [
+      -3.19237259,
+      55.94887206
+     ],
+     [
+      -3.19232371,
+      55.94879111
+     ],
+     [
+      -3.19228892,
+      55.94872519
+     ],
+     [
+      -3.19228479,
+      55.94870913
+     ],
+     [
+      -3.19228797,
+      55.94869279
+     ],
+     [
+      -3.19229702,
+      55.94867868
+     ],
+     [
+      -3.19230408,
+      55.9486718
+     ],
+     [
+      -3.1923131,
+      55.94866532
+     ],
+     [
+      -3.19232418,
+      55.94865962
+     ],
+     [
+      -3.19234169,
+      55.94865359
+     ],
+     [
+      -3.1923613,
+      55.94864919
+     ],
+     [
+      -3.19238744,
+      55.94864522
+     ],
+     [
+      -3.19245737,
+      55.94863691
+     ],
+     [
+      -3.19248993,
+      55.94863396
+     ],
+     [
+      -3.19252284,
+      55.94863264
+     ],
+     [
+      -3.19256133,
+      55.94863354
+     ],
+     [
+      -3.19260484,
+      55.94863731
+     ],
+     [
+      -3.19265271,
+      55.94864444
+     ],
+     [
+      -3.19269939,
+      55.94865374
+     ],
+     [
+      -3.19281185,
+      55.94867892
+     ],
+     [
+      -3.19288977,
+      55.94869423
+     ],
+     [
+      -3.1930365,
+      55.94872059
+     ],
+     [
+      -3.19308954,
+      55.94872877
+     ],
+     [
+      -3.19313246,
+      55.94873421
+     ],
+     [
+      -3.19319777,
+      55.94873942
+     ],
+     [
+      -3.19325821,
+      55.94874015
+     ],
+     [
+      -3.19332944,
+      55.9487369
+     ],
+     [
+      -3.19341639,
+      55.94872931
+     ],
+     [
+      -3.19349714,
+      55.94871983
+     ],
+     [
+      -3.19356583,
+      55.94870873
+     ],
+     [
+      -3.19362741,
+      55.94869541
+     ],
+     [
+      -3.19370715,
+      55.94867453
+     ],
+     [
+      -3.19380541,
+      55.94864681
+     ],
+     [
+      -3.19387793,
+      55.94862476
+     ],
+     [
+      -3.19408945,
+      55.9485528
+     ],
+     [
+      -3.19419416,
+      55.94851887
+     ],
+     [
+      -3.19427159,
+      55.94849546
+     ],
+     [
+      -3.19438113,
+      55.94846424
+     ],
+     [
+      -3.19442301,
+      55.94845104
+     ],
+     [
+      -3.19445018,
+      55.94844105
+     ],
+     [
+      -3.19447163,
+      55.94843156
+     ],
+     [
+      -3.19449087,
+      55.94842095
+     ],
+     [
+      -3.19450738,
+      55.94840902
+     ],
+     [
+      -3.19452111,
+      55.94839579
+     ],
+     [
+      -3.19453373,
+      55.94837883
+     ],
+     [
+      -3.19454149,
+      55.94836316
+     ],
+     [
+      -3.19454621,
+      55.94834664
+     ],
+     [
+      -3.19454829,
+      55.94832645
+     ],
+     [
+      -3.19454731,
+      55.9483024
+     ],
+     [
+      -3.1945388,
+      55.94822581
+     ],
+     [
+      -3.19453415,
+      55.9481583
+     ],
+     [
+      -3.19453115,
+      55.94813995
+     ],
+     [
+      -3.19452604,
+      55.94812171
+     ],
+     [
+      -3.19451416,
+      55.94809482
+     ],
+     [
+      -3.1944973,
+      55.94806884
+     ],
+     [
+      -3.19447691,
+      55.94804585
+     ],
+     [
+      -3.19444407,
+      55.94801798
+     ],
+     [
+      -3.1944332,
+      55.94800737
+     ],
+     [
+      -3.19442484,
+      55.94799565
+     ],
+     [
+      -3.19442209,
+      55.9479863
+     ],
+     [
+      -3.1944242,
+      55.94797753
+     ],
+     [
+      -3.19443099,
+      55.94796946
+     ],
+     [
+      -3.19446797,
+      55.9479428
+     ],
+     [
+      -3.19448367,
+      55.94793325
+     ],
+     [
+      -3.19449661,
+      55.94792685
+     ],
+     [
+      -3.19453399,
+      55.9479129
+     ]
+    ]
+   },
+   "properties": {
+    "name": "E    St Giles to the West Bow",
+    "first_frame": 20701,
+    "last_frame": 27205,
+    "route": "E",
+    "length_m": 333.443
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -3.19453399,
+      55.9479129
+     ],
+     [
+      -3.19454314,
+      55.94793241
+     ],
+     [
+      -3.19454847,
+      55.94794776
+     ],
+     [
+      -3.19455086,
+      55.94796149
+     ],
+     [
+      -3.19455012,
+      55.94797589
+     ],
+     [
+      -3.1945466,
+      55.94798757
+     ],
+     [
+      -3.19454076,
+      55.94799917
+     ],
+     [
+      -3.19451487,
+      55.9480341
+     ],
+     [
+      -3.19450701,
+      55.94804674
+     ],
+     [
+      -3.19450231,
+      55.94806011
+     ],
+     [
+      -3.19450085,
+      55.94807389
+     ],
+     [
+      -3.19450311,
+      55.94809833
+     ],
+     [
+      -3.19451854,
+      55.94818197
+     ],
+     [
+      -3.19452271,
+      55.94822037
+     ],
+     [
+      -3.1945237,
+      55.94825535
+     ],
+     [
+      -3.19452092,
+      55.9483174
+     ],
+     [
+      -3.19452117,
+      55.9483622
+     ],
+     [
+      -3.19451862,
+      55.94837703
+     ],
+     [
+      -3.19451289,
+      55.94839136
+     ],
+     [
+      -3.19450413,
+      55.94840508
+     ],
+     [
+      -3.19449013,
+      55.9484206
+     ],
+     [
+      -3.19446948,
+      55.94843722
+     ],
+     [
+      -3.19444054,
+      55.94845437
+     ],
+     [
+      -3.19440629,
+      55.94846983
+     ],
+     [
+      -3.19436751,
+      55.9484837
+     ],
+     [
+      -3.19431388,
+      55.94849938
+     ],
+     [
+      -3.19404787,
+      55.94856995
+     ],
+     [
+      -3.19387649,
+      55.94862115
+     ],
+     [
+      -3.1937889,
+      55.94864562
+     ],
+     [
+      -3.19375644,
+      55.94865578
+     ],
+     [
+      -3.19372853,
+      55.94866667
+     ],
+     [
+      -3.19371202,
+      55.94867576
+     ],
+     [
+      -3.19370013,
+      55.94868638
+     ],
+     [
+      -3.19369601,
+      55.94869339
+     ],
+     [
+      -3.19369505,
+      55.94869821
+     ],
+     [
+      -3.19369818,
+      55.94870748
+     ],
+     [
+      -3.19372282,
+      55.94874655
+     ],
+     [
+      -3.19374933,
+      55.94878461
+     ],
+     [
+      -3.19375392,
+      55.94878557
+     ],
+     [
+      -3.19375928,
+      55.9487851
+     ],
+     [
+      -3.19378934,
+      55.94877941
+     ],
+     [
+      -3.193818,
+      55.9487718
+     ],
+     [
+      -3.19382537,
+      55.94877095
+     ],
+     [
+      -3.19383288,
+      55.94877121
+     ],
+     [
+      -3.19383735,
+      55.94877233
+     ],
+     [
+      -3.19383989,
+      55.94877464
+     ],
+     [
+      -3.19384153,
+      55.94878558
+     ],
+     [
+      -3.19384826,
+      55.94879727
+     ],
+     [
+      -3.19385145,
+      55.94880042
+     ],
+     [
+      -3.19385707,
+      55.94880157
+     ],
+     [
+      -3.19386257,
+      55.94880006
+     ],
+     [
+      -3.19386891,
+      55.94879641
+     ],
+     [
+      -3.19387331,
+      55.94879201
+     ],
+     [
+      -3.19387476,
+      55.94878872
+     ],
+     [
+      -3.19387458,
+      55.94878348
+     ],
+     [
+      -3.19386776,
+      55.94876181
+     ],
+     [
+      -3.19385829,
+      55.94874202
+     ],
+     [
+      -3.19385664,
+      55.94873581
+     ],
+     [
+      -3.19385751,
+      55.94872978
+     ],
+     [
+      -3.19386072,
+      55.94872414
+     ],
+     [
+      -3.19386606,
+      55.94871909
+     ],
+     [
+      -3.19387345,
+      55.94871472
+     ],
+     [
+      -3.193886,
+      55.94870973
+     ],
+     [
+      -3.19393445,
+      55.94869464
+     ],
+     [
+      -3.19400024,
+      55.94867109
+     ],
+     [
+      -3.19404022,
+      55.94865782
+     ],
+     [
+      -3.19409186,
+      55.94864254
+     ],
+     [
+      -3.19421265,
+      55.94861057
+     ],
+     [
+      -3.19426498,
+      55.94859293
+     ],
+     [
+      -3.19427631,
+      55.94858844
+     ],
+     [
+      -3.1942793,
+      55.94858629
+     ],
+     [
+      -3.19427335,
+      55.9485858
+     ],
+     [
+      -3.19426022,
+      55.94858727
+     ],
+     [
+      -3.19423384,
+      55.94859299
+     ],
+     [
+      -3.19422091,
+      55.94859753
+     ],
+     [
+      -3.19418428,
+      55.94861328
+     ],
+     [
+      -3.19415652,
+      55.94862283
+     ],
+     [
+      -3.19401833,
+      55.94866131
+     ],
+     [
+      -3.19395601,
+      55.94868102
+     ],
+     [
+      -3.19391274,
+      55.94869763
+     ],
+     [
+      -3.19386434,
+      55.94871954
+     ],
+     [
+      -3.19385456,
+      55.94872705
+     ],
+     [
+      -3.19385283,
+      55.94873126
+     ],
+     [
+      -3.19385359,
+      55.94873561
+     ],
+     [
+      -3.19386653,
+      55.94875602
+     ],
+     [
+      -3.19387548,
+      55.94878779
+     ],
+     [
+      -3.19388714,
+      55.9488153
+     ],
+     [
+      -3.19389424,
+      55.94882717
+     ],
+     [
+      -3.19390439,
+      55.94883875
+     ],
+     [
+      -3.19391718,
+      55.94884944
+     ],
+     [
+      -3.19393159,
+      55.94885947
+     ],
+     [
+      -3.19405494,
+      55.94894057
+     ],
+     [
+      -3.19409822,
+      55.94896652
+     ],
+     [
+      -3.19412808,
+      55.94898171
+     ],
+     [
+      -3.19415548,
+      55.94899347
+     ],
+     [
+      -3.19418934,
+      55.94900565
+     ],
+     [
+      -3.19422476,
+      55.94901635
+     ],
+     [
+      -3.19427183,
+      55.94902817
+     ],
+     [
+      -3.19431538,
+      55.94903691
+     ],
+     [
+      -3.19435459,
+      55.94904299
+     ],
+     [
+      -3.19440582,
+      55.94904821
+     ],
+     [
+      -3.1944214,
+      55.94905072
+     ],
+     [
+      -3.19443383,
+      55.94905507
+     ],
+     [
+      -3.19444481,
+      55.94906267
+     ]
+    ]
+   },
+   "properties": {
+    "name": "F    The well to the Lawnmarket",
+    "first_frame": 27301,
+    "last_frame": 32485,
+    "route": "F",
+    "length_m": 266.764
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -3.19444481,
+      55.94906267
+     ],
+     [
+      -3.19441992,
+      55.94907467
+     ],
+     [
+      -3.19437947,
+      55.94908641
+     ],
+     [
+      -3.19436431,
+      55.94909208
+     ],
+     [
+      -3.19431257,
+      55.94911886
+     ],
+     [
+      -3.19427972,
+      55.94913316
+     ],
+     [
+      -3.19422173,
+      55.94915387
+     ],
+     [
+      -3.19416682,
+      55.94917101
+     ],
+     [
+      -3.194122,
+      55.94918257
+     ],
+     [
+      -3.19408011,
+      55.94919089
+     ],
+     [
+      -3.19404317,
+      55.94919634
+     ],
+     [
+      -3.1939499,
+      55.94920789
+     ],
+     [
+      -3.19390107,
+      55.94921599
+     ],
+     [
+      -3.19378941,
+      55.94924212
+     ],
+     [
+      -3.19368844,
+      55.94926402
+     ],
+     [
+      -3.19364285,
+      55.94927653
+     ],
+     [
+      -3.19359574,
+      55.94929254
+     ],
+     [
+      -3.19355325,
+      55.9493094
+     ],
+     [
+      -3.19352513,
+      55.94932389
+     ],
+     [
+      -3.19350901,
+      55.94933551
+     ],
+     [
+      -3.19349924,
+      55.9493457
+     ],
+     [
+      -3.19349391,
+      55.94935672
+     ],
+     [
+      -3.19349413,
+      55.94936755
+     ],
+     [
+      -3.19351164,
+      55.94940574
+     ],
+     [
+      -3.19357543,
+      55.94951752
+     ],
+     [
+      -3.19357951,
+      55.94952901
+     ],
+     [
+      -3.19358121,
+      55.94954047
+     ],
+     [
+      -3.1935804,
+      55.94955181
+     ],
+     [
+      -3.19357806,
+      55.94956007
+     ],
+     [
+      -3.19356698,
+      55.94957986
+     ],
+     [
+      -3.19354619,
+      55.94960587
+     ],
+     [
+      -3.19353041,
+      55.94961981
+     ],
+     [
+      -3.19350114,
+      55.94963896
+     ],
+     [
+      -3.19349418,
+      55.94964647
+     ],
+     [
+      -3.19349266,
+      55.94965464
+     ],
+     [
+      -3.19350016,
+      55.94967637
+     ],
+     [
+      -3.19350064,
+      55.94968431
+     ],
+     [
+      -3.19349623,
+      55.94969419
+     ],
+     [
+      -3.19348864,
+      55.94970183
+     ],
+     [
+      -3.19348058,
+      55.94970712
+     ],
+     [
+      -3.19347068,
+      55.94971166
+     ],
+     [
+      -3.19345938,
+      55.94971514
+     ],
+     [
+      -3.19344717,
+      55.94971752
+     ],
+     [
+      -3.19343443,
+      55.94971889
+     ],
+     [
+      -3.19341713,
+      55.94971937
+     ],
+     [
+      -3.19339986,
+      55.94971852
+     ],
+     [
+      -3.19338295,
+      55.94971655
+     ],
+     [
+      -3.19330972,
+      55.94970291
+     ],
+     [
+      -3.19328931,
+      55.9496977
+     ],
+     [
+      -3.19327745,
+      55.949693
+     ],
+     [
+      -3.19326731,
+      55.94968739
+     ],
+     [
+      -3.19325885,
+      55.94968112
+     ],
+     [
+      -3.19325052,
+      55.94967258
+     ],
+     [
+      -3.19324205,
+      55.94965912
+     ],
+     [
+      -3.19322277,
+      55.94961673
+     ],
+     [
+      -3.19319173,
+      55.94953007
+     ],
+     [
+      -3.19317731,
+      55.94948462
+     ],
+     [
+      -3.19316375,
+      55.94944928
+     ],
+     [
+      -3.19316208,
+      55.94943587
+     ],
+     [
+      -3.19316669,
+      55.94941959
+     ],
+     [
+      -3.19317564,
+      55.94940333
+     ],
+     [
+      -3.19318876,
+      55.94938974
+     ],
+     [
+      -3.19320005,
+      55.94938245
+     ],
+     [
+      -3.19321328,
+      55.94937599
+     ],
+     [
+      -3.19329263,
+      55.94934586
+     ],
+     [
+      -3.19334565,
+      55.94932189
+     ],
+     [
+      -3.19335606,
+      55.94931556
+     ],
+     [
+      -3.19336368,
+      55.9493087
+     ],
+     [
+      -3.19336758,
+      55.94930118
+     ],
+     [
+      -3.19336811,
+      55.94929341
+     ],
+     [
+      -3.19336246,
+      55.94927566
+     ],
+     [
+      -3.19329795,
+      55.94914158
+     ],
+     [
+      -3.19328528,
+      55.94911191
+     ],
+     [
+      -3.19327893,
+      55.94910331
+     ],
+     [
+      -3.19326244,
+      55.94908913
+     ],
+     [
+      -3.19325705,
+      55.9490815
+     ],
+     [
+      -3.19325473,
+      55.94907285
+     ],
+     [
+      -3.19325393,
+      55.9490543
+     ],
+     [
+      -3.19324913,
+      55.94904209
+     ],
+     [
+      -3.19322634,
+      55.94900763
+     ],
+     [
+      -3.19320132,
+      55.94896166
+     ],
+     [
+      -3.1931422,
+      55.94885992
+     ],
+     [
+      -3.19312039,
+      55.94882274
+     ],
+     [
+      -3.19311391,
+      55.94881458
+     ],
+     [
+      -3.19310091,
+      55.94880696
+     ],
+     [
+      -3.19308341,
+      55.94880268
+     ],
+     [
+      -3.19302184,
+      55.94879938
+     ],
+     [
+      -3.19297754,
+      55.94879495
+     ],
+     [
+      -3.19290061,
+      55.94878407
+     ],
+     [
+      -3.19282153,
+      55.94877108
+     ],
+     [
+      -3.19277921,
+      55.94876322
+     ],
+     [
+      -3.19273756,
+      55.94875431
+     ],
+     [
+      -3.19265194,
+      55.94873218
+     ],
+     [
+      -3.19263522,
+      55.94872898
+     ],
+     [
+      -3.1926185,
+      55.94872701
+     ],
+     [
+      -3.19259644,
+      55.9487268
+     ],
+     [
+      -3.19257029,
+      55.94872966
+     ],
+     [
+      -3.19246814,
+      55.94875074
+     ],
+     [
+      -3.19244234,
+      55.94875473
+     ],
+     [
+      -3.19240351,
+      55.94875917
+     ]
+    ]
+   },
+   "properties": {
+    "name": "G    The writers and Fisher’s Close",
+    "first_frame": 32601,
+    "last_frame": 38049,
+    "route": "G",
+    "length_m": 279.425
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -3.19329022,
+      55.94967151
+     ],
+     [
+      -3.19338518,
+      55.94966191
+     ],
+     [
+      -3.19350133,
+      55.94964763
+     ],
+     [
+      -3.19353928,
+      55.9496446
+     ],
+     [
+      -3.1935644,
+      55.9496448
+     ],
+     [
+      -3.19358719,
+      55.94964776
+     ],
+     [
+      -3.19360714,
+      55.94965362
+     ],
+     [
+      -3.19362429,
+      55.94966132
+     ],
+     [
+      -3.19363926,
+      55.94967011
+     ],
+     [
+      -3.19365529,
+      55.94968197
+     ],
+     [
+      -3.19366748,
+      55.94969329
+     ],
+     [
+      -3.19367831,
+      55.94970578
+     ],
+     [
+      -3.19369484,
+      55.94973162
+     ],
+     [
+      -3.19371735,
+      55.94977985
+     ],
+     [
+      -3.19372058,
+      55.9497817
+     ],
+     [
+      -3.19372806,
+      55.94978206
+     ],
+     [
+      -3.19376437,
+      55.94977693
+     ],
+     [
+      -3.19377178,
+      55.94977758
+     ],
+     [
+      -3.19377497,
+      55.94977969
+     ],
+     [
+      -3.19378348,
+      55.9497997
+     ],
+     [
+      -3.19379904,
+      55.94983024
+     ],
+     [
+      -3.19382067,
+      55.94986639
+     ],
+     [
+      -3.19385072,
+      55.94992246
+     ],
+     [
+      -3.19385195,
+      55.94992981
+     ],
+     [
+      -3.1938502,
+      55.94993706
+     ],
+     [
+      -3.19384526,
+      55.9499439
+     ],
+     [
+      -3.19383492,
+      55.94995214
+     ],
+     [
+      -3.19382496,
+      55.94995755
+     ],
+     [
+      -3.19381336,
+      55.94996219
+     ],
+     [
+      -3.19378596,
+      55.94996919
+     ],
+     [
+      -3.19371069,
+      55.94998015
+     ],
+     [
+      -3.19360734,
+      55.94999655
+     ],
+     [
+      -3.19352453,
+      55.95000682
+     ],
+     [
+      -3.19325217,
+      55.95003536
+     ],
+     [
+      -3.19316281,
+      55.95004312
+     ],
+     [
+      -3.1931027,
+      55.95004556
+     ],
+     [
+      -3.19307713,
+      55.95004501
+     ],
+     [
+      -3.19305273,
+      55.95004317
+     ],
+     [
+      -3.19302957,
+      55.95003997
+     ],
+     [
+      -3.1930078,
+      55.95003541
+     ],
+     [
+      -3.19298739,
+      55.95002936
+     ],
+     [
+      -3.19296439,
+      55.95002014
+     ],
+     [
+      -3.19294632,
+      55.95001097
+     ],
+     [
+      -3.19292611,
+      55.94999847
+     ],
+     [
+      -3.19290782,
+      55.9499844
+     ],
+     [
+      -3.19289433,
+      55.94997156
+     ],
+     [
+      -3.19288276,
+      55.94995784
+     ],
+     [
+      -3.19287152,
+      55.94994048
+     ],
+     [
+      -3.1928598,
+      55.94991632
+     ],
+     [
+      -3.19283451,
+      55.94985457
+     ],
+     [
+      -3.19281729,
+      55.94980479
+     ],
+     [
+      -3.19281064,
+      55.94977013
+     ],
+     [
+      -3.19280221,
+      55.94967833
+     ],
+     [
+      -3.19279638,
+      55.94965319
+     ],
+     [
+      -3.19278788,
+      55.94962829
+     ],
+     [
+      -3.19275943,
+      55.94956696
+     ],
+     [
+      -3.19272692,
+      55.94950908
+     ],
+     [
+      -3.19270812,
+      55.94948292
+     ],
+     [
+      -3.19269829,
+      55.94947346
+     ],
+     [
+      -3.19268624,
+      55.94946505
+     ],
+     [
+      -3.19267561,
+      55.94945966
+     ],
+     [
+      -3.19265983,
+      55.94945375
+     ],
+     [
+      -3.19262947,
+      55.94944659
+     ],
+     [
+      -3.19259732,
+      55.94944304
+     ],
+     [
+      -3.19255902,
+      55.949443
+     ],
+     [
+      -3.19252817,
+      55.94944529
+     ],
+     [
+      -3.19241744,
+      55.94945662
+     ],
+     [
+      -3.19221617,
+      55.94947453
+     ],
+     [
+      -3.19214997,
+      55.94948305
+     ],
+     [
+      -3.19206055,
+      55.94949753
+     ]
+    ]
+   },
+   "properties": {
+    "name": "H    North Bank Street to St Giles",
+    "first_frame": 38101,
+    "last_frame": 42421,
+    "route": "H",
+    "length_m": 224.031
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -3.19444481,
+      55.94906267
+     ],
+     [
+      -3.19452972,
+      55.94906143
+     ],
+     [
+      -3.19455879,
+      55.94905966
+     ],
+     [
+      -3.19472068,
+      55.9490351
+     ],
+     [
+      -3.19477093,
+      55.94902421
+     ],
+     [
+      -3.19489246,
+      55.94899154
+     ],
+     [
+      -3.19496753,
+      55.94897472
+     ],
+     [
+      -3.19505968,
+      55.94895774
+     ],
+     [
+      -3.1952464,
+      55.94892821
+     ],
+     [
+      -3.195292,
+      55.94891895
+     ],
+     [
+      -3.19536991,
+      55.94890028
+     ],
+     [
+      -3.19541299,
+      55.94889305
+     ],
+     [
+      -3.1954411,
+      55.94889069
+     ],
+     [
+      -3.19546372,
+      55.94889033
+     ],
+     [
+      -3.19548542,
+      55.94889144
+     ],
+     [
+      -3.19553854,
+      55.94889609
+     ],
+     [
+      -3.19555755,
+      55.9488963
+     ],
+     [
+      -3.19558388,
+      55.94889513
+     ],
+     [
+      -3.19563213,
+      55.94889144
+     ],
+     [
+      -3.19567874,
+      55.94888658
+     ],
+     [
+      -3.19581413,
+      55.94886742
+     ],
+     [
+      -3.1958627,
+      55.94886222
+     ],
+     [
+      -3.19617739,
+      55.94884825
+     ],
+     [
+      -3.19644468,
+      55.94882975
+     ],
+     [
+      -3.19649786,
+      55.94882513
+     ],
+     [
+      -3.19654514,
+      55.94881925
+     ],
+     [
+      -3.19659178,
+      55.94881191
+     ],
+     [
+      -3.19677497,
+      55.94877613
+     ],
+     [
+      -3.19681629,
+      55.94876919
+     ],
+     [
+      -3.19686342,
+      55.94876269
+     ],
+     [
+      -3.19692162,
+      55.94875623
+     ],
+     [
+      -3.19699082,
+      55.9487499
+     ],
+     [
+      -3.19730056,
+      55.94872534
+     ],
+     [
+      -3.19735891,
+      55.94871935
+     ],
+     [
+      -3.19741145,
+      55.94871254
+     ],
+     [
+      -3.19746343,
+      55.94870449
+     ],
+     [
+      -3.19751481,
+      55.94869531
+     ],
+     [
+      -3.19767667,
+      55.9486617
+     ],
+     [
+      -3.19774822,
+      55.94864819
+     ],
+     [
+      -3.19783122,
+      55.94863496
+     ],
+     [
+      -3.19793094,
+      55.94862177
+     ],
+     [
+      -3.19806266,
+      55.9486057
+     ],
+     [
+      -3.19815266,
+      55.94859619
+     ],
+     [
+      -3.19831631,
+      55.94858144
+     ],
+     [
+      -3.19842066,
+      55.94857301
+     ],
+     [
+      -3.19850589,
+      55.94856486
+     ],
+     [
+      -3.19860996,
+      55.94855807
+     ],
+     [
+      -3.19868382,
+      55.94855018
+     ],
+     [
+      -3.19874734,
+      55.94854457
+     ]
+    ]
+   },
+   "properties": {
+    "name": "I    From the Hub to the Castle Gate",
+    "first_frame": 42501,
+    "last_frame": 48117,
+    "route": "I",
+    "length_m": 277.206
+   }
+  }
+ ]
+}

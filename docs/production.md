@@ -92,6 +92,17 @@ python tools/picture.py build/film build/sound/After-Rain.wav build/After-Rain.m
 
 短片按 `model/edit.py` 的剪辑表拍摄。`WV_BEGIN` 与 `WV_END` 选择起止帧。`picture.py` 合成立体声、两轨可选字幕及章节，再完整解码验帧。首批 23 站、东段成片和短片来自扩建前的场景。重新拍摄时使用的是当前模型和当前渲染器，画面可能不同。
 
+## 地图配准
+
+`tools/fieldmap.py` 从 `survey.json` 中读出各个相机的光心、局部朝向和俯仰角，从 `walks.json` 读取八条分段轨迹。用真实格网变换把光心与前方 20 米处各自投回地球坐标，计算真北方位。这里只处理水平坐标，高程字段保留工程内基准。平面折线允许 6 厘米的简化距离。反算误差仅衡量坐标运算的可逆性。
+
+先将 [OSTN15](https://cdn.proj.org/uk_os_OSTN15_NTv2_OSGBtoETRS.tif) 放入 `raw/`。在完成全景和中心透视渲染后运行下列命令。它会重写 [机位表](../survey/viewpoints.md) 与 [GeoJSON](../survey/walks.geojson)，也可以用 `--survey build/check` 指定单独的输出目录。生成表格和线路时省略 `--archive` 即可跳过 KMZ 与图片。
+
+```sh
+python tools/fieldmap.py build/panorama raw --archive build/Edinburgh.kmz
+```
+
+`doc.kml` 包含编号、工程帧、拍摄方向、局部坐标和模型高程。47 张图取自 `centre-*.jpg`，按站点视角裁到同一水平视场。点击描述中的地图、街景链接才会发起对应的外部请求。另见 [Google Maps 网址参数](https://developers.google.com/maps/documentation/urls/get-started)、[KML 元素](https://developers.google.com/kml/documentation/kmlreference) 和 [KMZ 相对路径](https://developers.google.com/kml/documentation/kmzarchives)。
 
 ## 测试取景面板
 

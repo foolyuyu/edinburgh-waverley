@@ -787,6 +787,13 @@ Selected exterior studies of Boswell’s Court, the former school, Cannonball Ho
 
 ## From the shops to the castle gate
 
+See the [camera index](../survey/viewpoints.md) for the positions and directions of the in-model views. The following records help distinguish adjoining properties where the terrace and street use different addresses. The survey's descriptions of historic fabric and former uses are useful even where a later photograph shows a different tenant.
+
+- [Historic Environment Scotland, LB29872](https://portal.historicenvironment.scot/designation/LB29872). The long, pale frontage at the upper bend of Victoria Street has three main levels over the shops and distinct irregularities at the entrance and the shared stair window. The shop colours and interiors in the model are interpretations.
+- [Historic Environment Scotland, LB29902](https://portal.historicenvironment.scot/designation/LB29902). At Upper Bow the steeper street changes how many floors are exposed. The arched arcade, framed shop fronts and red stone at the basement help distinguish the buildings above the stairs.
+- [Historic Environment Scotland, LB27592](https://portal.historicenvironment.scot/designation/LB27592). The return from Johnston Terrace to Upper Bow includes a close opening at the change in level and a steep roof with chimney stacks. See the view from either side of the upper walk.
+- [Historic Environment Scotland, LB29866](https://portal.historicenvironment.scot/designation/LB29866). The high block at the West Bow turn is a local check on stone colour, the changes of storey height across the slope and stepped gables. The inner fabric has changed over time.
+
 - [Historic Environment Scotland, LB47901](https://portal.historicenvironment.scot/designation/LB47901). The public walk above the Victoria Street shops, cast ironwork, drain, round arch and stair explain how the two streets meet. The exact treads and intermediate landings here are fitted to the available rise and run.
 - [Historic Environment Scotland, LB28263](https://portal.historicenvironment.scot/designation/LB28263). The five-bay advance on the Bank Street front, arched entry with grille, contrasting basement and copper dome were checked against this account of the two elevations. The orders, applied ornament and sculpture are simplified.
 

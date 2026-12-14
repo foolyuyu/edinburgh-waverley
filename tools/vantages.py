@@ -11,10 +11,10 @@ def forward(cam,u,v,lim=1800.):
     return ((cam.location-p).length,ob.get('district_path',ob.name)) if hit else (lim,'sky')
 errors=0
 for m in sorted(s.timeline_markers,key=lambda m:m.frame):
-    if not m.camera or m.frame>=100:continue
+    if not m.camera or not m.camera.name.split()[0].isdigit():continue
     cam=m.camera
     depth,part=forward(cam,0.,0.)
     dist=[forward(cam,u,v,15.)[0]for u in [-.38,-.17,0,.17,.38] for v in [-.24,0,.24]]
     if min(dist)<.653 or depth<1.68 or depth>1210:errors+=1
-    print('%d %.2f %.2f %2d %s %s'%(m.frame,depth,min(dist),sum(d<1.5 for d in dist),m.name[3:],part))
+    print('%d %.2f %.2f %2d %s %s'%(m.frame,depth,min(dist),sum(d<1.5 for d in dist),m.name.split(maxsplit=1)[-1],part))
 print('Check close shots:',errors)

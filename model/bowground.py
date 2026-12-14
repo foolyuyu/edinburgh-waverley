@@ -91,6 +91,10 @@ def surface():
             beam('Iron',gp(a,-v,.041),gp(a,v,.041),.026,.009)
     group(B+'/04  Lanes above the retaining wall')
     paving(deck,'Walk',terracez,.691,k='The upper pavement',side=True)
+    # A continuous bed beneath the four-metre-wide east link covers the
+    # hairline gap between the Delaunay paving and the bridge abutments.
+    paving(Polygon([(-139.,-214.939),(-136.,-215.25),(-126.547,-214.727),(-126.89,-210.735),(-137.814,-211.422)]),
+           'Walk',lambda x,y:terracez(x,y)-.029,.462,k='Eastern bedding',side=True)
     # Carry the stepped cut around both corners. No stair surface intersects the pavement above.
     stairs()
     lining()
@@ -169,7 +173,7 @@ def lining():
         t=smoothstep((y+191.481)/5.565)
         h=lerp(a,uz(x,y)+.026,t)
         return lerp(h,uz(x,y)+.026,smoothstep((x+210.375)/1.173)*smoothstep((y+188.74)/1.339))
-    filler=mouth.difference(deck).difference(opening).difference(road.buffer(.127))
+    filler=mouth.difference(deck.buffer(-.041)).difference(opening).difference(road.buffer(-.046))
     paving(filler,'Flag C',ramp,.328,k='Church landing',side=True)
     # Stone sides to the exposed cuts at the stair corners.
     for j,(a,b) in enumerate(cycle(polyps(opening))):

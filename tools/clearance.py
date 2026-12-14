@@ -1,7 +1,7 @@
 """Check the native Blender F-curves against the scene. Nothing here runs at playback.
 
 Check sightline, local up direction, body clearance, foot height and frame-to-frame
-steps. With no environment settings, tests every integer frame of the three paths.
+steps. With no environment settings, tests every integer frame of all seven paths.
 """
 import bpy,os,math,json
 from math import cos,sin,tau
@@ -95,6 +95,6 @@ def run(o):
           (count,low,high,maxstep,maxspeed,maxturn,len(results)),flush=True)
     return len(results)
 walks=sorted([o for o in s.objects if 'First frame' in o],key=lambda o:o['First frame'])
-assert len(walks)==3
-errors=sum(run(o)for o in walks if o.name[0] in os.environ.get('WV_TEST','ABC'))
+assert [o.name[0] for o in walks]==list('ABCEFGH')
+errors=sum(run(o)for o in walks if o.name[0] in os.environ.get('WV_TEST','ABCEFGH'))
 assert errors==0,errors

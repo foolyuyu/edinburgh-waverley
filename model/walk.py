@@ -1,4 +1,4 @@
-"""The three walks. Each is a continuous exposure with a real eye path.
+"""Continuous walks. Each is a continuous exposure with a real eye path.
 
 Plan position, vertical control and the operator's gaze are separate splines.
 Headings are in degrees anticlockwise from local east, deliberately unwrapped.
@@ -42,7 +42,7 @@ class Walk:
         elev=PchipInterpolator(d,a[:,2])(u)
         # Track a person on the actual treads, including the longer landings.
         # Smooth the carried eye vertically over about two strides.
-        if self.start!=101:
+        if 101<self.start<20701:
             for origin,end,low,high,n,landing in flights:
                 vec=np.subtract(end,origin)
                 length=np.linalg.norm(vec)
@@ -56,7 +56,15 @@ class Walk:
                 edge=[j*dx+j//landing*.57 for j in range(1,n+1)]
                 tread=np.clip(np.searchsorted(edge,forward[use])+1,1,n)
                 elev[use]=low+(high-low)*tread/n
-        z=gaussian_filter1d(elev,8.4 if self.start==101 else 10.8,mode='nearest')
+        if self.start>=20701:
+            # On short flights a cubic running through the landings stays level
+            # during the first two treads. Interpolate *between* nosings, then
+            # integrate the vertical movement over a single step.
+            elev=np.interp(u,d,a[:,2])
+            sigma=5.85
+        else:
+            sigma=8.4 if self.start==101 else 10.8
+        z=gaussian_filter1d(elev,sigma,mode='nearest')
         path=np.c_[path,z]
         arc=np.r_[0,np.cumsum(np.linalg.norm(np.diff(path,axis=0),axis=1))]
         velocity=PchipInterpolator(d,a[:,7])(u)
@@ -261,7 +269,18 @@ def fleshmarket():
     p(141.27,-77.13,None,-202.05,5.186,27.329,.077)
     return w
 def write():
-    routes=[r().solve()for r in (main_walk,closes,fleshmarket)]
+    from westwalk import westbow,upperbow,courtwalk,bankstair
+    routes=[r().solve()for r in (main_walk,closes,fleshmarket,westbow,upperbow,courtwalk,bankstair)]
+    # Match exact end points and gaze across the handovers. Unroll heading in
+    # the new walk's coordinates, holding the previous lens through the ease.
+    for before,after in ((0,3),(3,4),(4,5)):
+        ref=np.array(routes[before]['keys'][-1][1:])
+        seq=np.asarray(routes[after]['keys'])
+        ref[4]+=round((seq[0,5]-ref[4])/tau)*tau
+        t=np.clip((seq[:,0]-seq[0,0])/71.,0.,1.)
+        q=(t*t*(3.-2.*t))[:,None]
+        seq[:,1:]=ref+(seq[:,1:]-ref)*q
+        routes[after]['keys']=seq.round(7).tolist()
     (BUILD/'walks.json').write_text(json.dumps(routes,ensure_ascii=False,indent=None))
     world.prop['Walks']='  |  '.join(f"{w['start']}–{w['end']}   {w['name']}" for w in routes)
     return routes

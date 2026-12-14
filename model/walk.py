@@ -269,11 +269,11 @@ def fleshmarket():
     p(141.27,-77.13,None,-202.05,5.186,27.329,.077)
     return w
 def write():
-    from westwalk import westbow,upperbow,courtwalk,bankstair
-    routes=[r().solve()for r in (main_walk,closes,fleshmarket,westbow,upperbow,courtwalk,bankstair)]
+    from westwalk import westbow,upperbow,courtwalk,bankstair,castlewalk
+    routes=[r().solve()for r in (main_walk,closes,fleshmarket,westbow,upperbow,courtwalk,bankstair,castlewalk)]
     # Match exact end points and gaze across the handovers. Unroll heading in
     # the new walk's coordinates, holding the previous lens through the ease.
-    for before,after in ((0,3),(3,4),(4,5)):
+    for before,after in ((0,3),(3,4),(4,5),(4,7)):
         ref=np.array(routes[before]['keys'][-1][1:])
         seq=np.asarray(routes[after]['keys'])
         ref[4]+=round((seq[0,5]-ref[4])/tau)*tau

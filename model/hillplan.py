@@ -100,6 +100,7 @@ def lower(x,y,z):
         z=min(z,parade(x,y)-.599)
     if -513.3<x< -491.116 and -159.<y< -118.:
         z=min(z,43.421+.058*(y+134.))
+    if -518.26<x< -512. and -138.6<y< -129.8:z=min(z,parade(x,y)-.383)
     if sh.contains_xy(perimeter,x,y):
         z=min(z,fork(x,y)-.542)
     if -269.917<x<-249.36 and -172.<y<-151.1:

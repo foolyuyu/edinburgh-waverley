@@ -10,6 +10,7 @@ from math import cos,sin,tau,hypot
 root=Path(__file__).resolve().parents[1]
 s=bpy.context.scene
 p=next(c for c in s.collection.children if c.name.startswith('18 '))
+initial=p.hide_viewport
 p.hide_viewport=True
 bpy.context.view_layer.update()
 deps=bpy.context.evaluated_depsgraph_get()
@@ -46,4 +47,6 @@ def check(k,i,x,y,z,a,h,loc):
     return int(bool(found))
 problems=sum(check(k,*entry)for k,entry in enumerate(cast))
 print('Tested',len(cast),'figures. Possible conflicts',problems)
+p.hide_viewport=initial
+bpy.context.view_layer.update()
 assert problems==0

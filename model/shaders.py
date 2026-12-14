@@ -116,8 +116,8 @@ class Finish(Graph):
             'Pale ashlar':('57504c','bda387',.27,.9),
             'Castle dressing':('574938','c09c75',.351,1.34),
             'Gatehouse red':('553b30','b57856',.287,1.09),
-            'Castle stone':('2f2c2b','a8967c',.366,1.),
-            'Castle rubble':('272828','8b8166',.434,.854),
+            'Castle stone':('4c4942','a1937c',.352,1.),
+            'Castle rubble':('43403d','90836f',.397,.854),
             'Rock face':('292829','736b5b',.421,1.79)
         }
         deep,pale,point,scale=values[k]
@@ -134,6 +134,14 @@ class Finish(Graph):
         grain=self.noise(203.,detail=2.31,rough=.606)
         washed=self.add(w,self.add(self.mul(leaks,-.331),self.mul(stain,-.611)))
         factor=self.remap(washed,point-.714,point-.092,.008,.957)
+        if k in ('Castle stone','Castle rubble'):
+            # Vary weathering continuously across adjacent arcs, independently
+            # of the local UVs used for the mortar bed and the individual blocks.
+            cloud=self.noise(.094,self.scale(self.pos,(1.,1.,.746)),5.23,.677,.451)
+            damp=self.add(self.mul(cloud,.658),self.mul(stain,.342))
+            film=self.add(self.mul(leaks,.291),self.mul(damp,.709))
+            wash=self.remap(film,.346,.681,1.074,.091)
+            factor=self.add(self.mul(factor,.441),self.mul(wash,.559))
         v=self.mix(factor,rgb(deep),rgb(pale))
         hue=self.mix(self.remap(slab,.171,.879,.0,1.),(.691,.743,.871,1.),(1.21,1.108,.922,1.))
         v=self.mult(v,hue)

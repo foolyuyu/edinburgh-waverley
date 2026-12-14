@@ -31,18 +31,20 @@ def apron():
             m='Woodland' if (x>478 and y>0 and y<357) or (x<-364 and y>-82 and y<184) else 'Weather'
             if x<-446 and -201<y<-40:m='Basalt'
             face(m,p,smooth=True,key='Lower slopes')
+    western_silhouette()
     # Pale blue atmospheric fall-off beyond the model is supplied by the environment, not a panorama.
     for a,b,c,d in [((-704,-568), (1000,-568), (2030,-1541),(-1864,-1541)),((1000,-568),(1000,792),(2030,1561),(2030,-1541)),((1000,792),(-704,792),(-1864,1561),(2030,1561)),((-704,792),(-704,-568),(-1864,-1541),(-1864,1561))]:
         q=[(v(*along(a,b,k/64)),xyz(along(d,c,k/64),-5.22+12.4*sin(.12*k)))for k in range(65)]
         for (u,w),(p,t) in pairs(q):
             face('Woodland',[u,w,t,p],smooth=True,key='Horizon')
 def lots():
+    import castle,castlefront
     group(T+'/02  Continuation of the Royal Mile')
     plots=json.loads((ROOT/'survey/wings.json').read_text())['ways']
     w=0
     for k,(ps,tags) in plots.items():
         i=int(k);p=Polygon(ps)
-        if i in {279451603,43013024,279449796,303970698,42997995,42997996,42997997}:continue
+        if i in castle.sites or i in castlefront.sites:continue
         if not p.is_valid:continue
         g=orient(p.simplify(1.01))
         x,y=g.centroid.coords[0]
@@ -142,22 +144,27 @@ def backdrop():
     for x,y,z,r in [(547.,294.,49.23,5.762),(593.,317.,51.414,5.354),(609.,281.,48.217,4.229)]:
         spindle('Pallor',x,y,[(z-13.,r),(z,r)],14,key=WALL)
         dome((x,y),z,r*1.12,r*.843,'Copper')
-    group(T+'/05  Castle Rock')
-    for j,(x,y,w,d,e,h,a) in enumerate([(-577.,-128.,26.53,54.94,83.14,7.,.17),(-599.,-166.,38.,17.97,76.,8.13,-.046),(-555.,-170.,22.421,42.066,80.716,6.6,.288),(-609.,-92.83,48.746,15.5,72.6,6.45,.461),(-672.4,-115.3,32.421,63.441,75.63,7.21,-.51),(-522.,-125.,24.189,14.286,63.148,4.642,.04)]):
-        box('Stuart',x,y,(e+32.)*.5,w,d,e-32.,a,WALL)
-        for q in (-1,1):
-            t=frame_at(x+q*w*.5*cos(a),y+q*w*.5*sin(a),a+q*pi*.5,d)
-            for u in np.arange(1.648,d-1.33,3.594):
-                for z in np.arange(e-3.4,e-17.,-3.687):
-                    t.pane('Coal',u-.536,u+.532,z,z+1.682,.015,GLASS)
-            if q==1:pitch(t,e,w,h,'Roof','Whinstone',False)
-        for u in np.arange(2.4,d,11.246):
-            box('Smoke',*t.p(u,-w*.5),e+h,1.815,1.121,4.854,a,CHIM)
-    p=[(-512.,-153.),(-548.,-113.),(-560.,-82.),(-595.,-76.),(-636.,-65.),(-681.,-81.),(-705.,-136.),(-666.,-185.)]
-    for a,b in pairs(p):
-        f=Frame(a,b);L=f.L;top=min(71.701,height_at(*f.p(L*.5,-9.),True)+3.629)
-        f.b('Whinstone',L*.5,-1.375,(top+13.)*.5,L+.75,3.916,top-13.,WALL)
-        for u in np.arange(.027,L,2.39):f.b('Smoke',u,.11,top+.362,1.31,1.471,.966,WALL)
     world.status()
 def build():
     rng.seed(1772);apron();lots();backdrop()
+
+def western_silhouette():
+    """Inferred low-detail masses beyond the western edge of the survey."""
+    group(T+'/05  Beyond Castle Rock')
+    local=random.Random(1715)
+    for row in range(3):
+        old=None
+        for i in range(252):
+            y=-1360+i*11
+            x=-971-row*292+54*cos(.004*y+row)+local.uniform(-7,7)
+            z=13+row*13+13*cos(y*.006+row*.825)+4*sin(y*.011)+local.uniform(-2,2)
+            new=[(x+61,y,-22),(x,y,z),(x-182,y,-13)]
+            if old:ribbon('Woodland',old,new,False,True,'Distant hills')
+            old=new
+    for i in range(301):
+        x=local.uniform(-1022,-750);y=local.uniform(-568,593)
+        z=local.uniform(9.5,23.4)+9*sin(x*.013)*sin(y*.006)
+        w=local.uniform(11.137,33.487);a=local.uniform(-.36,.06)
+        box(local.choice(['Smoke','Stuart','North','Silver']),x,y,z*.5-6,w,19,z+12,a,WALL)
+        box('Roof',x,y,z+1.615,w-1,15,3.881,a,ROOF)
+        box('Band',x+w*.37,y,z+3.896,1.84,1.226,4.51,a,CHIM)

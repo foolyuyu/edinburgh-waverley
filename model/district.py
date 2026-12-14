@@ -119,8 +119,8 @@ def main():
     land.build()
     import bowground,bowshops,terrace,westbow,libraries,lawnmarket,makars,gate
     rebuilt=terrace.sites|westbow.sites|libraries.sites|lawnmarket.sites|makars.sites
-    import castlefront,castlesouth
-    rebuilt|=castlefront.sites
+    import castlefront,castlesouth,castle
+    rebuilt|=castlefront.sites|castle.sites
     town.make(rebuilt)
     mile.mile_details()
     market.build()
@@ -158,6 +158,7 @@ def main():
     hillground.build()
     castlefront.build()
     castlesouth.build()
+    castle.build()
     world.prop['Western frontages']=len(rebuilt)
     shots()
     import westviews

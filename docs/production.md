@@ -91,3 +91,15 @@ python tools/picture.py build/film build/sound/After-Rain.wav build/After-Rain.m
 `book/guide.py` 使用已收录的中文子集。修改中文内容后若需补字，将 Google Fonts 的 [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) 和 [Noto Serif SC](https://github.com/google/fonts/tree/main/ofl/notoserifsc) 可变字体及各自的 OFL 文件放入同一目录，分别命名为 `Sans.ttf`、`Serif.ttf`、`Sans.txt`、`Serif.txt`。`python book/typefaces.py 字体目录` 会验证原字体 SHA-256，取固定字重后重新生成子集和许可。图册交付时不用 `--proof`。
 
 短片按 `model/edit.py` 的剪辑表拍摄。`WV_BEGIN` 与 `WV_END` 选择起止帧。`picture.py` 合成立体声、两轨可选字幕及章节，再完整解码验帧。首批 23 站、东段成片和短片来自扩建前的场景。重新拍摄时使用的是当前模型和当前渲染器，画面可能不同。
+
+
+## 测试取景面板
+
+`navigation/Waverley.py` 可单独分发，不依赖构建脚本。先在空白 Blender 进程中按本版相机曲线重建测试环境，以一个侧移后才可见的红色标靶检查取景、渲染、回到原帧及保存后重开。再用单独进程在打包工程上验证全部入口、视线与新增的时间标记。第二条只操作内存中的副本。若 `WV_PANO` 下有 `survey.json`，还会对照环景的光心与朝向。
+
+```sh
+"$BLENDER" -b --factory-startup --disable-autoexec -t 1 --python-exit-code 1 \
+  -P navigation/test_operators.py
+WV_PANO="$PWD/build/panorama" \
+  "$BLENDER" -b build/Waverley.blend --python-exit-code 1 -P navigation/check.py
+```
